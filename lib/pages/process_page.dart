@@ -45,12 +45,12 @@ class _ProcessPageState extends State<ProcessPage> {
           Padding(
             padding: const EdgeInsets.all(15),
             child: TitleCard(
-              title: '加工EFI',
+              title: 'Build EFI',
               content: _buildImportHeader(),
               expander: const Text(
-                'RapidEFI工具配置的EFI,会在EFI输出文件夹生成一个名为configModel的文件,'
+                'RapidEFIThe EFI configuration tool creates a file named configModel in the EFI output folder.'
                 '请将此文件导入工具如下指定区域,即可再次编辑当前EFI\n\n'
-                '此功能仅支持RapidEFI V3.0.0以上版本,不支持以前旧版本',
+                'This feature requires version 3.0.0 or later and is not compatible with older versions.',
               ),
             ),
           ),
@@ -71,7 +71,7 @@ class _ProcessPageState extends State<ProcessPage> {
       children: [
         const Flexible(
           child: Text(
-            '(对RapidEFI配置的EFI再次加工)',
+            '(Edit an EFI created with this tool',
             overflow: TextOverflow.ellipsis,
           ),
         ),
@@ -81,12 +81,12 @@ class _ProcessPageState extends State<ProcessPage> {
           spacing: 6,
           children: [
             _buildActionButton(
-              text: '清除当前配置',
+              text: 'Clear current configuration',
               enabled: _hasConfigModel && !_importing,
               onTap: _clearConfigModel,
             ),
             _buildActionButton(
-              text: _importing ? '正在导入...' : '导入configModel文件',
+              text: _importing ? 'Importing...' : 'Import configModel File',
               enabled: !_importing,
               onTap: _pickAndImportConfigModel,
             ),
@@ -173,8 +173,8 @@ class _ProcessPageState extends State<ProcessPage> {
                         ),
                         child: Text(
                           _importing
-                              ? '正在导入configModel...'
-                              : '松开鼠标重新导入configModel',
+                              ? 'Importing configModel...'
+                              : 'Release the mouse to import configModel again',
                           style: const TextStyle(fontSize: 14),
                         ),
                       ),
@@ -223,7 +223,7 @@ class _ProcessPageState extends State<ProcessPage> {
           ),
           child: Center(
             child: Text(
-              _importing ? '正在导入configModel...' : '拖拽configModel文件到这里\n或点击选择文件',
+              _importing ? 'Importing configModel...' : '拖拽configModel文件到这里\n或点击选择文件',
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 14),
             ),
@@ -288,7 +288,7 @@ class _ProcessPageState extends State<ProcessPage> {
         _highlighted = false;
         _configRevision++;
       });
-      showToast('导入的配置数据不符合要求，请重新导入 configModel 文件');
+      showToast('The imported configuration is invalid. Please import the configModel file again');
     } finally {
       _setImporting(false);
     }
