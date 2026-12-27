@@ -42,22 +42,22 @@ class HardwareToolbar extends StatelessWidget {
         children: [
           Row(children: [
             if (showHardwareActions) ...[
-              _btn('刷新硬件信息', () => onRefresh(), isLoading),
+              _btn('Refresh Hardware', () => onRefresh(), isLoading),
               const SizedBox(width: 8),
             ],
-            _btn('导入硬件资料', onImport, false),
+            _btn('Import Hardware Report', onImport, false),
             const SizedBox(width: 8),
             if (showHardwareActions) ...[
-              _btn('导出硬件报告', onExport, false),
+              _btn('Export Hardware Report', onExport, false),
               const SizedBox(width: 8),
             ],
             if (showAcpiExportAction) ...[
-              _btn('导出 ACPI 表', onExportAcpi, false),
+              _btn('Export ACPI Tables', onExportAcpi, false),
               const SizedBox(width: 8),
             ],
-            _btn('EFI设置', onPersonalizedEfi, false),
+            _btn('EFI Settings', onPersonalizedEfi, false),
             const SizedBox(width: 8),
-            _btn('输出EFI', onOutputEfi, false),
+            _btn('Export EFI', onOutputEfi, false),
             const Spacer(),
             _segmentedSwitch(context),
           ]),
@@ -92,8 +92,8 @@ class HardwareToolbar extends StatelessWidget {
         borderRadius: BorderRadius.circular(4),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        _segment(context, '简要', !detailed, () => onDetailedChanged(false)),
-        _segment(context, '详细', detailed, () => onDetailedChanged(true)),
+        _segment(context, 'Summary', !detailed, () => onDetailedChanged(false)),
+        _segment(context, 'Details', detailed, () => onDetailedChanged(true)),
       ]),
     );
   }
