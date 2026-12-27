@@ -47,7 +47,7 @@ class HackintoshInfoWidget extends StatelessWidget {
           height: 10,
         ),
         Text(
-          "[Bios官方推荐开启项]: \n${platformEntity.config.bios.enable.ch.toList().descriptionList}",
+          "[Bios官方推荐开启项]: \n${platformEntity.config.bios.enable.en.toList().descriptionList}",
           style: const TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.normal,
@@ -57,7 +57,7 @@ class HackintoshInfoWidget extends StatelessWidget {
           height: 10,
         ),
         Text(
-          "[Bios官方推荐关闭项]: \n${platformEntity.config.bios.disable.ch.toList().descriptionList}",
+          "[Bios官方推荐关闭项]: \n${platformEntity.config.bios.disable.en.toList().descriptionList}",
           style: const TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.normal,
