@@ -38,7 +38,7 @@ class AppTheme extends ChangeNotifier {
   material.MaterialColor? _theme;
   material.MaterialColor get theme {
     final themeValue = SpUtil.getInt(Constant.theme,
-        defValue: material.Colors.blue.toARGB32());
+        defValue: material.Colors.deepOrange.toARGB32());
     _theme = material.Color(themeValue!).toMaterialColor();
     return _theme!;
   }
