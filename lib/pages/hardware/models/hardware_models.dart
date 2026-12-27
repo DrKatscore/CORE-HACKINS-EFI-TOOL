@@ -27,13 +27,13 @@ HardwareThemeColors hardwareThemeColors(BuildContext context) {
   final theme = Theme.of(context);
   final dark = theme.brightness == Brightness.dark;
   return HardwareThemeColors(
-    cardColor: dark ? const Color(0xFF23262B) : Colors.white,
-    borderColor: dark ? const Color(0xFF4A4F58) : const Color(0xFFD8D8D8),
+    cardColor: dark ? const Color(0xFF171717) : const Color(0xFFF4F4F4),
+    borderColor: dark ? const Color(0xFF777777) : const Color(0xFFB8B8B8),
     textColor: theme.colorScheme.onSurface,
-    noteColor: dark ? const Color(0xFFB8BEC8) : const Color(0xFF7D7D7D),
+    noteColor: dark ? const Color(0xFFD0D0D0) : const Color(0xFF666666),
     buttonColor: theme.colorScheme.surface,
     highlightColor: theme.colorScheme.primary,
-    progressTrack: dark ? const Color(0xFF3A3E46) : const Color(0xFFE6EDF5),
+    progressTrack: dark ? const Color(0xFF383838) : const Color(0xFFE0E0E0),
   );
 }
 
