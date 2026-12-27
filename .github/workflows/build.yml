@@ -8,7 +8,7 @@ name: Build & Release
 # ─────────────────────────────────────────────────────────
 on:
   push:
-    branches: [ main, master ]       # → alpha
+    branches: [ main, master, core-hackins-branding ]       # → alpha
     tags:     [ 'v*' ]               # → stable
 
   workflow_dispatch:
