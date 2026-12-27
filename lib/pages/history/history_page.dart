@@ -112,7 +112,7 @@ class HistoryPageState extends State<HistoryPage> {
       ),
     );
     CustomToast.dismiss();
-    showToast(success ? "EFI configured successfully" : "配置EFI发生错误!\n请更换EFI输出路径");
+    showToast(success ? "EFI configured successfully" : "An error occurred while configuring EFI. Please choose a different output folder.");
   }
 
   Future<void> exportEFI(HistoryModel historyModel) async {
@@ -281,7 +281,7 @@ class HistoryPageState extends State<HistoryPage> {
               title: 'History',
               content: _buildClearAllAction(),
               expander: const Text(
-                'RapidEFI工具配置的EFI,每次成功生成后,会进行自动备份,产生一个History。'
+                'Each EFI generated successfully by CORE HACKINS EFI TOOL is backed up automatically and appears in History.'
                 '如有需要，可以根据这个EFI记录再次编辑调整输出\n\n'
                 'This feature requires version 3.0.0 or later and is not compatible with older versions.',
               ),
@@ -320,7 +320,7 @@ class HistoryPageState extends State<HistoryPage> {
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  _deletingAll ? '正在清空History...' : '清空所有History',
+                  _deletingAll ? 'Clearing history...' : 'Clear all history',
                   style: TextStyle(
                     color:
                         disabled ? Theme.of(this.context).disabledColor : null,
@@ -346,7 +346,7 @@ class HistoryPageState extends State<HistoryPage> {
       return const Center(
         child: Padding(
           padding: EdgeInsets.all(15),
-          child: Text('暂无History'),
+          child: Text('No history available'),
         ),
       );
     }
