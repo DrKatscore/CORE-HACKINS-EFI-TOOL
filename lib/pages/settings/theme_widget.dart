@@ -12,19 +12,19 @@ class ThemeWidget extends StatefulWidget {
     this.hasExpaner = true,
   });
 
-  ///选中主题色回调
+  ///Selected theme color callback
   final Function(MaterialColor)? onTap;
 
-  ///当前选中主题色
+  ///Currently selected theme color
   final MaterialColor primary;
 
-  ///自定义默认主题色，指定默认主题色
+  ///Set a custom default theme color
   final MaterialColor defaultCustomPrimary;
 
-  ///默认主题色
+  ///Default theme color
   final MaterialColor defaultPrimary;
 
-  ///是否使用默认主题色
+  ///是否使用Default theme color
   final bool? isDefault;
 
   final bool hasExpaner;
@@ -105,7 +105,7 @@ class _ThemeWidgetState extends State<ThemeWidget> {
                   height: 40,
                 ),
                 Text(
-                  "默认",
+                  "Default",
                   style: TextStyle(fontSize: 11, color: color),
                 ),
                 isDefalut
@@ -177,7 +177,7 @@ class _ThemeWidgetState extends State<ThemeWidget> {
       return colorWidets;
     }
     return ExpansionTile(
-      title: const Text('色彩主题'),
+      title: const Text('Color Theme'),
       children: <Widget>[
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
