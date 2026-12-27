@@ -13,12 +13,12 @@ class _SSDTTabPageState extends State<SSDTTabPage>
   late final TabController _tabController;
 
   static const _tabItems = [
-    MarkdownTabItem(title: '工具介绍', mdPath: 'assets/ssdt/SSDT-Guide.md'),
-    MarkdownTabItem(title: '平台补丁', mdPath: 'assets/ssdt/平台补丁.md'),
-    MarkdownTabItem(title: '声卡补丁', mdPath: 'assets/ssdt/声卡补丁.md'),
-    MarkdownTabItem(title: '显卡仿冒', mdPath: 'assets/ssdt/显卡仿冒.md'),
-    MarkdownTabItem(title: '屏蔽设备', mdPath: 'assets/ssdt/屏蔽设备.md'),
-    MarkdownTabItem(title: '亮度补丁', mdPath: 'assets/ssdt/亮度补丁.md'),
+    MarkdownTabItem(title: 'Tool Overview', mdPath: 'assets/ssdt/SSDT-Guide.md'),
+    MarkdownTabItem(title: 'Platform Patches', mdPath: 'assets/ssdt/Platform Patches.md'),
+    MarkdownTabItem(title: 'Audio Patches', mdPath: 'assets/ssdt/Audio Patches.md'),
+    MarkdownTabItem(title: 'GPU Spoofing', mdPath: 'assets/ssdt/GPU Spoofing.md'),
+    MarkdownTabItem(title: 'Disable Devices', mdPath: 'assets/ssdt/Disable Devices.md'),
+    MarkdownTabItem(title: 'Brightness Patches', mdPath: 'assets/ssdt/Brightness Patches.md'),
   ];
 
   @override
