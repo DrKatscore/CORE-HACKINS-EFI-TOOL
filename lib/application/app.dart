@@ -672,25 +672,12 @@ class _CoreHackinsBrandMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 26,
-      height: 26,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: const LinearGradient(
-          colors: [Color(0xFFFF5A36), Color(0xFF8F1010), Color(0xFF260707)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        border: Border.all(color: const Color(0xFFC8C8C8), width: 1.2),
-        boxShadow: const [
-          BoxShadow(color: Color(0x668F1010), blurRadius: 5, spreadRadius: 1),
-        ],
-      ),
-      child: const Icon(
-        material.Icons.memory,
-        size: 16,
-        color: Color(0xFFE6E6E6),
+    return ClipOval(
+      child: Image.asset(
+        'assets/data/core_hackins_logo_icon.png',
+        width: 26,
+        height: 26,
+        fit: BoxFit.cover,
       ),
     );
   }
