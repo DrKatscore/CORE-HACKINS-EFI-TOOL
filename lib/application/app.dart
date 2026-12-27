@@ -526,13 +526,13 @@ const List<_NavDestination> _footerNavDestinations = [
     index: 6,
     path: '/settings',
     icon: FluentIcons.settings,
-    title: '偏好设置',
+    title: 'Settings',
   ),
   _NavDestination(
     index: 7,
     path: '/about',
     icon: FluentIcons.coffee_script,
-    title: '赞助开发者',
+    title: 'Support Development',
   ),
 ];
 
