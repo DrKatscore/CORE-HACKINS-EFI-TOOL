@@ -57,7 +57,7 @@ class _AppHost extends StatelessWidget {
         radius: 10,
         position: ToastPosition.center,
         child: DoubleClickBackExitApp(
-          tips: () => showToast('再次点击退出'),
+          tips: () => showToast('Press again to exit'),
           child: _buildFluentApp(context, appTheme),
         ),
       ),
@@ -207,14 +207,14 @@ class _AppState extends State<App> {
   final searchController = TextEditingController();
 
   late final List<NavigationPaneItem> originalItems = [
-    PaneItemWidgetAdapter(child: const _PaneHeaderText('最近')),
+    PaneItemWidgetAdapter(child: const _PaneHeaderText('Recent')),
     PaneItemSeparator(),
     _paneItem(_mainNavDestinations[0]),
-    PaneItemWidgetAdapter(child: const _PaneHeaderText('EFI相关')),
+    PaneItemWidgetAdapter(child: const _PaneHeaderText('EFI Tools')),
     PaneItemSeparator(),
     _paneItem(_mainNavDestinations[1]),
     _paneItem(_mainNavDestinations[2]),
-    PaneItemWidgetAdapter(child: const _PaneHeaderText('工具及指南')),
+    PaneItemWidgetAdapter(child: const _PaneHeaderText('Tools & Guides')),
     PaneItemSeparator(),
     _paneItem(_mainNavDestinations[3]),
     _paneItem(_mainNavDestinations[4]),
@@ -328,7 +328,7 @@ class _AppState extends State<App> {
         ),
         Flexible(
           child: Text(
-            '${Constant.appName}-$appVersion(当前OpenCore版本: $ocVersion)',
+            '${Constant.appName}-$appVersion(Current OpenCore version: $ocVersion)',
             softWrap: false,
             overflow: TextOverflow.ellipsis,
           ),
@@ -344,7 +344,7 @@ class _AppState extends State<App> {
         Padding(
           padding: const EdgeInsetsDirectional.only(end: 8.0),
           child: ToggleSwitch(
-            content: const Text('深色模式'),
+            content: const Text('Dark mode'),
             checked: FluentTheme.of(context).brightness == Brightness.dark,
             onChanged: (value) {
               appTheme.mode = value ? ThemeMode.dark : ThemeMode.light;
@@ -411,7 +411,7 @@ class _AppState extends State<App> {
           icon: const Icon(FluentIcons.search),
         ),
       ),
-      placeholder: '搜索',
+      placeholder: 'Search',
     );
   }
 
@@ -495,31 +495,31 @@ const List<_NavDestination> _mainNavDestinations = [
     index: 0,
     path: '/history',
     icon: FluentIcons.history,
-    title: '历史记录',
+    title: 'History',
   ),
   _NavDestination(
     index: 1,
     path: '/',
     icon: FluentIcons.repair,
-    title: '配置EFI',
+    title: 'Configure EFI',
   ),
   _NavDestination(
     index: 2,
     path: '/efi/process',
     icon: FluentIcons.c_r_m_services,
-    title: '加工EFI',
+    title: 'Build EFI',
   ),
   _NavDestination(
     index: 3,
     path: '/ssdt',
     icon: FluentIcons.developer_tools,
-    title: '定制SSDT',
+    title: 'Customize SSDT',
   ),
   _NavDestination(
     index: 4,
     path: '/oclp',
     icon: FluentIcons.publish_course,
-    title: 'OCLP-X补丁',
+    title: 'OCLP-X Patches',
   ),
   _NavDestination(
     index: 5,
