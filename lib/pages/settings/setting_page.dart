@@ -35,7 +35,7 @@ This software is free and open source for non-commercial use. Selling this softw
 2.Attribution:
 Any redistribution, quotation, or use on a third-party website must clearly identify the source and include the following information:
 
-本软件由JeoJay开发。Copyright (C) 2024 JeoJay.   (Copyright © 2024 com.jeojay. All rights reserved.)
+This software was developed by JeoJay. Copyright (C) 2024 JeoJay. Copyright © 2024 com.jeojay. All rights reserved.
 
 3.Copyright notice:
 Do not modify or remove the original copyright notice or attribution when redistributing or using any part of this software.
@@ -69,7 +69,7 @@ class _SettingPageState extends State<SettingPage> {
     OutEfiOptions(
         key: Constant.zipEFI,
         enabled: SpUtil.getBool(Constant.zipEFI, defValue: false).nullSafe,
-        name: 'EFICompress EFI to ZIP'),
+        name: 'Compress EFI to ZIP'),
   ];
 
   List<Widget> get children {
@@ -143,7 +143,7 @@ class _SettingPageState extends State<SettingPage> {
         ),
       ),
       SettingsChoiceCard<String>(
-        title: 'EFIGeneral Settings:',
+        title: 'General EFI Settings:',
         choices: EFIOptionsList.map((e) => e.name).toList(),
         selectedChoices:
             EFIOptionsList.where((e) => e.enabled).map((e) => e.name).toList(),
