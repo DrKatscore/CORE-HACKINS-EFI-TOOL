@@ -78,18 +78,18 @@ class _ManualPageState extends State<ManualPage> {
           height: 36,
           radius: 18,
           child: const Text(
-            '生成EFI',
+            'Generate EFI',
             style: TextStyle(color: Colors.white),
           ),
           onTap: () async {
-            CustomToast.show(context, "配置EFI中,请稍后");
+            CustomToast.show(context, "Configuring EFI, please wait...");
             final success = await _controller.exportEfi(
               options: EfiBuildOptions(
                 acpiSourceDirectory: widget.acpiSourceDirectory,
               ),
             );
             CustomToast.dismiss();
-            showToast(success ? "配置EFI成功" : "配置EFI发生错误!\n请更换EFI输出路径");
+            showToast(success ? "EFI configured successfully" : "配置EFI发生错误!\n请更换EFI输出路径");
           },
         ),
         floatingActionButtonLocation: CustomFloatingActionButtonLocation(15),
@@ -109,7 +109,7 @@ class _ManualPageBody extends StatelessWidget {
 
     if (isLoading) {
       return const Center(
-        child: Text('数据加载中...'),
+        child: Text('Loading data...'),
       );
     }
 
