@@ -20,12 +20,12 @@ CompatibilityNote? cpuCompatibility(Map<String, dynamic> data) {
 
   if (simd.contains('SSE4')) {
     return CompatibilityNote.limited(
-      '有限Compatible\n最高支持 macOS Tahoe 26\n缺少 AVX2',
+      'Limited compatibility\nUp to macOS Tahoe 26\nAVX2 not available',
     );
   }
 
   return CompatibilityNote.unsupported(
-    '不Compatible\n最高支持 macOS El Capitan 10.11\n缺少 SSE4',
+    'Not compatible\nUp to macOS El Capitan 10.11\nSSE4 not available',
   );
 }
 
@@ -209,7 +209,7 @@ _GpuSupportDecision _decideGpuSupport(
   if (!evidence.isDataReady) {
     return const _GpuSupportDecision(
       level: CompatibilityLevel.limited,
-      message: 'Compatible性加载中',
+      message: 'Checking compatibility',
     );
   }
 
@@ -217,7 +217,7 @@ _GpuSupportDecision _decideGpuSupport(
   if (record == null) {
     return const _GpuSupportDecision(
       level: CompatibilityLevel.unsupported,
-      message: '不Compatible',
+      message: 'Not compatible',
     );
   }
 
@@ -456,7 +456,7 @@ CompatibilityNote networkEntryCompatibility(
     return CompatibilityNote.limited('USB WiFi');
   }
 
-  return CompatibilityNote.unsupported('不Compatible');
+  return CompatibilityNote.unsupported('Not compatible');
 }
 
 bool isForceAquantiaEthernetKext(String kextName) {
@@ -514,7 +514,7 @@ CompatibilityNote? networkCompatibility(Map<String, dynamic> data) {
 CompatibilityNote bluetoothEntryCompatibility(Map<String, dynamic> device) {
   return HardwareDeviceData.isSupportedBluetooth(safeStr(device['Device ID']))
       ? CompatibilityNote.supported('Compatible')
-      : CompatibilityNote.unsupported('不Compatible');
+      : CompatibilityNote.unsupported('Not compatible');
 }
 
 List<BluetoothEntryAnalysis> bluetoothEntries(Map<String, dynamic> data) {
@@ -815,7 +815,7 @@ List<AudioEntry> audioEntries(Map<String, dynamic> data) {
 }
 
 // ============================================================================
-// Audio Compatible性
+// Audio compatibility
 // ============================================================================
 
 CompatibilityNote audioEntryCompatibility(AudioEntry entry) {
@@ -838,10 +838,10 @@ CompatibilityNote audioEntryCompatibility(AudioEntry entry) {
   }
 
   if (isIntelSstAudio(deviceId)) {
-    return CompatibilityNote.unsupported('不Compatible');
+    return CompatibilityNote.unsupported('Not compatible');
   }
 
-  return CompatibilityNote.unsupported('不Compatible');
+  return CompatibilityNote.unsupported('Not compatible');
 }
 
 AudioLayoutAnalysis? audioLayoutAnalysis(
@@ -880,7 +880,7 @@ CompatibilityNote? audioCompatibility(Map<String, dynamic> data) {
 }
 
 // ============================================================================
-// Storage / Disk Compatible性
+// Storage / Disk compatibility
 // ============================================================================
 
 Set<String> unsupportedDiskControllerIds(Map<String, dynamic> data) {
@@ -945,7 +945,7 @@ CompatibilityNote storageControllerEntryCompatibility(
   Map<String, dynamic> device,
 ) {
   return isUnsupportedNvmeDiskId(safeStr(device['Device ID']))
-      ? CompatibilityNote.unsupported('不Compatible')
+      ? CompatibilityNote.unsupported('Not compatible')
       : CompatibilityNote.supported('Compatible');
 }
 
@@ -1029,7 +1029,7 @@ CompatibilityNote sdEntryCompatibility(Map<String, dynamic> device) {
     safeStr(device['Device ID']),
   ).isNotEmpty
       ? CompatibilityNote.supported('Compatible')
-      : CompatibilityNote.unsupported('不Compatible');
+      : CompatibilityNote.unsupported('Not compatible');
 }
 
 List<SdCardEntryAnalysis> sdCardEntries(Map<String, dynamic> data) {
@@ -1095,12 +1095,12 @@ CompatibilityNote? mergeNotes(List<CompatibilityNote> notes) {
         .join('\n');
 
     return CompatibilityNote.limited(
-      limitedDetails.isEmpty ? '有限Compatible' : '有限Compatible\n$limitedDetails',
+      limitedDetails.isEmpty ? 'Limited compatibility' : 'Limited compatibility\n$limitedDetails',
     );
   }
 
   if (unsupported > 0) {
-    return CompatibilityNote.unsupported('不Compatible');
+    return CompatibilityNote.unsupported('Not compatible');
   }
 
   return CompatibilityNote.supported('Compatible');
@@ -1112,11 +1112,11 @@ CompatibilityNote? statusNote(int supported, int unsupported) {
   }
 
   if (supported > 0 && unsupported > 0) {
-    return CompatibilityNote.limited('有限Compatible');
+    return CompatibilityNote.limited('Limited compatibility');
   }
 
   if (supported == 0 && unsupported > 0) {
-    return CompatibilityNote.unsupported('不Compatible');
+    return CompatibilityNote.unsupported('Not compatible');
   }
 
   return null;
