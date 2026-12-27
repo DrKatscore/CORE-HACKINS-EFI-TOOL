@@ -49,7 +49,7 @@ class _ProcessPageState extends State<ProcessPage> {
               content: _buildImportHeader(),
               expander: const Text(
                 'RapidEFIThe EFI configuration tool creates a file named configModel in the EFI output folder.'
-                '请将此文件导入工具如下指定区域,即可再次编辑当前EFI\n\n'
+                'Import this file into the designated area below to edit the EFI again.\n\n'
                 'This feature requires version 3.0.0 or later and is not compatible with older versions.',
               ),
             ),
@@ -223,7 +223,7 @@ class _ProcessPageState extends State<ProcessPage> {
           ),
           child: Center(
             child: Text(
-              _importing ? 'Importing configModel...' : '拖拽configModel文件到这里\n或点击选择文件',
+              _importing ? 'Importing configModel...' : 'Drop the configModel file here\nor click to select a file',
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 14),
             ),
