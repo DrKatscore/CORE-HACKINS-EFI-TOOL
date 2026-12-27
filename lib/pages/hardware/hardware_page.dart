@@ -190,7 +190,7 @@ class _HardwarePageState extends State<HardwarePage> {
       customSsdtAvailable: _controller.customSsdtAvailable,
       customSsdtUnavailableReason: _controller.customSsdtAvailable
           ? null
-          : '已Import外部Hardware Report，但未提供 ACPI ACPI Table Folder，不能定制 SSDT。',
+          : 'An external hardware report was imported without an ACPI table folder. Custom SSDT generation is unavailable.',
     );
     if (result != null) {
       setState(() {
@@ -382,7 +382,7 @@ class _HardwarePageState extends State<HardwarePage> {
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Text(
-          '拖入当前工具导出的Hardware Report文件夹\n(自动识别sysInfo.txt和ACPI目录)',
+          'Drop a hardware report folder exported by this tool here\n(sysInfo.txt and the ACPI folder will be detected automatically)',
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 11,
@@ -764,8 +764,8 @@ class _HardwareImportDialogState extends State<_HardwareImportDialog> {
             const SizedBox(height: 8),
             Text(
               _acpiTablesPath.isEmpty
-                  ? 'Not selected ACPI ACPI Table Folder时，Import外部Hardware Report后只能使用预制/原始 SSDT。'
-                  : '将使用所选 ACPI ACPI Table Folder进行定制 SSDT。',
+                  ? 'Not selected ACPI ACPI Table FolderWithout an ACPI table folder, imported hardware reports can only use prebuilt or original SSDTs.'
+                  : 'The selected ACPI table folder will be used to customize SSDTs.',
               style: TextStyle(
                 fontSize: 12,
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
