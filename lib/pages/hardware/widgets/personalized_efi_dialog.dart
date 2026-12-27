@@ -532,7 +532,7 @@ class _PersonalizedEfiDialogState extends State<PersonalizedEfiDialog> {
               onChanged: (bo) => setState(() => _enableNpci = bo),
             ),
             snippet: _onlyIntegratedGraphics
-                ? '当前识别为仅核显平台。仅核显通常不需要使用 npci 参数。只有在启动卡在 ACPI Configuration Begin，或Confirm存在 PCI 资源分配错误时再手动尝试。若 BIOS 已开启 Above 4G Decoding，请勿同时添加 npci 参数。'
+                ? 'This system is detected as an iGPU-only platform. An npci argument is usually unnecessary. Try it manually only if boot stops at ACPI Configuration Begin or a PCI resource allocation error is confirmed. Do not add the npci argument when Above 4G Decoding is enabled in BIOS.'
                 : 'The npci=0x2000 argument is mainly for systems without an Above 4G Decoding BIOS option, or where it is disabled and a PCI resource allocation issue occurs during boot. This can affect some older workstations, servers, AMD platforms and multi-GPU systems. Prefer enabling Above 4G Decoding in BIOS. Use either the BIOS option or the npci argument, not both. Do not add it unless you have a related boot problem.',
           ),
         ],
