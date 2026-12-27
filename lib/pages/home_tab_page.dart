@@ -43,7 +43,7 @@ class _HomeTabPageState extends State<HomeTabPage>
   }
 
   List<String> _getTabNames(bool showAutoEFI) {
-    return showAutoEFI ? ["手动配置EFI", "自动配置EFI"] : ["手动配置EFI"];
+    return showAutoEFI ? ["Manual EFI Configuration", "Automatic EFI Configuration"] : ["Manual EFI Configuration"];
   }
 
   List<Widget> _getPages(bool showAutoEFI) {
