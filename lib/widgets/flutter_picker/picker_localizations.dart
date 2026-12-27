@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-/// 当前只内置英文和中文，并保留自定义语言注册入口。
+/// English-only picker localization.
 class PickerLocalizations {
   static final PickerLocalizations _fallback =
       PickerLocalizations(const Locale('en'));
@@ -12,7 +12,7 @@ class PickerLocalizations {
   String get cancelText => _value('cancelText');
   String get confirmText => _value('confirmText');
 
-  /// 后续如果需要扩展更多文字，可以统一走这个入口。
+  /// Centralized localization lookup.
   String text(String key) => _value(key);
 
   String _value(String key) {
