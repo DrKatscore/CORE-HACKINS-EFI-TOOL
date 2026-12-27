@@ -53,14 +53,14 @@ class GpuSection extends StatelessWidget {
               SelectableText(
                 joinNonEmpty([
                   displayName,
-                  '设备ID: $deviceId',
-                  '核心: ${gpuCodename(gpu)}',
+                  'Device ID: $deviceId',
+                  'Codename: ${gpuCodename(gpu)}',
                   gpu['Device Type'],
                 ], '    '),
                 style: TextStyle(fontSize: 14, height: 1.25, color: color),
               ),
               if (record?.requiresSpoof == true && targetDeviceId.isNotEmpty)
-                SelectableText('需要仿冒ID: $targetDeviceId',
+                SelectableText('Spoofing ID Required: $targetDeviceId',
                     style: TextStyle(color: color, fontSize: 13)),
             ]),
         if (detailed) HardwarePathLine(gpu, color: color),
@@ -68,7 +68,7 @@ class GpuSection extends StatelessWidget {
     }).toList();
     if (lines.isEmpty) return const SizedBox.shrink();
     return HardwareSection(
-      '显卡',
+      'Graphics',
       lines,
       trailing: _GpuCompatibilityPanel(items: items),
     );
@@ -91,7 +91,7 @@ class GpuSection extends StatelessWidget {
     final board = safeMap(rawInfo['Motherboard']);
     final platform = safeStr(board['Platform']).toLowerCase();
 
-    return platform == 'laptop' || platform == '笔记本';
+    return platform == 'laptop' || platform == 'Laptop';
   }
 }
 
@@ -106,48 +106,48 @@ class _GpuCompatibilityPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     if (items.isEmpty) return const SizedBox.shrink();
 
-    // 单显卡：只显示兼容性
+    // 单Graphics：只显示Compatible性
     if (items.length == 1) {
       final item = items.first;
       if (item.isNootRxSupported) {
         return _GpuCompatibilityStatusText(
-          note: CompatibilityNote.supported('NootRX支持'),
+          note: CompatibilityNote.supported('NootRXSupported'),
         );
       }
       if (item.note.level == CompatibilityLevel.supported) {
         return _GpuCompatibilityStatusText(
-          note: CompatibilityNote.supported('兼容'),
+          note: CompatibilityNote.supported('Compatible'),
         );
       }
 
       return _GpuCompatibilityText(item: item, showName: false);
     }
 
-    // 多显卡：如果全部都没有兼容库记录，且没有白名单/规则支持项，不兼容
+    // 多Graphics：如果全部都没有Compatible库记录，且没有白名单/规则Supported项，不Compatible
     if (items.every((item) => item.record == null) &&
         items
             .every((item) => item.note.level != CompatibilityLevel.supported) &&
         !items.any((item) => item.isLoadingCompatibility)) {
       return _GpuCompatibilityStatusText(
-        note: CompatibilityNote.unsupported('不兼容'),
+        note: CompatibilityNote.unsupported('不Compatible'),
       );
     }
 
-    // 多显卡：判断是否存在不兼容 / 有限兼容
+    // 多Graphics：判断是否存在不Compatible / 有限Compatible
     final hasProblemGpu = items.any(
       (item) => item.note.level != CompatibilityLevel.supported,
     );
 
-    // 多显卡：如果全部兼容，只显示一个“兼容”
+    // 多Graphics：如果全部Compatible，只显示一个“Compatible”
     if (!hasProblemGpu) {
       return _GpuCompatibilityStatusText(
         note: CompatibilityNote.supported(
-          items.any((item) => item.isNootRxSupported) ? 'NootRX支持' : '兼容',
+          items.any((item) => item.isNootRxSupported) ? 'NootRXSupported' : 'Compatible',
         ),
       );
     }
 
-    // 多显卡：只要有一个不兼容 / 有限兼容，列出所有显卡兼容性
+    // 多Graphics：只要有一个不Compatible / 有限Compatible，列出所有GraphicsCompatible性
     final visibleItems = items;
 
     final colors = hardwareThemeColors(context);
@@ -251,18 +251,18 @@ class _GpuCompatibilityItem {
   final GpuCompatibilityRecord? record;
   final bool isNootRxSupported;
 
-  bool get isLoadingCompatibility => note.text == '兼容性加载中';
+  bool get isLoadingCompatibility => note.text == 'Compatible性加载中';
 
   String get statusText {
     return switch (note.level) {
-      CompatibilityLevel.supported => '兼容',
-      CompatibilityLevel.limited => '有限兼容',
-      CompatibilityLevel.unsupported => '不兼容',
+      CompatibilityLevel.supported => 'Compatible',
+      CompatibilityLevel.limited => '有限Compatible',
+      CompatibilityLevel.unsupported => '不Compatible',
     };
   }
 
   String get detailText {
-    if (isNootRxSupported) return 'NootRX支持';
+    if (isNootRxSupported) return 'NootRXSupported';
 
     final hidden = <String>{
       name.trim(),
@@ -291,7 +291,7 @@ class _GpuCompatibilityItem {
     final note = enforceInternalDisplay &&
             !_matchesConnectedInternalGpu(
                 entry.key, gpu, record, connectedGpuNames)
-        ? CompatibilityNote.unsupported('不兼容,没有直连内屏')
+        ? CompatibilityNote.unsupported('不Compatible,没有直连内屏')
         : baseNote;
     return _GpuCompatibilityItem(
       name: hardwareGpuDisplayName(entry.key, gpu, record: record),
