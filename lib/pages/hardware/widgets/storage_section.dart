@@ -13,7 +13,7 @@ class StorageSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(children: [
-      HardwareSection('硬盘', _diskLines(), note: diskCompatibility(rawInfo)),
+      HardwareSection('Storage', _diskLines(), note: diskCompatibility(rawInfo)),
       if (detailed) ...[
         const SizedBox(height: 6),
         _storageSection(),
@@ -31,9 +31,9 @@ class StorageSection extends StatelessWidget {
           : null;
       return HardwareLine([
         safeStr(disk['Model']),
-        '类型: ${safeStr(disk['MediaType'], fallback: 'Unknown')}',
-        if (cap.isNotEmpty) '容量: $cap',
-        '接口: ${safeStr(disk['BusType'])}',
+        'Type: ${safeStr(disk['MediaType'], fallback: 'Unknown')}',
+        if (cap.isNotEmpty) 'Capacity: $cap',
+        'Interface: ${safeStr(disk['BusType'])}',
       ], color: color);
     }).toList();
   }
@@ -44,7 +44,7 @@ class StorageSection extends StatelessWidget {
           ? null
           : entry.compatibility.color;
       return HardwareDeviceBlock([
-        HardwareLine([entry.name, '设备ID: ${entry.deviceId}'], color: color),
+        HardwareLine([entry.name, 'Device ID: ${entry.deviceId}'], color: color),
         HardwarePathLine(entry.rawDevice, color: color),
       ]);
     }).toList();
