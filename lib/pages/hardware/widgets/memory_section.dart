@@ -21,7 +21,7 @@ class MemorySection extends StatelessWidget {
       ], spacing: 10);
     }).toList();
     if (lines.isEmpty) return const SizedBox.shrink();
-    return HardwareSection('内存', lines,
-        note: CompatibilityNote.supported('兼容'));
+    return HardwareSection('Memory', lines,
+        note: CompatibilityNote.supported('Compatible'));
   }
 }
