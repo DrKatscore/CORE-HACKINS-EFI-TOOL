@@ -40,15 +40,15 @@ class IOSection extends StatelessWidget {
       return HardwareDeviceBlock([
         HardwareLine([
           deviceDisplayName(entry.key, device),
-          if (deviceText.isNotEmpty) '设备: $deviceText',
+          if (deviceText.isNotEmpty) 'Device: $deviceText',
           if (safeStr(device['Device Type']).isNotEmpty)
-            '类型: ${safeStr(device['Device Type'])}',
+            'Type: ${safeStr(device['Device Type'])}',
         ]),
         if (detailed) HardwarePathLine(device),
       ]);
     }).toList();
     if (lines.isEmpty) return const SizedBox.shrink();
-    return HardwareSection('输入', lines);
+    return HardwareSection('Input', lines);
   }
 
   Widget _sdSection() {
@@ -60,17 +60,17 @@ class IOSection extends StatelessWidget {
         HardwareLine([
           entry.name,
           entry.manufacturer,
-          if (entry.deviceId.isNotEmpty) '设备ID: ${entry.deviceId}',
-          if (entry.device.isNotEmpty) '设备: ${entry.device}',
-          if (entry.readerName.isNotEmpty) '型号: ${entry.readerName}',
-          if (entry.builtIn.isNotEmpty) '内建: ${entry.builtIn}',
+          if (entry.deviceId.isNotEmpty) 'Device ID: ${entry.deviceId}',
+          if (entry.device.isNotEmpty) 'Device: ${entry.device}',
+          if (entry.readerName.isNotEmpty) 'Model: ${entry.readerName}',
+          if (entry.builtIn.isNotEmpty) 'Built-in: ${entry.builtIn}',
         ], color: color),
         if (entry.serialNumber.isNotEmpty)
-          HardwareLine(['序列号: ${entry.serialNumber}'], color: color),
+          HardwareLine(['Serial Number: ${entry.serialNumber}'], color: color),
         if (detailed) HardwarePathLine(entry.rawDevice, color: color),
       ]);
     }).toList();
     if (lines.isEmpty) return const SizedBox.shrink();
-    return HardwareSection('SD卡', lines, note: sdCompatibility(rawInfo));
+    return HardwareSection('SDCard', lines, note: sdCompatibility(rawInfo));
   }
 }
