@@ -55,7 +55,7 @@ class GpuSection extends StatelessWidget {
                   displayName,
                   'Device ID: $deviceId',
                   'Codename: ${gpuCodename(gpu)}',
-                  gpu['Device Type'],
+                  _gpuDeviceTypeLabel(gpu['Device Type']),
                 ], '    '),
                 style: TextStyle(fontSize: 14, height: 1.25, color: color),
               ),
@@ -321,4 +321,12 @@ class _GpuCompatibilityItem {
 
     return aliases.any(connectedGpuNames.contains);
   }
+}
+
+
+String _gpuDeviceTypeLabel(dynamic value) {
+  final type = safeStr(value);
+  if (type == '核心显卡') return 'Integrated GPU';
+  if (type == '独立显卡') return 'Discrete GPU';
+  return type;
 }
