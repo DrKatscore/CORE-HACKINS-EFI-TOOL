@@ -78,11 +78,8 @@ class _AppHost extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      supportedLocales: const [
-        Locale('en', 'US'),
-        Locale('zh', 'CH'),
-      ],
-      locale: appTheme.locale,
+      supportedLocales: const [Locale('en', 'US')],
+      locale: const Locale('en', 'US'),
       builder: (context, child) => _AppChrome(
         appTheme: appTheme,
         child: child ?? const SizedBox.shrink(),
