@@ -19,7 +19,7 @@ import 'package:sp_util/sp_util.dart';
 import 'package:rapidefi/pages/history/widgets/history_widget.dart';
 import 'package:rapidefi/pages/shared/widgets/title_card.dart';
 
-/// 历史记录
+/// History
 class HistoryPage extends StatefulWidget {
   const HistoryPage({super.key});
 
@@ -59,7 +59,7 @@ class HistoryPageState extends State<HistoryPage> {
     loadHistoryModels();
   }
 
-  /// 获取本地历史记录
+  /// 获取本地History
   Future<void> loadHistoryModels({bool showLoading = false}) async {
     if (showLoading && mounted) {
       setState(() {
@@ -102,7 +102,7 @@ class HistoryPageState extends State<HistoryPage> {
   ) async {
     if (!mounted) return;
 
-    CustomToast.show(this.context, "配置EFI中,请稍后");
+    CustomToast.show(this.context, "Configuring EFI, please wait...");
     final success = await EfiBuildPipeline(ConfigService()).build(
       configModel: configModel,
       mode: ConfigModelMode.history,
@@ -112,7 +112,7 @@ class HistoryPageState extends State<HistoryPage> {
       ),
     );
     CustomToast.dismiss();
-    showToast(success ? "配置EFI成功" : "配置EFI发生错误!\n请更换EFI输出路径");
+    showToast(success ? "EFI configured successfully" : "配置EFI发生错误!\n请更换EFI输出路径");
   }
 
   Future<void> exportEFI(HistoryModel historyModel) async {
@@ -134,7 +134,7 @@ class HistoryPageState extends State<HistoryPage> {
     }
   }
 
-  /// 更新某个历史记录
+  /// 更新某个History
   Future<void> updateHistoryModel(HistoryModel historyModel) async {
     final models = List<HistoryModel>.from(historyModels)
       ..sort((a, b) => b.timestamp.compareTo(a.timestamp));
@@ -148,7 +148,7 @@ class HistoryPageState extends State<HistoryPage> {
     });
   }
 
-  /// 删除某个历史记录
+  /// 删除某个History
   Future<void> deleteHistory(HistoryModel historyModel) async {
     final targetKey = _historyStorageName(historyModel);
     final historyDirectory = await FileUtils.getHistoryDirectory();
@@ -175,7 +175,7 @@ class HistoryPageState extends State<HistoryPage> {
     });
   }
 
-  /// 删除所有历史记录
+  /// 删除所有History
   Future<void> deleteAllHistories() async {
     if (_deletingAll || historyModels.isEmpty) return;
 
@@ -278,12 +278,12 @@ class HistoryPageState extends State<HistoryPage> {
           Padding(
             padding: const EdgeInsets.all(15),
             child: TitleCard(
-              title: '历史记录',
+              title: 'History',
               content: _buildClearAllAction(),
               expander: const Text(
-                'RapidEFI工具配置的EFI,每次成功生成后,会进行自动备份,产生一个历史记录。'
+                'RapidEFI工具配置的EFI,每次成功生成后,会进行自动备份,产生一个History。'
                 '如有需要，可以根据这个EFI记录再次编辑调整输出\n\n'
-                '此功能仅支持RapidEFI V3.0.0以上版本,不支持以前旧版本',
+                'This feature requires version 3.0.0 or later and is not compatible with older versions.',
               ),
             ),
           ),
@@ -320,7 +320,7 @@ class HistoryPageState extends State<HistoryPage> {
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  _deletingAll ? '正在清空历史记录...' : '清空所有历史记录',
+                  _deletingAll ? '正在清空History...' : '清空所有History',
                   style: TextStyle(
                     color:
                         disabled ? Theme.of(this.context).disabledColor : null,
@@ -346,7 +346,7 @@ class HistoryPageState extends State<HistoryPage> {
       return const Center(
         child: Padding(
           padding: EdgeInsets.all(15),
-          child: Text('暂无历史记录'),
+          child: Text('暂无History'),
         ),
       );
     }
@@ -421,7 +421,7 @@ class _HistoryManualPage extends StatelessWidget {
                   const Expanded(
                     child: Center(
                       child: Text(
-                        '编辑EFI',
+                        'Edit EFI',
                         style: TextStyle(
                           fontSize: 20,
                         ),
