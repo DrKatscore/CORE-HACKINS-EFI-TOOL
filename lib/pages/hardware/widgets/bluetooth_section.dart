@@ -24,7 +24,7 @@ class BluetoothSection extends StatelessWidget {
             SelectableText(
               joinNonEmpty([
                 entry.name,
-                if (entry.deviceId.isNotEmpty) '设备ID: ${entry.deviceId}',
+                if (entry.deviceId.isNotEmpty) 'Device ID: ${entry.deviceId}',
                 entry.busType,
               ], '    '),
               style: TextStyle(fontSize: 14, height: 1.25, color: color),
@@ -44,7 +44,7 @@ class BluetoothSection extends StatelessWidget {
     }).toList();
     if (lines.isEmpty) return const SizedBox.shrink();
     return HardwareSection(
-      '蓝牙',
+      'Bluetooth',
       lines,
       note: bluetoothCompatibility(rawInfo),
     );
