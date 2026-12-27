@@ -31,9 +31,9 @@ class HardwareStatusBar extends StatelessWidget {
     if (importedHardwarePath.isEmpty) return status;
     final reportName = path.basename(importedHardwarePath);
     final acpiName = importedAcpiTablesPath.isEmpty
-        ? '未导入 ACPI'
+        ? 'ACPI not imported'
         : path.basename(importedAcpiTablesPath);
-    return '硬件信息: $reportName / $acpiName';
+    return 'Hardware information: $reportName / $acpiName';
   }
 
   @override
@@ -62,7 +62,7 @@ class HardwareStatusBar extends StatelessWidget {
           const SizedBox(width: 6),
           SizedBox(
             width: _elapsedWidth,
-            child: Text('耗时 $_elapsedSecs 秒',
+            child: Text('Elapsed $_elapsedSecs s',
                 style: TextStyle(fontSize: 11, color: colors.textColor)),
           ),
         ] else ...[
@@ -108,12 +108,12 @@ class _Legend extends StatelessWidget {
       overflow: TextOverflow.ellipsis,
       text: TextSpan(style: TextStyle(fontSize: 11), children: [
         TextSpan(
-            text: '绿色: 支持最新系统(macOS Tahoe 26)',
+            text: 'Green: Supports the latest macOS (Tahoe 26)',
             style: TextStyle(color: Color(0xFF4CAF50))),
         TextSpan(text: '   '),
-        TextSpan(text: '黄色：支持部分系统', style: TextStyle(color: Color(0xFFFFB627))),
+        TextSpan(text: 'Yellow: Partially supported', style: TextStyle(color: Color(0xFFFFB627))),
         TextSpan(text: '   '),
-        TextSpan(text: '红色：完全不兼容', style: TextStyle(color: Color(0xFFD94B4B))),
+        TextSpan(text: 'Red: Incompatible', style: TextStyle(color: Color(0xFFD94B4B))),
       ]),
     );
   }
