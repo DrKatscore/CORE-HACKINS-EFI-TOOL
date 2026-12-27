@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.jeojay" "\0"
-            VALUE "FileDescription", "rapidefi" "\0"
+            VALUE "CompanyName", "CORE HACKINS" "\0"
+            VALUE "FileDescription", "CORE HACKINS EFI TOOL" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "rapidefi" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2023 com.jeojay. All rights reserved." "\0"
-            VALUE "OriginalFilename", "rapidefi.exe" "\0"
-            VALUE "ProductName", "rapidefi" "\0"
+            VALUE "InternalName", "CORE-HACKINS-EFI-TOOL" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2023 JeoJay127; CORE HACKINS modifications. AGPL-3.0." "\0"
+            VALUE "OriginalFilename", "CORE-HACKINS-EFI-TOOL.exe" "\0"
+            VALUE "ProductName", "CORE HACKINS EFI TOOL" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
