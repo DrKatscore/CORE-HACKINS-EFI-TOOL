@@ -62,11 +62,11 @@ class BiosSection extends StatelessWidget {
       '1.Red items indicate settings that should be changed in BIOS; blue indicates recommended settings.\n'
       '2.Blue items generally indicate suitable settings.\n'
       '\n'
-      '安全启动(Secure Boot):  Must be disabled(otherwise unsigned bootloaders such as OpenCore may not start.)\n'
-      'CSM(兼容性支持)：Usually recommended to be disabled(Intel 4，5代移动端核显平台，X99平台，以及部分RX460等显卡可能需要开启CSM,否则花屏或无法启动)\n'
-      'Resizable BAR： Recommended to be disabled in BIOS(如果BIOS没有关闭，请确保在Booter->Quirks中将ResizeAppleGpuBars设置为0，以避免启动问题)\n'
-      'Above 4G Decoding：Recommended to be enabled in BIOS，同时去掉工具自动勾选的npci=0x2000参数。若BIOS设置中没有此项，建议勾选添加启动参数npci=0x2000或npci=0x3000。注意BIOS中Above 4G Decoding设置与启动参数npci=0x2000或npci=0x3000，两者二选一!\n'
-      'AHCI(SATA磁盘模式)：Must be enabled(If disabled, the drive may not be detected or macOS installation may be blocked.)';
+      'Secure Boot: Must be disabled (otherwise unsigned bootloaders such as OpenCore may not start).\n'
+      'CSM (Compatibility Support Module): Usually recommended to be disabled. Some Intel 4th/5th-generation mobile iGPU systems, X99 platforms and certain RX 460 GPUs may require CSM to be enabled to avoid display corruption or boot failure.\n'
+      'Resizable BAR: Recommended to be disabled in BIOS. If it cannot be disabled in BIOS, set ResizeAppleGpuBars to 0 under Booter -> Quirks to avoid boot issues.\n'
+      'Above 4G Decoding: Recommended to be enabled in BIOS. Remove the automatically selected npci=0x2000 boot argument. If this BIOS option is unavailable, add npci=0x2000 or npci=0x3000 as a boot argument. Use either the BIOS setting or the boot argument, not both.\n'
+      'AHCI (SATA Mode): Must be enabled. If disabled, the drive may not be detected or macOS installation may be blocked.';
 
   Widget _status(String text, {required bool good}) {
     return SelectableText(text,
