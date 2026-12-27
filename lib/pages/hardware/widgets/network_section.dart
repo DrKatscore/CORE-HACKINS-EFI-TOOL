@@ -23,7 +23,7 @@ class NetworkSection extends StatelessWidget {
             children: [
               SelectableText(
                 joinNonEmpty(
-                    [entry.name, '设备ID: ${entry.deviceId}', entry.displayType],
+                    [entry.name, 'Device ID: ${entry.deviceId}', entry.displayType],
                     '    '),
                 style: TextStyle(fontSize: 14, height: 1.25, color: color),
               ),
@@ -36,6 +36,6 @@ class NetworkSection extends StatelessWidget {
       ]);
     }).toList();
     if (lines.isEmpty) return const SizedBox.shrink();
-    return HardwareSection('网卡', lines, note: networkCompatibility(rawInfo));
+    return HardwareSection('Network', lines, note: networkCompatibility(rawInfo));
   }
 }
