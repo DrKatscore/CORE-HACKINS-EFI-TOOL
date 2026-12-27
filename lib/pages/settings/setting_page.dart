@@ -111,7 +111,7 @@ class _SettingPageState extends State<SettingPage> {
               },
               hasExpaner: false,
               primary: appTheme.theme,
-              defaultPrimary: Colors.blue,
+              defaultPrimary: Colors.red,
               defaultCustomPrimary:
                   Theme.of(context).colorScheme.primary.toMaterialColor())),
       TitleCard(
