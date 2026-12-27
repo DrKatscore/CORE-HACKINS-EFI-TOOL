@@ -405,7 +405,7 @@ class _PersonalizedEfiDialogState extends State<PersonalizedEfiDialog> {
       surfaceTintColor: Colors.transparent,
       shadowColor: Colors.black.withValues(alpha: darkMode ? 0.75 : 0.22),
       elevation: darkMode ? 18 : 8,
-      title: const Text('EFI设置', textAlign: TextAlign.center),
+      title: const Text('EFI Settings', textAlign: TextAlign.center),
       titlePadding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       contentPadding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       content: SizedBox(
@@ -415,7 +415,7 @@ class _PersonalizedEfiDialogState extends State<PersonalizedEfiDialog> {
           spacing: 8,
           children: [
             const Text(
-              '当前内容为可选项，输出 EFI 时会根据当前设置生成对应文件',
+              'These options are optional. The corresponding files will be generated in the EFI output according to your selections.',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 12),
             ),
@@ -439,7 +439,7 @@ class _PersonalizedEfiDialogState extends State<PersonalizedEfiDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('取消'),
+          child: const Text('Cancel'),
         ),
         ElevatedButton(
           onPressed: _isLoadingPlatformRecommendation
@@ -459,7 +459,7 @@ class _PersonalizedEfiDialogState extends State<PersonalizedEfiDialog> {
                     ),
                   ),
           child: Text(
-            _isLoadingPlatformRecommendation ? '正在匹配平台...' : '确认',
+            _isLoadingPlatformRecommendation ? 'Matching platform...' : 'Confirm',
           ),
         ),
       ],
@@ -502,7 +502,7 @@ class _PersonalizedEfiDialogState extends State<PersonalizedEfiDialog> {
             ),
           if (hasAlc)
             TitleCard(
-              title: '声卡布局 ID:',
+              title: 'Audio Layout ID:',
               subTitle: _alcModel,
               content: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -522,18 +522,18 @@ class _PersonalizedEfiDialogState extends State<PersonalizedEfiDialog> {
                       setState(() => _selectedAlcLayout = int.tryParse(v!)),
                 ),
               ),
-              snippet: 'AppleALC 支持多个布局 ID，不同 ID 可能影响音频接口可用性。',
+              snippet: 'AppleALC supports multiple layout IDs. Different IDs may affect available audio ports.',
             ),
           TitleCard(
-            title: 'Above 4G Decoding 设置',
+            title: 'Above 4G Decoding setting',
             content: ChoiceChipTile(
-              label: '添加 npci=0x2000 启动参数',
+              label: 'Add npci=0x2000 boot argument',
               selected: _enableNpci,
               onChanged: (bo) => setState(() => _enableNpci = bo),
             ),
             snippet: _onlyIntegratedGraphics
-                ? '当前识别为仅核显平台。仅核显通常不需要使用 npci 参数。只有在启动卡在 ACPI Configuration Begin，或确认存在 PCI 资源分配错误时再手动尝试。若 BIOS 已开启 Above 4G Decoding，请勿同时添加 npci 参数。'
-                : 'npci=0x2000 主要用于 BIOS 没有 Above 4G Decoding 选项或该选项关闭，并且启动时确实发生 PCI 资源分配问题的情况，常见于部分老旧工作站、服务器、AMD 平台或带多块独显的配置。优先在 BIOS 中开启 Above 4G Decoding；BIOS 选项与 npci 参数二选一，不要同时启用。没有相关启动故障时通常不需要添加。',
+                ? '当前识别为仅核显平台。仅核显通常不需要使用 npci 参数。只有在启动卡在 ACPI Configuration Begin，或Confirm存在 PCI 资源分配错误时再手动尝试。若 BIOS 已开启 Above 4G Decoding，请勿同时添加 npci 参数。'
+                : 'The npci=0x2000 argument is mainly for systems without an Above 4G Decoding BIOS option, or where it is disabled and a PCI resource allocation issue occurs during boot. This can affect some older workstations, servers, AMD platforms and multi-GPU systems. Prefer enabling Above 4G Decoding in BIOS. Use either the BIOS option or the npci argument, not both. Do not add it unless you have a related boot problem.',
           ),
         ],
       ),
@@ -569,7 +569,7 @@ class _PersonalizedEfiDialogState extends State<PersonalizedEfiDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '当前 CPU 类型、平台类型和平台信息来自硬件信息识别结果；如果识别有误，可以在下方手动微调。',
+              'The CPU type, platform type and platform information are detected from your hardware. If any detection is incorrect, you can adjust it below.',
               style: TextStyle(
                 color: colorScheme.onSurfaceVariant,
                 fontSize: 12,
@@ -581,7 +581,7 @@ class _PersonalizedEfiDialogState extends State<PersonalizedEfiDialog> {
                 SizedBox(
                   width: 64,
                   child: Text(
-                    'SSDT类型:',
+                    'SSDT Type:',
                     style: TextStyle(
                       color: onPanelColor,
                       fontWeight: FontWeight.bold,
@@ -595,11 +595,11 @@ class _PersonalizedEfiDialogState extends State<PersonalizedEfiDialog> {
                   options: const [
                     RadioOptionData(
                       value: 'custom',
-                      label: '定制SSDT',
+                      label: 'Custom SSDT',
                     ),
                     RadioOptionData(
                       value: 'original',
-                      label: '预制SSDT',
+                      label: 'Prebuilt SSDT',
                     ),
                   ],
                   onChanged: (value) => setState(() {
@@ -628,7 +628,7 @@ class _PersonalizedEfiDialogState extends State<PersonalizedEfiDialog> {
             ],
             const SizedBox(height: 10),
             _buildSegmentRow<CpuType>(
-              label: 'CPU类型:',
+              label: 'CPU Type:',
               values: const [CpuType.intel, CpuType.amd],
               selected: _selectedCpuType,
               textOf: (value) => value == CpuType.intel ? 'Intel' : 'AMD',
@@ -636,7 +636,7 @@ class _PersonalizedEfiDialogState extends State<PersonalizedEfiDialog> {
             ),
             const SizedBox(height: 10),
             _buildSegmentRow<PlatformType>(
-              label: '平台类型:',
+              label: 'Platform Type:',
               values: PlatformType.values,
               selected: _selectedPlatformType,
               textOf: _platformTypeLabel,
@@ -648,7 +648,7 @@ class _PersonalizedEfiDialogState extends State<PersonalizedEfiDialog> {
                 SizedBox(
                   width: 64,
                   child: Text(
-                    '平台信息:',
+                    'Platform Information:',
                     style: TextStyle(
                       color: onPanelColor,
                       fontWeight: FontWeight.bold,
@@ -690,7 +690,7 @@ class _PersonalizedEfiDialogState extends State<PersonalizedEfiDialog> {
                   child: Opacity(
                     opacity: customEnabled ? 1 : 0.56,
                     child: CheckboxTile(
-                      label: '勾选所有',
+                      label: 'Select All',
                       selected: _ssdtItems.isNotEmpty &&
                           _selectedSsdtKeys.length == _ssdtItems.length,
                       onChanged: _toggleAllSsdt,
@@ -830,15 +830,15 @@ class _PersonalizedEfiDialogState extends State<PersonalizedEfiDialog> {
         spacing: 8,
         children: const [
           _LegendText(
-            text: '* 核心(官方推荐)',
+            text: '* Essential (Officially Recommended)',
             color: _PersonalizedEfiDialogState._basicColor,
           ),
           _LegendText(
-            text: '* 推荐(功能修复)',
+            text: '* Recommended (Feature Fixes)',
             color: _PersonalizedEfiDialogState._recommendColor,
           ),
           _LegendText(
-            text: '* 可选(功能完善)',
+            text: '* Optional (Feature Enhancements)',
             color: _PersonalizedEfiDialogState._optionalColor,
           ),
         ],
@@ -885,13 +885,13 @@ class _PersonalizedEfiDialogState extends State<PersonalizedEfiDialog> {
   String _platformTypeLabel(PlatformType platformType) {
     switch (platformType) {
       case PlatformType.desktop:
-        return '台式机';
+        return 'Desktop';
       case PlatformType.laptop:
-        return '笔记本';
+        return 'Laptop';
       case PlatformType.nuc:
-        return '迷你主机';
+        return 'Mini PC';
       case PlatformType.hedt:
-        return '服务器';
+        return 'Server';
     }
   }
 }
