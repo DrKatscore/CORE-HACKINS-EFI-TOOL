@@ -190,7 +190,7 @@ class _HardwarePageState extends State<HardwarePage> {
       customSsdtAvailable: _controller.customSsdtAvailable,
       customSsdtUnavailableReason: _controller.customSsdtAvailable
           ? null
-          : '已导入外部硬件报告，但未提供 ACPI 表目录，不能定制 SSDT。',
+          : '已Import外部Hardware Report，但未提供 ACPI ACPI Table Folder，不能定制 SSDT。',
     );
     if (result != null) {
       setState(() {
@@ -251,7 +251,7 @@ class _HardwarePageState extends State<HardwarePage> {
   Future<String?> _requestSudoPasswordForAcpiExport() async {
     final password = await _requestSudoPassword();
     if (password != null && password.trim().isNotEmpty) {
-      showToast('正在验证管理员密码...');
+      showToast('Verifying administrator password...');
     }
     return password;
   }
@@ -262,22 +262,22 @@ class _HardwarePageState extends State<HardwarePage> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('需要管理员权限'),
+          title: const Text('Administrator permission required'),
           content: TextField(
             autofocus: true,
             obscureText: true,
-            decoration: const InputDecoration(labelText: '请输入电脑开机密码'),
+            decoration: const InputDecoration(labelText: 'Enter your computer password'),
             onChanged: (value) => password = value,
             onSubmitted: (value) => Navigator.pop(context, value),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('取消'),
+              child: const Text('Cancel'),
             ),
             TextButton(
               onPressed: () => Navigator.pop(context, password),
-              child: const Text('确定'),
+              child: const Text('OK'),
             ),
           ],
         );
@@ -354,7 +354,7 @@ class _HardwarePageState extends State<HardwarePage> {
                         padding:
                             EdgeInsets.symmetric(horizontal: 28, vertical: 18),
                         child: Text(
-                          '释放后自动识别硬件报告和 ACPI 表',
+                          'Release to automatically detect the hardware report and ACPI tables',
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -382,7 +382,7 @@ class _HardwarePageState extends State<HardwarePage> {
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Text(
-          '拖入当前工具导出的硬件报告文件夹\n(自动识别sysInfo.txt和ACPI目录)',
+          '拖入当前工具导出的Hardware Report文件夹\n(自动识别sysInfo.txt和ACPI目录)',
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 11,
@@ -425,7 +425,7 @@ class _HardwarePageState extends State<HardwarePage> {
     final directory = _resolveDroppedDirectory(droppedPath, reportFile);
     if (reportFile == null || directory == null) {
       setState(() => _bodyDragging = false);
-      showToast('未识别到有效硬件报告文件');
+      showToast('No valid hardware report file was found');
       return;
     }
 
@@ -738,7 +738,7 @@ class _HardwareImportDialogState extends State<_HardwareImportDialog> {
       surfaceTintColor: Colors.transparent,
       shadowColor: Colors.black.withValues(alpha: darkMode ? 0.75 : 0.22),
       elevation: darkMode ? 18 : 8,
-      title: const Text('导入硬件资料', textAlign: TextAlign.center),
+      title: const Text('Import Hardware Report', textAlign: TextAlign.center),
       titlePadding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       contentPadding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       content: SizedBox(
@@ -748,24 +748,24 @@ class _HardwareImportDialogState extends State<_HardwareImportDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildPickRow(
-              title: '硬件报告',
+              title: 'Hardware Report',
               pathText: _hardwareReportPath,
-              buttonText: '选择文件',
+              buttonText: 'Select File',
               onTap: _pickHardwareReport,
             ),
             const SizedBox(height: 12),
             _buildPickRow(
-              title: 'ACPI 表目录',
+              title: 'ACPI ACPI Table Folder',
               pathText: _acpiTablesPath,
-              buttonText: '选择目录',
+              buttonText: 'Select Folder',
               onTap: _pickAcpiTables,
               optional: true,
             ),
             const SizedBox(height: 8),
             Text(
               _acpiTablesPath.isEmpty
-                  ? '未选择 ACPI 表目录时，导入外部硬件报告后只能使用预制/原始 SSDT。'
-                  : '将使用所选 ACPI 表目录进行定制 SSDT。',
+                  ? 'Not selected ACPI ACPI Table Folder时，Import外部Hardware Report后只能使用预制/原始 SSDT。'
+                  : '将使用所选 ACPI ACPI Table Folder进行定制 SSDT。',
               style: TextStyle(
                 fontSize: 12,
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -778,7 +778,7 @@ class _HardwareImportDialogState extends State<_HardwareImportDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('取消'),
+          child: const Text('Cancel'),
         ),
         TextButton(
           onPressed: _hardwareReportPath.isEmpty
@@ -790,7 +790,7 @@ class _HardwareImportDialogState extends State<_HardwareImportDialog> {
                       acpiTablesPath: _acpiTablesPath,
                     ),
                   ),
-          child: const Text('导入'),
+          child: const Text('Import'),
         ),
       ],
     );
@@ -812,7 +812,7 @@ class _HardwareImportDialogState extends State<_HardwareImportDialog> {
       children: [
         SizedBox(
           width: 88,
-          child: Text(optional ? '$title(可选)' : title),
+          child: Text(optional ? '$title(Optional)' : title),
         ),
         Expanded(
           child: Container(
@@ -824,7 +824,7 @@ class _HardwareImportDialogState extends State<_HardwareImportDialog> {
               borderRadius: BorderRadius.circular(4),
             ),
             child: Text(
-              pathText.isEmpty ? '未选择' : pathText,
+              pathText.isEmpty ? 'Not selected' : pathText,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 12),
             ),
