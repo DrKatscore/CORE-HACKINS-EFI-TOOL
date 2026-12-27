@@ -77,10 +77,10 @@ class _AudioSectionState extends State<AudioSection> {
       return HardwareDeviceBlock([
         HardwareLine([
           entry.name,
-          if (entry.deviceId.isNotEmpty) '设备ID: ${entry.deviceId}',
+          if (entry.deviceId.isNotEmpty) 'Device ID: ${entry.deviceId}',
           if (entry.codecDeviceId.isNotEmpty)
             'Codec ID: ${entry.codecDeviceId}',
-          if (entry.model.isNotEmpty) '型号: ${entry.model}',
+          if (entry.model.isNotEmpty) 'Model: ${entry.model}',
         ], color: color),
         if (widget.detailed)
           HardwarePathLine({
@@ -93,7 +93,7 @@ class _AudioSectionState extends State<AudioSection> {
 
     final hasAlc = _alcLayouts.isNotEmpty;
     return HardwareSection(
-      '声卡',
+      'Audio',
       lines,
       note: audioCompatibility(widget.rawInfo),
       trailing: hasAlc
@@ -101,7 +101,7 @@ class _AudioSectionState extends State<AudioSection> {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                  Text('布局ID:',
+                  Text('Layout ID:',
                       style: const TextStyle(
                           fontSize: 11, fontWeight: FontWeight.w600)),
                   const SizedBox(width: 5),
