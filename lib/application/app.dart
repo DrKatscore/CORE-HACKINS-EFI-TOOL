@@ -675,9 +675,9 @@ class _CoreHackinsBrandMark extends StatelessWidget {
     return ClipOval(
       child: Image.asset(
         'assets/data/core_hackins_logo_icon.png',
-        width: 26,
-        height: 26,
-        fit: BoxFit.cover,
+        width: 38,
+        height: 38,
+        fit: BoxFit.contain,
       ),
     );
   }
