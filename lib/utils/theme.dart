@@ -14,15 +14,15 @@ Map<String, ThemeMode> get themeModeMap => {
       'dark': ThemeMode.dark,
     };
 Map<String, String> get themeModeCHMap => {
-      'system': '跟随系统',
-      'light': '关闭',
-      'dark': '开启',
+      'system': 'Follow system',
+      'light': 'Light',
+      'dark': 'Dark',
     };
 
 Map<String, String> get appFontFamilyMap => {
-      'msyh': '微软雅黑',
-      'Sarasa-Gothic-Mono-Nerd-SC-Regular': '更纱黑体',
-      'NotoSerifSC-Regular': '思源宋体',
+      'msyh': 'Microsoft YaHei',
+      'Sarasa-Gothic-Mono-Nerd-SC-Regular': 'Sarasa Gothic Mono',
+      'NotoSerifSC-Regular': 'Noto Serif',
     };
 
 List<String> get themeModeCHList => themeModeCHMap.values.toList();
@@ -75,7 +75,7 @@ class AppTheme extends ChangeNotifier {
 
   set mode(ThemeMode newThemeMode) {
     if (newThemeMode == _themeMode) return;
-    _themeMode = themeMode;
+    _themeMode = newThemeMode;
     notifyListeners();
 
     SpUtil.putString(Constant.themeMode, newThemeMode.name);
