@@ -129,7 +129,7 @@ class _GpuCompatibilityPanel extends StatelessWidget {
             .every((item) => item.note.level != CompatibilityLevel.supported) &&
         !items.any((item) => item.isLoadingCompatibility)) {
       return _GpuCompatibilityStatusText(
-        note: CompatibilityNote.unsupported('不Compatible'),
+        note: CompatibilityNote.unsupported('Incompatible'),
       );
     }
 
@@ -251,13 +251,13 @@ class _GpuCompatibilityItem {
   final GpuCompatibilityRecord? record;
   final bool isNootRxSupported;
 
-  bool get isLoadingCompatibility => note.text == 'Compatible性加载中';
+  bool get isLoadingCompatibility => note.text == 'Loading compatibility information';
 
   String get statusText {
     return switch (note.level) {
       CompatibilityLevel.supported => 'Compatible',
-      CompatibilityLevel.limited => '有限Compatible',
-      CompatibilityLevel.unsupported => '不Compatible',
+      CompatibilityLevel.limited => 'Limited compatibility',
+      CompatibilityLevel.unsupported => 'Incompatible',
     };
   }
 
@@ -291,7 +291,7 @@ class _GpuCompatibilityItem {
     final note = enforceInternalDisplay &&
             !_matchesConnectedInternalGpu(
                 entry.key, gpu, record, connectedGpuNames)
-        ? CompatibilityNote.unsupported('不Compatible,没有直连内屏')
+        ? CompatibilityNote.unsupported('Incompatible: no directly connected internal display')
         : baseNote;
     return _GpuCompatibilityItem(
       name: hardwareGpuDisplayName(entry.key, gpu, record: record),
