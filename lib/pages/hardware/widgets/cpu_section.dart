@@ -27,7 +27,7 @@ class CpuSection extends StatelessWidget {
     return joinNonEmpty([
       platform,
       safeStr(system['Caption']),
-      '${safeStr(system['OSArchitecture'])} 位',
+      '${safeStr(system['OSArchitecture'])} bit',
     ], '    ');
   }
 
@@ -48,11 +48,11 @@ class CpuSection extends StatelessWidget {
     }
 
     final vt = isTruthy(cpu['VirtualizationFirmwareEnabled'])
-        ? '虚拟化: 已启用'
-        : '虚拟化: 未启用';
+        ? 'Virtualization: Enabled'
+        : 'Virtualization: Disabled';
     return [
-      HardwareLine([name, cpuCodename(cpu), '$cores核心$threads线程']),
-      if (detailed) HardwareLine(['指令集: ${safeStr(cpu['SIMD Features'])}', vt]),
+      HardwareLine([name, cpuCodename(cpu), '$cores$threads Threads']),
+      if (detailed) HardwareLine(['Instruction Sets: ${safeStr(cpu['SIMD Features'])}', vt]),
     ];
   }
 }
