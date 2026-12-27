@@ -5,9 +5,9 @@ class OCLPTabPage extends StatelessWidget {
   const OCLPTabPage({super.key});
 
   static const _tabItems = [
-    MarkdownTabItem(title: '工具介绍', mdPath: 'assets/oclp/introduction.md'),
-    MarkdownTabItem(title: '显卡补丁', mdPath: 'assets/oclp/gpu.md'),
-    MarkdownTabItem(title: 'WiFi补丁', mdPath: 'assets/oclp/wifi.md'),
+    MarkdownTabItem(title: 'Tool Overview', mdPath: 'assets/oclp/introduction.md'),
+    MarkdownTabItem(title: 'Graphics Patches', mdPath: 'assets/oclp/gpu.md'),
+    MarkdownTabItem(title: 'WiFiPatch', mdPath: 'assets/oclp/wifi.md'),
   ];
 
   @override
