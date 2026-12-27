@@ -15,17 +15,17 @@ CompatibilityNote? cpuCompatibility(Map<String, dynamic> data) {
   final simd = safeStr(cpu['SIMD Features']).toUpperCase();
 
   if (simd.contains('AVX2')) {
-    return CompatibilityNote.supported('兼容');
+    return CompatibilityNote.supported('Compatible');
   }
 
   if (simd.contains('SSE4')) {
     return CompatibilityNote.limited(
-      '有限兼容\n最高支持 macOS Tahoe 26\n缺少 AVX2',
+      '有限Compatible\n最高支持 macOS Tahoe 26\n缺少 AVX2',
     );
   }
 
   return CompatibilityNote.unsupported(
-    '不兼容\n最高支持 macOS El Capitan 10.11\n缺少 SSE4',
+    '不Compatible\n最高支持 macOS El Capitan 10.11\n缺少 SSE4',
   );
 }
 
@@ -195,21 +195,21 @@ _GpuSupportDecision _decideGpuSupport(
   if (evidence.rawId.isEmpty) {
     return const _GpuSupportDecision(
       level: CompatibilityLevel.unsupported,
-      message: '缺少设备 ID',
+      message: 'Device ID missing',
     );
   }
 
   if (evidence.isNootedRedApu) {
     return const _GpuSupportDecision(
       level: CompatibilityLevel.supported,
-      message: 'NootedRed 支持',
+      message: 'Supported by NootedRed',
     );
   }
 
   if (!evidence.isDataReady) {
     return const _GpuSupportDecision(
       level: CompatibilityLevel.limited,
-      message: '兼容性加载中',
+      message: 'Compatible性加载中',
     );
   }
 
@@ -217,7 +217,7 @@ _GpuSupportDecision _decideGpuSupport(
   if (record == null) {
     return const _GpuSupportDecision(
       level: CompatibilityLevel.unsupported,
-      message: '不兼容',
+      message: '不Compatible',
     );
   }
 
@@ -225,14 +225,14 @@ _GpuSupportDecision _decideGpuSupport(
     if (isEntryIntelCpu(evidence.data)) {
       return const _GpuSupportDecision(
         level: CompatibilityLevel.unsupported,
-        message: '低端 Intel CPU 核显不支持',
+        message: 'Integrated graphics on entry-level Intel CPUs is not supported',
       );
     }
 
     if (record.vgaLimited && hasOnlyVgaDisplays(evidence.data, evidence.name)) {
       return const _GpuSupportDecision(
         level: CompatibilityLevel.unsupported,
-        message: 'VGA 输出不支持',
+        message: 'VGA output is not supported',
       );
     }
   }
@@ -362,11 +362,11 @@ String _gpuSupportDetail({
     details.add(record.name);
   }
 
-  var supportPrefix = '原生支持';
+  var supportPrefix = 'Native support';
   if (record.requiresNootRx) {
-    supportPrefix = 'NootRX 支持';
+    supportPrefix = 'Supported by NootRX';
   } else if (record.requiresSpoof) {
-    supportPrefix = '仿冒支持';
+    supportPrefix = 'Supported with device spoofing';
   }
 
   details.add(
@@ -375,12 +375,12 @@ String _gpuSupportDetail({
 
   if (record.hasOclpRange) {
     details.add(
-      'OCLP支持 ${_macOSRangeFromDarwin(record.minOclp!, record.maxOclp!)}',
+      'OCLP support ${_macOSRangeFromDarwin(record.minOclp!, record.maxOclp!)}',
     );
   }
 
   if (hasAvx2Limit) {
-    details.add('缺少 AVX2 指令集');
+    details.add('AVX2 instruction set unavailable');
   }
 
   return details.join('\n');
@@ -445,7 +445,7 @@ CompatibilityNote networkEntryCompatibility(
   );
 
   if (category.isNotEmpty) {
-    return CompatibilityNote.supported('兼容');
+    return CompatibilityNote.supported('Compatible');
   }
 
   final role = networkAdapterType(
@@ -456,7 +456,7 @@ CompatibilityNote networkEntryCompatibility(
     return CompatibilityNote.limited('USB WiFi');
   }
 
-  return CompatibilityNote.unsupported('不兼容');
+  return CompatibilityNote.unsupported('不Compatible');
 }
 
 bool isForceAquantiaEthernetKext(String kextName) {
@@ -513,8 +513,8 @@ CompatibilityNote? networkCompatibility(Map<String, dynamic> data) {
 
 CompatibilityNote bluetoothEntryCompatibility(Map<String, dynamic> device) {
   return HardwareDeviceData.isSupportedBluetooth(safeStr(device['Device ID']))
-      ? CompatibilityNote.supported('兼容')
-      : CompatibilityNote.unsupported('不兼容');
+      ? CompatibilityNote.supported('Compatible')
+      : CompatibilityNote.unsupported('不Compatible');
 }
 
 List<BluetoothEntryAnalysis> bluetoothEntries(Map<String, dynamic> data) {
@@ -815,33 +815,33 @@ List<AudioEntry> audioEntries(Map<String, dynamic> data) {
 }
 
 // ============================================================================
-// Audio 兼容性
+// Audio Compatible性
 // ============================================================================
 
 CompatibilityNote audioEntryCompatibility(AudioEntry entry) {
   final deviceId = entry.deviceId.toUpperCase();
 
   if (entry.busType.toUpperCase().contains('USB')) {
-    return CompatibilityNote.supported('兼容');
+    return CompatibilityNote.supported('Compatible');
   }
 
   if (entry.codecKnown && entry.codecSupported) {
-    return CompatibilityNote.supported('兼容');
+    return CompatibilityNote.supported('Compatible');
   }
 
   if (deviceId.startsWith('1002-')) {
-    return CompatibilityNote.supported('兼容');
+    return CompatibilityNote.supported('Compatible');
   }
 
   if (deviceId.startsWith('8086-') && !isIntelSstAudio(deviceId)) {
-    return CompatibilityNote.supported('兼容');
+    return CompatibilityNote.supported('Compatible');
   }
 
   if (isIntelSstAudio(deviceId)) {
-    return CompatibilityNote.unsupported('不兼容');
+    return CompatibilityNote.unsupported('不Compatible');
   }
 
-  return CompatibilityNote.unsupported('不兼容');
+  return CompatibilityNote.unsupported('不Compatible');
 }
 
 AudioLayoutAnalysis? audioLayoutAnalysis(
@@ -880,7 +880,7 @@ CompatibilityNote? audioCompatibility(Map<String, dynamic> data) {
 }
 
 // ============================================================================
-// Storage / Disk 兼容性
+// Storage / Disk Compatible性
 // ============================================================================
 
 Set<String> unsupportedDiskControllerIds(Map<String, dynamic> data) {
@@ -945,8 +945,8 @@ CompatibilityNote storageControllerEntryCompatibility(
   Map<String, dynamic> device,
 ) {
   return isUnsupportedNvmeDiskId(safeStr(device['Device ID']))
-      ? CompatibilityNote.unsupported('不兼容')
-      : CompatibilityNote.supported('兼容');
+      ? CompatibilityNote.unsupported('不Compatible')
+      : CompatibilityNote.supported('Compatible');
 }
 
 List<StorageControllerEntryAnalysis> storageControllerEntries(
@@ -1028,8 +1028,8 @@ CompatibilityNote sdEntryCompatibility(Map<String, dynamic> device) {
   return HardwareDeviceData.supportedSdCardReaderName(
     safeStr(device['Device ID']),
   ).isNotEmpty
-      ? CompatibilityNote.supported('兼容')
-      : CompatibilityNote.unsupported('不兼容');
+      ? CompatibilityNote.supported('Compatible')
+      : CompatibilityNote.unsupported('不Compatible');
 }
 
 List<SdCardEntryAnalysis> sdCardEntries(Map<String, dynamic> data) {
@@ -1095,28 +1095,28 @@ CompatibilityNote? mergeNotes(List<CompatibilityNote> notes) {
         .join('\n');
 
     return CompatibilityNote.limited(
-      limitedDetails.isEmpty ? '有限兼容' : '有限兼容\n$limitedDetails',
+      limitedDetails.isEmpty ? '有限Compatible' : '有限Compatible\n$limitedDetails',
     );
   }
 
   if (unsupported > 0) {
-    return CompatibilityNote.unsupported('不兼容');
+    return CompatibilityNote.unsupported('不Compatible');
   }
 
-  return CompatibilityNote.supported('兼容');
+  return CompatibilityNote.supported('Compatible');
 }
 
 CompatibilityNote? statusNote(int supported, int unsupported) {
   if (supported > 0 && unsupported == 0) {
-    return CompatibilityNote.supported('兼容');
+    return CompatibilityNote.supported('Compatible');
   }
 
   if (supported > 0 && unsupported > 0) {
-    return CompatibilityNote.limited('有限兼容');
+    return CompatibilityNote.limited('有限Compatible');
   }
 
   if (supported == 0 && unsupported > 0) {
-    return CompatibilityNote.unsupported('不兼容');
+    return CompatibilityNote.unsupported('不Compatible');
   }
 
   return null;
