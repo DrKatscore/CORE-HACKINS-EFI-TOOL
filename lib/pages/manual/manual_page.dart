@@ -89,7 +89,7 @@ class _ManualPageState extends State<ManualPage> {
               ),
             );
             CustomToast.dismiss();
-            showToast(success ? "EFI configured successfully" : "配置EFI发生错误!\n请更换EFI输出路径");
+            showToast(success ? "EFI configured successfully" : "An error occurred while configuring EFI. Please choose a different output folder.");
           },
         ),
         floatingActionButtonLocation: CustomFloatingActionButtonLocation(15),
