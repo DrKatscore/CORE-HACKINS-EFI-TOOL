@@ -53,10 +53,10 @@ class ConfigRuleEngine {
     final macOSVersionName =
         configService.configModel.macOSVersion.split(' ').first;
     var efiName =
-        '$macOSVersionName-EFI-${configService.ocVersion}-${configService.plantformInfo}';
+        'CORE HACKINS EFI - $macOSVersionName-EFI-${configService.ocVersion}-${configService.plantformInfo}';
     if (configService.configModelMode == ConfigModelMode.auto) {
       efiName =
-          'AutoEFI-$macOSVersionName-${configService.ocVersion}-${configService.plantformInfo}';
+          'CORE HACKINS EFI - AutoEFI-$macOSVersionName-${configService.ocVersion}-${configService.plantformInfo}';
     }
     if (options.efiNameOverride != null &&
         options.efiNameOverride!.trim().isNotEmpty) {
