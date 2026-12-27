@@ -49,7 +49,7 @@ class StorageSection extends StatelessWidget {
       ]);
     }).toList();
     if (lines.isEmpty) return const SizedBox.shrink();
-    return HardwareSection('存储\n控制器', lines,
+    return HardwareSection('Storage\nController', lines,
         note: storageCompatibility(rawInfo));
   }
 }
