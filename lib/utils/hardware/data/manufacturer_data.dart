@@ -49,7 +49,7 @@ class ManufacturerData {
     "soyo": "SOYO",
     "ecs": "ECS",
     "foxconn": "Foxconn",
-    "abit": "升技",
+    "abit": "Abit",
     "unika": "Unika",
     "nzxt": "NZXT",
     "galaxy": "Galaxy", // 嘉威科技旗下的品牌产品
