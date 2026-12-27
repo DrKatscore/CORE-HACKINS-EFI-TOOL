@@ -20,15 +20,15 @@ class MotherboardSection extends StatelessWidget {
         ? brandCode
         : '$brandCode($brandName)';
     return HardwareSection(
-        '主板',
+        'Motherboard',
         [
           HardwareLine([
-            '品牌: $brandText',
-            '型号: ${safeStr(board['Product'], fallback: safeStr(board['Model']))}',
-            '设备ID: ${safeStr(board['Device ID'])}',
-            '芯片组: ${chipsetName(board)}',
+            'Manufacturer: $brandText',
+            'Model: ${safeStr(board['Product'], fallback: safeStr(board['Model']))}',
+            'Device ID: ${safeStr(board['Device ID'])}',
+            'Chipset: ${chipsetName(board)}',
           ]),
         ],
-        note: CompatibilityNote.supported('兼容'));
+        note: CompatibilityNote.supported('Compatible'));
   }
 }
