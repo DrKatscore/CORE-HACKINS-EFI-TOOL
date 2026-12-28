@@ -43,7 +43,7 @@ class FileUtils {
       r'####\s+(v\d+\.\d+\.\d+)\s+([\s\S]*?)(?=\n####|\Z)',
     ).firstMatch(changelog);
     final version = match?.group(1) ?? '';
-    Log('当前OC版本: $version');
+    Log('Current OpenCore version: $version');
     return version;
   }
 
@@ -250,7 +250,7 @@ class _ArchiveOps {
   }) async {
     final zipFile = File(zipFilePath);
     if (!await zipFile.exists()) {
-      Log('ZIP文件不存在: $zipFilePath');
+      Log('ZIP file not found: $zipFilePath');
       return;
     }
 
@@ -284,9 +284,9 @@ class _ArchiveOps {
         await zipFile.delete();
       }
       onProgress?.call(1);
-      Log('$zipFilePath 文件成功解压');
+      Log('Successfully extracted $zipFilePath');
     } catch (error) {
-      Log('解压 $zipFilePath 文件时出错: $error');
+      Log('Error extracting $zipFilePath: $error');
     }
   }
 
@@ -300,7 +300,7 @@ class _ArchiveOps {
     final sourceIsFile = await sourceFile.exists();
     final sourceIsDirectory = await sourceDirectory.exists();
     if (!sourceIsFile && !sourceIsDirectory) {
-      Log('文件或目录不存在: $sourcePath');
+      Log('File or folder not found: $sourcePath');
       return false;
     }
 
@@ -333,10 +333,10 @@ class _ArchiveOps {
       await zipFile.parent.create(recursive: true);
       await zipFile.writeAsBytes(zipData);
       onProgress?.call(1);
-      Log('压缩完成: $zipFileName');
+      Log('Compression completed: $zipFileName');
       return true;
     } catch (error) {
-      Log('压缩出错: $error');
+      Log('Compression error: $error');
       return false;
     }
   }
@@ -371,13 +371,13 @@ class _FileSystemOps {
     try {
       if (type == FileSystemEntityType.directory) {
         await Directory(entityPath).delete(recursive: true);
-        Log('删除目录: $entityPath');
+        Log('Deleting folder: $entityPath');
       } else {
         await File(entityPath).delete();
-        Log('删除文件: $entityPath');
+        Log('Deleting file: $entityPath');
       }
     } catch (error) {
-      Log('删除失败: $entityPath, $error');
+      Log('Failed to delete $entityPath: $error');
     }
   }
 }
@@ -393,7 +393,7 @@ class _FileCopyOps {
     try {
       final sourceFile = File(sourceFilePath);
       if (!await sourceFile.exists()) {
-        Log.error('源文件不存在: $sourceFilePath');
+        Log.error('Source file not found: $sourceFilePath');
         return false;
       }
 
@@ -401,10 +401,10 @@ class _FileCopyOps {
       final outputPath = path.join(outDirectory, fileName);
       await Directory(outDirectory).create(recursive: true);
       await sourceFile.copy(outputPath);
-      Log('文件已成功保存到: $outputPath');
+      Log('File saved successfully to: $outputPath');
       return true;
     } catch (error) {
-      Log.error('保存文件时出错: $error');
+      Log.error('Error saving file: $error');
       return false;
     }
   }
@@ -414,7 +414,7 @@ class _FileCopyOps {
     Directory destination,
   ) async {
     if (!await source.exists()) {
-      Log('源目录不存在: ${source.path}');
+      Log('Source folder not found: ${source.path}');
       return;
     }
 
@@ -512,10 +512,10 @@ class _PlatformPaths {
     try {
       final newDirectory = Directory(path.join(directory, folderName));
       await newDirectory.create(recursive: true);
-      Log('文件夹已准备: ${newDirectory.path}');
+      Log('Folder is ready: ${newDirectory.path}');
       return newDirectory.path;
     } catch (error) {
-      Log('创建文件夹时出错: $error');
+      Log('Error creating folder: $error');
       return '';
     }
   }
@@ -546,7 +546,7 @@ class _PlatformPaths {
       final directory = await getExternalStorageDirectory();
       return directory?.path ?? '';
     }
-    return 'Web平台默认直接下载，暂不支持选择默认路径';
+    return 'On the web platform, files are downloaded directly. Choosing a default path is not supported.';
   }
 
   static Future<bool> reveal(String targetPath) async {
@@ -556,7 +556,7 @@ class _PlatformPaths {
     final file = File(targetPath);
     final exists = await directory.exists() || await file.exists();
     if (!exists) {
-      Log('打开目录失败，路径不存在: $targetPath');
+      Log('Failed to open folder. Path does not exist: $targetPath');
       return false;
     }
 
@@ -574,7 +574,7 @@ class _PlatformPaths {
         return true;
       }
     } catch (error) {
-      Log('打开目录失败: $targetPath, $error');
+      Log('Failed to open folder $targetPath: $error');
     }
 
     return false;
@@ -628,21 +628,21 @@ class _ConfigFileOps {
     try {
       final file = File(filePath);
       if (!await file.exists()) {
-        throw Exception('文件不存在: $filePath');
+        throw Exception('File not found: $filePath');
       }
 
       final jsonMap = jsonDecode(await file.readAsString());
       if (jsonMap is! Map<String, dynamic>) {
-        throw const FormatException('配置文件根节点不是 JSON 对象');
+        throw const FormatException('The configuration file root is not a JSON object');
       }
       _validateConfigModelJson(jsonMap);
       return ConfigModel.fromJson(jsonMap);
     } on FileSystemException catch (error) {
-      throw Exception('文件系统错误: $error');
+      throw Exception('File system error: $error');
     } on FormatException catch (error) {
-      throw Exception('JSON格式错误: $error');
+      throw Exception('Invalid JSON format: $error');
     } catch (error) {
-      throw Exception('未知错误: $error');
+      throw Exception('Unknown error: $error');
     }
   }
 
