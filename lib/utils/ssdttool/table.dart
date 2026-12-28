@@ -8,437 +8,437 @@ extension MapExtension on Map<String, dynamic> {
 class ACPITable {
   static const ssdtHPET = {
     'name': 'SSDT-HPET',
-    'remark': '消除IRQ冲突,通常用于声卡修复',
+    'remark': 'Resolve IRQ conflicts; commonly used to fix audio issues',
     'note': '''
-•	HPET(High Precision Event Timer,高精度事件计时器)是用于系统定时的硬件模块。
-•	在 macOS 下,一些主板的 HPET 设备可能会导致 IRQ(中断请求)冲突，进而影响音频设备的正常工作,导致系统不稳定、甚至无法启动。
-•	该补丁通过调整 HPET 相关的 ACPI 设备定义，避免 IRQ 冲突，确保 macOS 能够正确使用 HPET 计时器，修复声卡问题,提高系统稳定性等。
+•	HPET (High Precision Event Timer) is a hardware component used for system timing.
+•	On macOS, the HPET device on some motherboards can cause IRQ (interrupt request) conflicts, affecting audio devices and potentially making the system unstable or preventing it from booting.
+•	This patch adjusts HPET-related ACPI device definitions to avoid IRQ conflicts, allowing macOS to use the HPET timer correctly, fixing audio issues and improving system stability.
    ''',
   };
 
   static const ssdtECUSBXDesktop = {
     'name': 'SSDT-EC-USBX-DESKTOP',
-    'remark': '仿冒EC并注入USB电源属性(适用于Intel 6代及以上台式机)',
+    'remark': 'Emulate the EC and inject USB power properties (for 6th-generation and newer Intel desktops)',
     'note': '''
-•	适用于Intel 6代及以上台式机
-•	该补丁会禁用系统原有 EC 设备,然后创建一个虚拟的 EC 设备，以“欺骗” macOS 认为存在一个兼容的 EC，从而解决因 EC 设备缺失导致的启动问题。 
-•	添加必要的USB电源属性以修复潜在的问题。等同于合并: SSDT-EC-DESKTOP.aml + SSDT-USBX.aml
+•	For 6th-generation and newer Intel desktop systems
+•	This patch disables the original EC device and creates a virtual EC device so macOS detects a compatible EC, resolving boot issues caused by a missing EC device.
+•	Adds the required USB power properties to address potential issues. Equivalent to combining SSDT-EC-DESKTOP.aml and SSDT-USBX.aml.
         ''',
   };
 
   static const ssdtECUSBXLaptop = {
     'name': 'SSDT-EC-USBX-LAPTOP',
-    'remark': '仅仿冒EC,不影响现有EC，同时注入USB电源属性(适用于Intel 6代及以上笔记本）',
+    'remark': 'Emulate an EC without modifying the existing EC, and inject USB power properties (for 6th-generation and newer Intel laptops)',
     'note': '''
-•	适用于Intel 6代及以上笔记本
-•	适用于笔记本,它不会删除或修改现有的 EC,而是单独创建一个新的虚拟 EC，避免破坏原始 EC 设备，防止可能导致笔记本电源管理、键盘背光等功能异常。
-•	添加必要的USB电源属性以修复潜在的问题。等同于合并: SSDT-EC-LAPTOP.aml + SSDT-USBX.aml
+•	For 6th-generation and newer Intel laptops
+•	For laptops. It leaves the existing EC unchanged and creates a separate virtual EC to avoid disrupting the original device or laptop power management and keyboard backlight features.
+•	Adds the required USB power properties to address potential issues. Equivalent to combining SSDT-EC-LAPTOP.aml and SSDT-USBX.aml.
 ''',
   };
 
   static const ssdtECDesktop = {
     'name': 'SSDT-EC-DESKTOP',
-    'remark': '仿冒EC(适用于Intel 5代及以下台式机)',
+    'remark': 'Emulate an EC (for 5th-generation and older Intel desktops)',
     'note': '''
-•	适用于Intel 5代及以下台式机
-•	该补丁会禁用系统原有 EC 设备,然后创建一个虚拟的 EC 设备，以“欺骗” macOS 认为存在一个兼容的 EC，从而解决因 EC 设备缺失导致的启动问题。 
+•	For 5th-generation and older Intel desktop systems
+•	This patch disables the original EC device and creates a virtual EC device so macOS detects a compatible EC, resolving boot issues caused by a missing EC device.
         ''',
   };
 
   static const ssdtECLaptop = {
     'name': 'SSDT-EC-LAPTOP',
-    'remark': '仅仿冒EC,不影响现有EC(适用于Intel 5代及以下笔记本）',
+    'remark': 'Emulate an EC without modifying the existing EC (for 5th-generation and older Intel laptops)',
     'note': '''
-•	适用于Intel 5代及以下笔记本
-•	它不会删除或修改现有的 EC,而是单独创建一个新的虚拟 EC，避免破坏原始 EC 设备，防止可能导致笔记本电源管理、键盘背光等功能异常。
+•	For 5th-generation and older Intel laptops
+•	It leaves the existing EC unchanged and creates a separate virtual EC to avoid disrupting the original device or laptop power management and keyboard backlight features.
 ''',
   };
 
   static const ssdtUSBX = {
     'name': 'SSDT-USBX',
-    'remark': 'USB电源属性修正(适用于Intel 6代及更新平台)',
+    'remark': 'USB power property fix (for 6th-generation and newer Intel platforms)',
     'note': '''
-•	适用于Intel Skylake 6代及以上, 服务器Haswell-E 4代及以上，AMD Ryzen等平台
-•	从 Intel Skylake 及更新的处理器开始，macOS 需要特定的 USB 电源属性，以确保 USB 设备能够正确供电和识别。
-•	该补丁修正 USB 端口的电源管理，使其符合 macOS 要求，解决 USB 设备识别异常、供电不足、无法热插拔等问题。
-•	对于笔记本: SSDT-EC-LAPTOP.aml + SSDT-USBX.aml 两者合并等同于 SSDT-EC-USBX-LAPTOP.aml
-•	对于台式机: SSDT-EC-DESKTOP.aml + SSDT-USBX.aml 两者合并等同于 SSDT-EC-USBX-DESKTOP.aml
+•	For Intel Skylake 6th-generation and newer, Haswell-E 4th-generation and newer server platforms, and AMD Ryzen systems.
+•	Starting with Intel Skylake and newer processors, macOS requires specific USB power properties so USB devices receive power and are detected correctly.
+•	This patch adjusts USB port power management to meet macOS requirements and addresses device detection, insufficient power and hot-plugging issues.
+•	For laptops: combining SSDT-EC-LAPTOP.aml and SSDT-USBX.aml is equivalent to SSDT-EC-USBX-LAPTOP.aml.
+•	For desktops: combining SSDT-EC-DESKTOP.aml and SSDT-USBX.aml is equivalent to SSDT-EC-USBX-DESKTOP.aml.
 ''',
   };
 
   static const ssdtPLUG = {
     'name': 'SSDT-PLUG',
-    'remark': 'CPU核心识别,启用频率调节与节能修正',
+    'remark': 'CPU core identification, frequency scaling and power management fixes',
     'note': '''
-•	SSDT-PLUG 适用于Intel Haswell 4代 ~ 11代, 服务器Haswell-E 4代及以上平台 (定制SSDT-PLUG时,工具自动检测生成!)
-•	SSDT-PLUG-ALT 适用于Intel Alder Lake 12代及以上,以及AMD Ryzen平台 (定制SSDT-PLUG时,工具自动检测生成并更名为SSDT-PLUG-ALT!)
-•	macOS 依赖 CPU 电源管理插件（PluginType）来调节 CPU 频率，提高能效和续航。
-•	该补丁会修改 CPU 定义，使 macOS 认为它是 Apple 设备所需的 plugin-type = 1 处理器，从而正确加载 CPU 变频管理，提高性能和功耗控制。
+•	SSDT-PLUG is for Intel Haswell 4th–11th generation and Haswell-E 4th-generation and newer server platforms. The tool detects and generates it automatically when customizing SSDT-PLUG.
+•	SSDT-PLUG-ALT is for Intel Alder Lake 12th-generation and newer and AMD Ryzen platforms. The tool detects and generates it automatically under the name SSDT-PLUG-ALT.
+•	macOS relies on the CPU power-management plugin (PluginType) to adjust CPU frequency and improve efficiency and battery life.
+•	This patch modifies the CPU definition so macOS recognizes it as a processor requiring plugin-type = 1, allowing CPU frequency management to load correctly and improving performance and power control.
           ''',
   };
 
   static const ssdtPMC = {
     'name': 'SSDT-PMC',
-    'remark': '启用NVRAM支持(通常适用于Intel原生300系列主板)',
+    'remark': 'Enable NVRAM support (usually for native Intel 300-series motherboards)',
     'note': '''
-•	适用于Intel Coffee Lake 8代 ~ 9代平台
-•	原生 300 系列主板（如 Z370、B360）在 macOS 下可能无法正确使用 NVRAM，导致部分功能（如 iMessage、音量记忆、引导参数等）无法保存。
-•	该补丁启用主板的 PMC（Power Management Controller，电源管理控制器），让 macOS 正常使用原生 NVRAM，而无需额外的 EmuVariableUEFI 驱动。
+•	For Intel Coffee Lake 8th- through 9th-generation platforms
+•	Native 300-series motherboards (such as Z370 and B360) may not use NVRAM correctly in macOS, preventing settings such as iMessage, volume preferences and boot arguments from being saved.
+•	This patch enables the motherboard's PMC (Power Management Controller), allowing macOS to use native NVRAM without the additional EmuVariableUEFI driver.
 ''',
   };
 
   static const ssdtPNLF = {
     'name': 'SSDT-PNLF',
-    'remark': '添加PNLF设备以提供背光支持(仅适用于笔记本和一体机)',
+    'remark': 'Add a PNLF device for backlight support (laptops and all-in-one systems only)',
     'note': '''
-•	macOS 需要 PNLF 设备（Panel Brightness）才能正确控制笔记本屏幕的亮度。
-•	该补丁会在 ACPI 中创建一个 PNLF 设备,使 macOS 能够调节屏幕亮度，并在系统偏好设置中显示亮度控制选项。
-•	适用于笔记本和部分一体机,解决亮度调节不可用的问题。
-•	UID = 14, 适用于: Intel第1代Arrandale,第2代Sandy Bridge,第3代Ivy Bridge 
-  注意:有些机器使用UID: 14 会遇到最大亮度受限或其他问题.为了解决这些问题,必须设置正确的 iGPU（集成显卡）的设备路径，并且可能需要补充IGPU寄存器信息
-•	UID = 15, 适用于: Intel第4代Haswell,第5代Broadwell
-•	UID = 16, 适用于: Intel第6代Skylake,第7代Kaby Lake, 某些第4代Haswell
-•	UID = 17, 适用于: 自定义亮度,通常用于一些非标准设备或特殊需求的 Hackintosh（黑苹果）设置
-•	UID = 18, 适用于: 自定义亮度,通常用于一些非标准设备或特殊需求的 Hackintosh（黑苹果）设置
-•	UID = 19, 适用于: Intel第8代CoffeeLake及以上,10代以下,以及AMD笔记本
-•	UID = 99, 适用于: 其他（需要自定义 applbkl-name / applbkl-data 设备属性）,可能根本无法正常工作
+•	macOS requires a PNLF (Panel Brightness) device to control laptop display brightness correctly.
+•	This patch creates a PNLF device in ACPI so macOS can adjust display brightness and show the brightness control in System Settings.
+•	For laptops and some all-in-one systems; fixes unavailable brightness controls.
+•	UID = 14: Intel 1st-generation Arrandale, 2nd-generation Sandy Bridge and 3rd-generation Ivy Bridge.
+  Note: Some systems may have limited maximum brightness or other issues with UID 14. Set the correct integrated GPU device path; additional IGPU register information may also be required.
+•	UID = 15: Intel 4th-generation Haswell and 5th-generation Broadwell.
+•	UID = 16: Intel 6th-generation Skylake, 7th-generation Kaby Lake and some 4th-generation Haswell systems.
+•	UID = 17: Custom brightness settings, usually for non-standard devices or special Hackintosh configurations.
+•	UID = 18: Custom brightness settings, usually for non-standard devices or special Hackintosh configurations.
+•	UID = 19: Intel 8th-generation Coffee Lake through 10th-generation systems, and AMD laptops.
+•	UID = 99: Other (requires custom applbkl-name / applbkl-data device properties); may not work correctly.
 ''',
   };
 
   static const ssdtBAT = {
     'name': 'SSDT-BAT',
-    'remark': '电池热补丁(修复电池不显示等问题)',
+    'remark': 'Battery hotpatch (fixes missing battery status and related issues)',
     'note': '''
-• 自动查找电池设备（PNP0C0A）与嵌入式控制器（PNP0C09），分析电池方法的完整依赖关系。
-• 自动修复 EC 中超过 8 位的宽字段读写，并生成所需的字段、方法及 Mutex 重命名补丁。
-• 单电池生成 SSDT-BAT；检测到多电池时生成 SSDT-BATC，并合并电池状态与容量信息。
-• 如果检测到 B1B2/B1B4 方法，说明 ACPI 可能已经应用过同类电池补丁，请重新提取原始 ACPI 表后再操作。
+• Automatically finds the battery device (PNP0C0A) and embedded controller (PNP0C09), then analyzes dependencies between battery methods.
+• Automatically fixes EC field reads and writes wider than 8 bits and generates the required field, method and Mutex rename patches.
+• Generates SSDT-BAT for a single battery, or SSDT-BATC for multiple batteries, combining battery status and capacity information.
+• If B1B2/B1B4 methods are detected, a similar battery patch may already be present in ACPI. Re-extract the original ACPI tables before continuing.
 ''',
   };
 
   static const ssdtALS0 = {
     'name': 'SSDT-ALS0',
-    'remark': '提供屏幕背光调节所需的传感器支持(仅适用于笔记本和一体机)',
+    'remark': 'Provide sensor support for display brightness control (laptops and all-in-one systems only)',
     'note': '''
-•	用于模拟和启用 Apple 原生传感器(光线传感器 Ambient Light Sensor,简称ALS)功能,以实现自动调节屏幕亮度
-•	如果你的设备真的有ALS(如某些高端笔记本),并且存在问题,可以尝试添加SSDT-ALS0来修正自动亮度调节功能,否则不建议添加
-•	适用范围：仅限一体机 (AIO) 和笔记本电脑
+•	Simulates and enables Apple's native Ambient Light Sensor (ALS) to support automatic display brightness adjustment.
+•	If your device has an ALS (as on some high-end laptops) and it is not working correctly, try adding SSDT-ALS0. Otherwise, this patch is not recommended.
+•	Applies only to all-in-one (AIO) systems and laptops.
           ''',
   };
 
   static const ssdtXOSI = {
     'name': 'SSDT-XOSI',
-    'remark': 'macOS伪装成Windows,解锁被屏蔽的设备(如I2C触摸板)',
+    'remark': 'Make macOS identify as Windows to unlock devices that may otherwise be hidden (such as I2C touchpads)',
     'note': '''
-•	_OSI（Operating System Interface）是 ACPI 的一个方法，允许操作系统报告自己支持哪些功能。
-•	一些主板固件可能会根据 _OSI 返回值来决定是否启用某些设备，而 macOS 可能不被识别，从而导致功能缺失。
-•	该补丁会“欺骗”固件，使其认为 macOS 也是 Windows，从而激活隐藏的功能，如：I2C 触摸板、电池管理等。
+•	_OSI (Operating System Interface) is an ACPI method that allows an operating system to report which features it supports.
+•	Some motherboard firmware enables devices based on the _OSI return value. If macOS is not recognized, certain features may remain unavailable.
+•	This patch makes firmware identify macOS as Windows, activating hidden features such as I2C touchpads and battery management.
           ''',
   };
 
   static const ssdtRHUB = {
     'name': 'SSDT-RHUB',
-    'remark': 'USB端口重置与修正',
+    'remark': 'USB port reset and correction',
     'note': '''
-•	某些OEM违反了ACPI规范，这导致在启动macOS时出现问题。为了解决这个问题，需要关闭RHUB设备，并强制macOS手动重建端口。
-•	该补丁在 macOS 启动时重置 USB 控制器(包括EHC1,EHC2等USB设备屏蔽和更名),使得所有 USB 端口可以正确识别,并配合 USB 映射（如:UTBMap.kext）使用,以确保 USB 设备正常工作。
-• 通常适用于桌面端400系主板(华硕等)以及移动端IceLake平台(戴尔,联想等)。
+•	Some OEM firmware does not follow ACPI specifications, which can cause macOS startup issues. This patch disables the RHUB device and forces macOS to rebuild the ports.
+•	This patch resets the USB controller during macOS startup, including disabling and renaming USB devices such as EHC1 and EHC2. It helps macOS detect USB ports correctly and works with USB maps such as UTBMap.kext.
+• Usually for 400-series desktop motherboards (such as ASUS) and mobile Ice Lake platforms (such as Dell and Lenovo).
 ''',
   };
 
   static const ssdtBridge = {
     'name': 'SSDT-Bridge',
-    'remark': '为缺失的 PCI 设备路径创建桥接',
+    'remark': 'Create bridges for missing PCI device paths',
     'note': '''
-•	一些主板或设备的 PCI 设备路径可能在 macOS 下无法正确识别，导致设备无法正常工作，例如: 显卡、声卡、无线网卡等。
-•	该补丁会为这些设备创建正确的 PCI 桥接，确保 macOS 能够正确识别并使用这些 PCI 设备。
+•	Some motherboard or device PCI paths may not be recognized correctly by macOS, preventing devices such as graphics cards, audio devices and Wi-Fi adapters from working.
+•	This patch creates the correct PCI bridges so macOS can recognize and use these devices.
 ''',
   };
 
   static const ssdtAPIC = {
     'name': 'SSDT-APIC',
-    'remark': '修正APIC表,解决CPU内核panic问题(适用于HEDT服务器平台)',
+    'remark': 'Correct the APIC table to fix CPU kernel panics (for HEDT/server platforms)',
     'note': '''
-•	修复或重写 APIC 表中的 Processor ID,确保 macOS 能正确识别 CPU 核心数量和编号,避免内核 panic 或核心识别错误。
-•	需在固件中 Drop 掉原有 APIC 表，才能加载修补后的表。
-•	适用于X58, X79, X99, X299 等 Intel 服务器(HEDT)平台。
+•	Fixes or rewrites Processor IDs in the APIC table so macOS recognizes the CPU core count and numbering correctly, avoiding kernel panics or core-detection errors.
+•	The original APIC table must be dropped in firmware settings before the patched table can load.
+•	For Intel HEDT/server platforms such as X58, X79, X99 and X299.
 ''',
   };
 
   static const ssdtDMAR = {
     'name': 'SSDT-DMAR',
-    'remark': '移除DMAR保留内存区域,修复系统启动问题,网卡兼容性问题',
+    'remark': 'Remove reserved DMAR memory regions to fix boot and network adapter compatibility issues',
     'note': '''
-•	DMAR（DMA Remapping Table）是 Intel VT-d 虚拟化技术的一部分，用于 IOMMU（输入输出内存管理单元）支持。
-•	该补丁会移除 DMAR 表中导致问题的保留内存区域，从而避免 macOS 误读 DMAR 导致系统无法启动。
-•	为 VT-d 兼容性提供支持，让 VT-d 在 macOS Big Sur 及更新版本中正常工作，尤其是涉及使用 DriverKit 驱动的硬件。
-•	macOS 支持 VT-d，但某些主板或 BIOS 提供的 DMAR 表存在兼容性问题，可能导致 macOS 在解析 ACPI DMAR 表时内核崩溃、卡启动、系统不稳定等问题(卡在 AppleACPICPU、IOPCI、AppleVTD 相关日志位置)。
-•	支持的硬件范围： I225 网卡、Aquantia 网卡、部分 WiFi 设备等。
+•	DMAR (DMA Remapping Table) is part of Intel VT-d virtualization technology and provides IOMMU (Input-Output Memory Management Unit) support.
+•	This patch removes problematic reserved memory regions from the DMAR table to prevent macOS from misreading DMAR data and failing to boot.
+•	Improves VT-d compatibility on macOS Big Sur and later, especially for hardware using DriverKit drivers.
+•	macOS supports VT-d, but some motherboard or BIOS DMAR tables have compatibility issues that may cause kernel panics, boot hangs or instability while parsing ACPI DMAR (often around AppleACPICPU, IOPCI or AppleVTD log messages).
+•	Supported hardware includes I225 and Aquantia network adapters and some Wi-Fi devices.
 •	需在固件中 Drop 掉原有 DMAR 表，才能加载修补后的表。
-•	适用 CPU： 任何支持 VT-d 技术的处理器。
+•	Compatible CPUs: any processor that supports VT-d.
 ''',
   };
 
   static const ssdtSBUSMCHC = {
     'name': 'SSDT-SBUS-MCHC',
-    'remark': '添加系统总线SMBus支持',
+    'remark': 'Add system bus (SMBus) support',
     'note': '''
-•	macOS 需要 SMBus（System Management Bus） 设备才能正确运行某些服务，如：
-  I2C 触摸板，电池管理，光感自动亮度调节，某些 Wi-Fi / 蓝牙设备
-•	SSDT-SBUS-MCHC 通过在 ACPI 中添加 SBUS（系统管理总线）和 MCHC（内存控制器）设备，使 macOS 认为这是一个原生的 Apple 设备，确保相关功能正常工作。
-•	如果设备 I2C 触摸板、电池信息、自动亮度调节无法使用，可以尝试启用该补丁。
+•	macOS requires an SMBus (System Management Bus) device for certain services, such as:
+  I2C touchpads, battery management, ambient-light brightness control, and some Wi-Fi/Bluetooth devices.
+•	SSDT-SBUS-MCHC adds SBUS (System Management Bus) and MCHC (Memory Controller) devices to ACPI so macOS recognizes a compatible Apple-style device and related features work correctly.
+•	Try this patch if the I2C touchpad, battery information or automatic brightness control is not working.
 ''',
   };
 
   static const ssdtIMEI = {
     'name': 'SSDT-IMEI',
-    'remark': '修复核显加速失败问题(通常适用于Ivy Bridge和 Sandy Bridge)',
+    'remark': 'Fix integrated graphics acceleration issues (usually for Ivy Bridge and Sandy Bridge)',
     'note': '''
-•	Intel Management Engine(简称IMEI)是用于连接管理引擎的硬件接口,只有在旧平台(Sandy/Ivy)和某些主板缺少 MEI/IMEI/HECI 设备时才需要
-•	适用于Intel第3代Ivy Bridge处理器,6系主板混合时(例如：i3 3225处理器，H61主板),核显加速问题
-•	适用于Intel第2代Sandy Bridge处理器,7系主板混合时(例如：i5 2500k处理器，B75主板),核显加速问题
-•	Intel第3代Ivy Bridge处理器搭配7系主板,以及Intel第2代Sandy Bridge处理器搭配6系主板,不需要此SSDT!
-• Intel第4代Haswell及更新平台,通常能正确实现 MEI/IMEI/HECI 设备,不需要此SSDT!
+•	Intel Management Engine Interface (MEI/IMEI/HECI) is a hardware interface for the management engine. This patch is needed only on older Sandy/Ivy Bridge platforms or motherboards missing the device.
+•	For 3rd-generation Intel Ivy Bridge CPUs paired with 6-series motherboards (for example, an i3-3225 with H61) when integrated graphics acceleration fails.
+•	For 2nd-generation Intel Sandy Bridge CPUs paired with 7-series motherboards (for example, an i5-2500K with B75) when integrated graphics acceleration fails.
+•	This SSDT is not needed for 3rd-generation Ivy Bridge CPUs with 7-series motherboards or 2nd-generation Sandy Bridge CPUs with 6-series motherboards.
+• 4th-generation Intel Haswell and newer platforms usually provide MEI/IMEI/HECI correctly and do not need this SSDT.
           ''',
   };
 
   static const ssdtFixShutdown = {
     'name': 'SSDT-FixShutdown',
-    'remark': '修复关机变重启或关机不断电问题',
+    'remark': 'Fix shutdown turning into restart or the system remaining powered on',
     'note': '''
-•	修复某些主板在macOS执行关机（S5）时，有时不会完全关闭 USB 控制器电源导致无法正常关机问题(关机变重启或关机不断电)
-•	需要搭配 ACPI 重命名补丁： _PTS -> ZPTS 
+•	Fixes shutdown issues on some motherboards where macOS does not fully power off the USB controller in S5, causing a restart or leaving the system powered on.
+•	Requires the ACPI rename patch: _PTS -> ZPTS.
 ''',
   };
 
   static const checkSystemState = {
     'name': 'Check-System-State',
-    'remark': '检查当前系统状态,主要查看是否支持S3睡眠(非定制SSDT)',
+    'remark': 'Check the current system state, mainly to determine S3 sleep support (diagnostic only; does not generate an SSDT)',
     'note': '''
-•	检查当前机器是否为AOAC机器(非定制SSDT)
-•	检查当前BIOS设置中系统状态,主要查看是否支持S3睡眠(非定制SSDT)
-•	注意:非AOAC机器才兼容S3睡眠,AOAC机器与S3睡眠冲突,不支持S3睡眠!
-•	如果非AOAC机器(AOAC机器不支持S3睡眠,不用往下看)检查结果显示系统状态不支持S3睡眠,可能存在如下几种情况:
-  1. 主板固件支持S3睡眠,但是BIOS设置中未开启S3睡眠,开启后可支持S3睡眠
-  2. 主板固件物理未阉割 S3,只是 DSDT 未定义 _S3 方法,补全 _S3 方法有概率修复 S3 睡眠问题
-  3. 主板固件物理阉割 S3,完全不支持S3睡眠,就算补全 _S3 方法,也无法修复 S3 睡眠问题
+•	Checks whether the current machine uses AOAC (diagnostic only; does not generate an SSDT).
+•	Checks the current BIOS system state, mainly to determine whether S3 sleep is supported (diagnostic only; does not generate an SSDT).
+•	Note: S3 sleep is supported only on non-AOAC systems. AOAC systems conflict with S3 sleep and do not support it.
+•	If a non-AOAC system reports that S3 sleep is unsupported, one of the following may apply (AOAC systems do not support S3 sleep):
+  1. The motherboard firmware supports S3 sleep, but it is disabled in BIOS. Enable it in BIOS.
+  2. The firmware supports S3, but the DSDT does not define the _S3 method. Adding the _S3 method may fix sleep.
+  3. The firmware has removed S3 support entirely. Adding the _S3 method cannot restore it.
 ''',
   };
 
   static const checkAOAC = {
     'name': 'Check-AOAC',
-    'remark': '检查当前是否为AOAC机器(非定制SSDT)',
+    'remark': 'Check whether the current machine uses AOAC (diagnostic only; does not generate an SSDT)',
     'note': '''
-•	根据FACP.aml检查当前是否为AOAC机器(非定制SSDT)
-•	注意:非AOAC机器才兼容S3睡眠,AOAC机器与S3睡眠冲突,不支持S3睡眠!AOAC机器常见于笔记本
-•	AOAC机器一旦进入S3睡眠,可能出现：睡眠后无法被唤醒，呈现死机状态，只能强制关机。建议禁用S3睡眠。
-•	AOAC机器建议考虑如下解决方案:
-  1. 解锁BIOS,禁用AOAC(通常很难办到,但是最稳定)
-  2. 禁用S3睡眠 (在BIOS中禁用S3睡眠,或者SSDT-S3-DISABLE禁用S3睡眠)
-  3. 关闭独显供电电源
-  4. 使用 NVMeFix.kext 开启 SSD 的 APST
-  5. 启用 ASPM（BIOS 高级选项启用ASPM,SSDT 补丁启用 L1）
+•	根据FACP.amlCheck whether the current machine uses AOAC (diagnostic only; does not generate an SSDT)
+•	Note: S3 sleep is supported only on non-AOAC systems. AOAC systems conflict with S3 sleep and do not support it.AOAC机器常见于笔记本
+•	If an AOAC system enters S3 sleep, it may fail to wake and appear frozen, requiring a forced shutdown. Disabling S3 sleep is recommended.
+•	For AOAC systems, consider these options:
+  1. Unlock the BIOS and disable AOAC (usually difficult, but the most stable solution).
+  2. Disable S3 sleep in BIOS or use SSDT-S3-DISABLE.
+  3. Turn off power to the discrete GPU.
+  4. Use NVMeFix.kext to enable APST for the SSD.
+  5. Enable ASPM in BIOS Advanced settings and enable L1 with an SSDT patch.
 ''',
   };
 
   static const ssdtGPRW = {
     'name': 'SSDT-GPRW',
-    'remark': '修复由于USB控制器导致睡眠即醒问题',
+    'remark': 'Fix immediate wake caused by the USB controller',
     'note': '''
-•	将GPRW重命名为XPRW,修复即时唤醒问题(注意:可能导致USB键盘无法唤醒设备,可以通过电源键唤醒)
-•	SSDT-GPRW比较常用,因为绝大多数平台都是GPRW方法,极少数平台提供并使用UPRW方法
-•	适用于Skylake及更新平台
+•	Rename GPRW to XPRW to fix immediate wake. Note: a USB keyboard may no longer wake the device; use the power button instead.
+•	SSDT-GPRW is more common because most platforms use the GPRW method; only a few use UPRW.
+•	For Skylake and newer platforms.
 ''',
   };
 
   static const ssdtUPRW = {
     'name': 'SSDT-UPRW',
-    'remark': '修复由于USB控制器导致睡眠即醒问题',
+    'remark': 'Fix immediate wake caused by the USB controller',
     'note': '''
-•	将GPRW重命名为XPRW,修复即时唤醒问题(注意:可能导致USB键盘无法唤醒设备,可以通过电源键唤醒)
-•	很少用到SSDT-UPRW,因为绝大多数平台都是GPRW方法,极少数平台提供并使用UPRW方法
-•	适用于Skylake及更新平台
+•	Rename GPRW to XPRW to fix immediate wake. Note: a USB keyboard may no longer wake the device; use the power button instead.
+•	SSDT-UPRW is rarely needed because most platforms use GPRW; only a few use UPRW.
+•	For Skylake and newer platforms.
 ''',
   };
   static const ssdtLID = {
     'name': 'SSDT-LID',
-    'remark': '修复睡眠按键睡眠问题(适用于笔记本)',
+    'remark': 'Fix sleep-button issues (for laptops)',
     'note': '''
-•	某些电脑通过睡眠按键SLPB（PNP0C0E） 进入睡眠时,由于 ACPI 传递错误参数,导致 macOS 误认为是关机,可能导致:直接重启,睡眠后崩溃,或者睡眠成功但系统状态损坏
-•	在按下睡眠键时伪装“盖子合上”，把危险的 PNP0C0E 睡眠强制转换成安全稳定的 PNP0C0D 睡眠
-•	通常适用于笔记本电脑
+•	On some computers, pressing the SLPB (PNP0C0E) sleep button passes incorrect ACPI arguments, causing macOS to interpret sleep as shutdown. This may cause an immediate restart, a crash after sleep, or corrupted system state.
+•	When the sleep button is pressed, emulate a closed lid and convert the unsafe PNP0C0E sleep event to the safer PNP0C0D lid-close event.
+•	Usually for laptops.
 ''',
   };
 
   static const ssdtWakeScreen = {
     'name': 'SSDT-WakeScreen',
-    'remark': '修复唤醒后需按任意键亮屏问题',
+    'remark': 'Fix displays that require a key press to turn on after waking',
     'note': '''
-•	修复某些机器唤醒后需按任意键才能亮屏的问题
+•	Fixes an issue where some systems require a key press to turn on the display after waking.
 ''',
   };
 
   static const ssdtLED = {
     'name': 'SSDT-LED',
-    'remark': '修复唤醒后电源键呼吸灯异常问题(适用于联想笔记本)',
+    'remark': 'Fix abnormal power-button breathing-light behavior after wake (for Lenovo laptops)',
     'note': '''
-•	修复某些联想笔记本唤醒后 A 面呼吸灯和电源键呼吸灯未恢复正常的问题
-•	修复某些联想笔记本上唤醒后 F4 麦克风指示灯状态不正常的问题
-•	主要适用于联想系列笔记本,其他品牌笔记本通常不适用
+•	Fixes lid and power-button breathing lights that do not return to normal after waking on some Lenovo laptops.
+•	Fixes abnormal F4 microphone indicator behavior after waking on some Lenovo laptops.
+•	Primarily for Lenovo laptops; usually not applicable to other brands.
 ''',
   };
 
   static const ssdtS3Disable = {
     'name': 'SSDT-S3-DISABLE',
-    'remark': '禁用系统 S3 睡眠状态(修复S3睡眠唤醒崩溃,重启或关机问题)',
+    'remark': 'Disable system S3 sleep (fixes crashes, restarts or shutdown issues when waking from S3)',
     'note': '''
-•	仅禁用macOS系统下 S3 睡眠状态,避免macOS系统唤醒时出现系统崩溃、重启或关机
-•	禁用后,仅macOS不再支持S3睡眠(点击睡眠按钮或者显示器进入节能模式,屏幕关闭,但是主机仍然会运行,风扇也不会停止运转)
-•	禁用macOS系统下 S3 睡眠状态后,不再需要修改macOS任何系统设置,可以不用关闭节能模式(在此之前,你可能需要修改系统设置->不活跃时关闭显示器->永不)
-•	适用场景:在没有修复睡眠问题时,macOS系统设置里节能模式开启("不活跃时关闭显示器->10分钟"),系统进入睡眠状态后,当唤醒macOS系统,可能出现系统崩溃、重启或关机.此时可以禁用S3睡眠状态,即可修复该问题.
-•	需要搭配 ACPI 重命名补丁： _S3 -> XS3 
+•	Disables S3 sleep only in macOS to prevent crashes, restarts or shutdowns when waking.
+•	After disabling it, macOS no longer supports S3 sleep. The display may turn off, but the computer and fans continue running.
+•	After disabling S3 sleep in macOS, you do not need to change other macOS settings or disable power saving. Previously, you may have needed to set System Settings → Turn display off when inactive → Never.
+•	Use this when sleep issues persist and macOS power settings allow the display to turn off after 10 minutes. Waking from sleep may cause a crash, restart or shutdown. Disabling S3 sleep can fix this.
+•	Requires the ACPI rename patch: _S3 -> XS3.
 ''',
   };
 
   static const ssdtFACP = {
     'name': 'SSDT-FACP',
-    'remark': '热重启修改为冷重启,修复部分硬件不可用的问题',
+    'remark': 'Change warm reboot to cold reboot to fix some hardware becoming unavailable',
     'note': '''
-•	热重启修改为冷重启，修复部分平台从Windows重启到macOS后,导致部分硬件不可用的问题。(比如：声卡,WiFi,蓝牙)
-•	注意: 没有SSDT-FACP.aml生成! 只生成ACPI - Patch补丁! 
+•	Changes warm reboot to cold reboot to fix hardware that becomes unavailable when restarting from Windows into macOS (for example, audio, Wi-Fi or Bluetooth).
+•	Note: SSDT-FACP.aml is not generated. Only an ACPI patch is created. 
 ''',
   };
 
   static const ssdtGPUSPOOF = {
     'name': 'SSDT-GPU-SPOOF',
-    'remark': '显卡设备 ID 映射',
+    'remark': 'GPU device ID mapping',
     'note': '''
-• 用于 AMD 显卡设备 ID 映射场景，通过 ACPI 注入兼容设备 ID，让系统加载对应图形驱动。
-• 仅建议用于 RapidEFI 兼容性数据中明确标记需要设备 ID 映射的型号。
+• 用于 AMD GPU device ID mapping场景，通过 ACPI 注入兼容设备 ID，让系统加载对应图形驱动。
+• Use only for models explicitly marked as requiring device ID mapping in RapidEFI compatibility data.
 ''',
   };
 
   static const ssdtPCIDISABLE = {
     'name': 'SSDT-PCI-DISABLE',
-    'remark': 'ACPI 设备屏蔽',
+    'remark': 'ACPI device blocking',
     'note': '''
-• 用于在 ACPI 层处理不适合交给 macOS 驱动的 PCI 设备，例如不兼容显卡、NVMe 控制器或其他扩展设备。
-• 笔记本优先尝试电源级停用；如果固件没有对应电源方法，再降级到驱动层规避。
-• 台式机、NUC、HEDT 默认使用通用规避方式，避免依赖机器固件里通常不存在的独显电源方法。
-• 所有方案都需要有效 ACPI Path；如果硬件报告缺失 ACPI Path，会自动跳过该设备。
+• Handles PCI devices at the ACPI level when they should not be exposed to macOS drivers, such as incompatible graphics cards, NVMe controllers or other expansion devices.
+• On laptops, try power-level disabling first. If the firmware has no matching power method, fall back to driver-level avoidance.
+• Desktops, NUCs and HEDT systems use a general avoidance method by default, avoiding reliance on discrete-GPU power methods that are often absent from firmware.
+• All methods require a valid ACPI path. Devices without an ACPI path in the hardware report are skipped automatically.
 ''',
   };
   static const ssdtRMNE = {
     'name': 'SSDT-RMNE',
-    'remark': '仿冒有线网卡设备(适用于没有有线网卡的笔记本)',
+    'remark': 'Emulate a wired network adapter (for laptops without Ethernet)',
     'note': '''
-•	为Hackintosh系统提供NullEthernet仿冒虚拟网卡，用于解决 iMessage、Facetime、iCloud 等 Apple 服务对内建网络设备的依赖
+•	Provides a NullEthernet virtual adapter for Hackintosh systems to satisfy Apple services such as iMessage, FaceTime and iCloud that expect a built-in network device.
   ''',
   };
 
   static const ssdtGPI0 = {
     'name': 'SSDT-GPI0',
-    'remark': '修复笔记本I2C触摸板问题(适用于笔记本)',
+    'remark': 'Fix laptop I2C touchpad issues (for laptops)',
     'note': '''
-•	通过修复ACPI硬件节点挂载,确保在macOS系统启用该设备,修复部分I2C触控板无法正常识别问题
-•	SSDT-GPI0 解决驱动挂载硬件设备问题,SSDT-XOSI 主要用于修复 BIOS/ACPI 初始化逻辑与操作系统识别不兼容的问题(某些时候可以修复触控板问题)
+•	Fixes ACPI device-node attachment so macOS can enable the device and recognize certain I2C touchpads.
+•	SSDT-GPI0 helps drivers attach to hardware devices. SSDT-XOSI mainly fixes incompatibilities between BIOS/ACPI initialization and OS detection; it may also fix some touchpad issues.
 
 ''',
   };
 
   static const ssdtCPUR = {
     'name': 'SSDT-CPUR',
-    'remark': 'B850,B650,B550,A520芯片组的CPU重命名(仅适用于Ryzen平台)',
+    'remark': 'CPU renaming for B850, B650, B550 and A520 chipsets (Ryzen platforms only)',
     'note': '''
-•	适用于B850,B650,B550,A520芯片组的CPU重命名,修复AMD平台无法识别CPU导致的崩溃问题(预制SSDT补丁时才推荐使用)
-•	定制SSDT补丁时,建议使用定制的SSDT-PLUG即可!(AMD Ryzen平台,在定制SSDT时,自动更名为SSDT-PLUG-ALT)
+•	Renames the CPU on B850, B650, B550 and A520 chipsets to fix crashes caused by AMD platforms failing to identify the CPU. Recommended only when generating a preset SSDT patch.
+•	When customizing SSDT patches, use the customized SSDT-PLUG. On AMD Ryzen platforms, it is automatically renamed to SSDT-PLUG-ALT.
 ''',
   };
 
   static const ssdtPLUGALT = {
     'name': 'SSDT-PLUG-ALT',
-    'remark': '修复电源管理(适用于Intel 12代及以上，部分AMD Ryzen等平台)',
+    'remark': 'Fix power management (for Intel 12th-generation and newer and some AMD Ryzen platforms)',
     'note': '''
-•	macOS 依赖 CPU 电源管理插件（PluginType）来调节 CPU 频率，提高能效和续航。
-•	该补丁会修改 CPU 定义，使 macOS 认为它是 Apple 设备所需的 plugin-type = 1 处理器，从而正确加载 CPU 变频管理，提高性能和功耗控制。
-•	适用于Intel Alder Lake 12代及以上,以及部分AMD Ryzen平台 
+•	macOS relies on the CPU power-management plugin (PluginType) to adjust CPU frequency and improve efficiency and battery life.
+•	This patch modifies the CPU definition so macOS recognizes it as a processor requiring plugin-type = 1, allowing CPU frequency management to load correctly and improving performance and power control.
+•	For Intel Alder Lake 12th-generation and newer and some AMD Ryzen platforms.
 ''',
   };
 
   static const ssdtAWAC = {
     'name': 'SSDT-AWAC',
-    'remark': '禁用AWAC(现代计时器)(适用于Intel Coffee Lake 8代及以上)',
+    'remark': 'Disable AWAC (modern timer) (for Intel Coffee Lake 8th-generation and newer)',
     'note': '''
-•	禁用AWAC(现代计时器),同时启用或仿冒传统RTC
-•	适用于Intel Coffee Lake 8代及以上
+•	Disables AWAC (the modern timer) and enables or emulates the legacy RTC.
+•	For Intel Coffee Lake 8th-generation and newer.
 ''',
   };
 
   static const ssdtUNC = {
     'name': 'SSDT-UNC',
-    'remark': '所有原生X99(C612)主板和大多数原生X79(C602)主板需要',
+    'remark': 'Required by all native X99 (C612) motherboards and most native X79 (C602) motherboards',
     'note': '''
-•	此 SSDT 适用于所有 X99 主板以及多数 X79 主板，主要功能是禁用 ACPI 中未使用的设备，从而防止 IOPCIFamily 引起内核崩溃（kernel panic）。
-•	适用主板： 所有原生X99(C612)主板和大多数原生X79(C602)主板。
+•	This SSDT is for all X99 and most X79 motherboards. It disables unused ACPI devices to prevent IOPCIFamily-related kernel panics.
+•	Motherboards: all native X99 (C612) and most native X79 (C602) boards.
 ''',
   };
 
   static const ssdtRTC0RANGE = {
     'name': 'SSDT-RTC0-RANGE',
-    'remark': '启用或仿冒传统RTC计时器,并修复RTC范围(适用于所有原生X99(C612)和X299主板)',
+    'remark': 'Enable or emulate the legacy RTC timer and fix the RTC range (for all native X99/C612 and X299 motherboards)',
     'note': '''
-•	启用或仿冒传统RTC计时器,并修复RTC范围。
-• 解决开机时间不正确、RTC 相关错误、睡眠唤醒问题等。
-•	此 SSDT 适用于所有 X99(C612) 主板以及X299 主板
+•	Enables or emulates the legacy RTC timer and fixes the RTC range.
+• Fixes incorrect system time, RTC-related errors and sleep/wake issues.
+•	This SSDT is for all X99 (C612) and X299 motherboards.
 ''',
   };
 
   static const ssdtDTGP = {
     'name': 'SSDT-DTGP',
-    'remark': '添加DTGP支持',
+    'remark': 'Add DTGP support',
     'note': '''
-•	注入硬件设备属性,修复部分显卡,声卡,雷电卡等ACPI问题(没有 DTGP 方法支持时，这些属性注入可能会失败或不起作用！)
+•	Injects hardware device properties to fix ACPI issues with some graphics cards, audio devices and Thunderbolt cards. Property injection may fail or have no effect if the DTGP method is unavailable.
 ''',
   };
 
   static const ssdtDMAC = {
     'name': 'SSDT-DMAC',
-    'remark': '仿冒一个标准DMA控制器',
+    'remark': 'Emulate a standard DMA controller',
     'note': '''
-•	仿冒一个标准 DMA Controller（直接内存访问控制器）的虚拟设备控制器（PNP0200）, 补全 ACPI 资源表,让 macOS 正常识别 LPC 总线设备和 DMA 功能
-•	HEDT/服务器平台通常不需要
-•	添加缺失的部件,这只是一种完善方案,非必要!
+•	Creates a virtual standard DMA Controller (PNP0200) and completes the ACPI resource table so macOS can recognize LPC bus devices and DMA functionality.
+•	Usually not needed on HEDT/server platforms.
+•	Adds a missing component as an optional completeness improvement; not required.
 ''',
   };
 
   static const ssdtPWRB = {
     'name': 'SSDT-PWRB',
-    'remark': '仿冒一个标准PWRB控制器',
+    'remark': 'Emulate a standard PWRB controller',
     'note': '''
-•	仿冒一个标准 Power Button（PNP0C0C）设备,让 macOS 正常识别系统电源按钮、支持睡眠和唤醒
-•	部分 BIOS/主板 ACPI 树里没有 PNP0C0C,macOS 无法正确处理电源按钮,可能导致无法睡眠、无法唤醒、菜单栏电源按钮不可用
-•	添加缺失的部件,这只是一种完善方案,非必要!
+•	Emulates a standard Power Button (PNP0C0C) device so macOS can recognize the system power button and support sleep and wake.
+•	Some BIOS/motherboard ACPI trees lack PNP0C0C, preventing macOS from handling the power button correctly and potentially causing sleep/wake or menu power-button issues.
+•	Adds a missing component as an optional completeness improvement; not required.
 ''',
   };
 
   static const ssdtSLPB = {
     'name': 'SSDT-SLPB',
-    'remark': '仿冒一个标准SLPB控制器',
+    'remark': 'Emulate a standard SLPB controller',
     'note': '''
-•	仿冒一个标准 Sleep Button（PNP0C0E）设备，让 macOS 正确识别系统睡眠按钮，实现睡眠和唤醒功能
-•	部分 BIOS/主板 ACPI 树里没有 PNP0C0E,macOS 无法正确处理睡眠按钮,可能导致无法睡眠、无法唤醒、菜单栏睡眠按钮不可用
-•	PNP0C0E睡眠修正方法时,需要此部件!
-•	添加缺失的部件,这只是一种完善方案,非必要!
+•	Emulates a standard Sleep Button (PNP0C0E) device so macOS can recognize the system sleep button and support sleep and wake.
+•	Some BIOS/motherboard ACPI trees lack PNP0C0E, preventing macOS from handling the sleep button correctly and potentially causing sleep/wake or menu sleep-button issues.
+•	This component is required when using the PNP0C0E sleep-fix method.
+•	Adds a missing component as an optional completeness improvement; not required.
 ''',
   };
 
   static const ssdtMEM2 = {
     'name': 'SSDT-MEM2',
-    'remark': '仿冒一个IGPU所需的MEM2设备',
+    'remark': 'Emulate the MEM2 device required by the integrated GPU',
     'note': '''
-•	添加 IGPU 所需的 MEM2 ACPI 设备,修复 IGPU 相关问题
-•	补充核显内存映射，避免驱动初始化失败
-•	适用范围: Haswell ~ Kaby Lake，仅核显系统。通常仅独显不需要此SSDT!
+•	Adds the MEM2 ACPI device required by the integrated GPU and fixes related issues.
+•	Completes integrated graphics memory mapping to prevent driver initialization failures.
+•	For Haswell through Kaby Lake systems using integrated graphics only. Systems using only a discrete GPU usually do not need this SSDT.
 ''',
   };
 }
