@@ -547,9 +547,9 @@ class SSDT {
               .toList();
 
           if (mixedTables.length == 1) {
-            Log('正在反编译 ${mixedTables.first} 文件...');
+            Log('Disassembling ${mixedTables.first}...');
           } else {
-            Log('正在批量反编译 DSDT.aml 和 SSDT.aml 文件...');
+            Log('Disassembling DSDT.aml and SSDT.aml in batch...');
           }
 
           final dsdtPath = path.join(fileOrFolderPath, dsdt);
@@ -629,7 +629,7 @@ class SSDT {
           d.acpiTables.clear();
         }
       } else if (File(fileOrFolderPath).existsSync()) {
-        Log("正在加载 ${path.basename(fileOrFolderPath)}...");
+        Log("Loading ${path.basename(fileOrFolderPath)}...");
         final (result, failed) = await d.loadTable(fileOrFolderPath);
         if (d.tableSignature(fileOrFolderPath) != "DSDT") {
           Log.warning("Invalid DSDT file. Please select a valid DSDT file again!");
@@ -918,10 +918,10 @@ class SSDT {
             )
             .join("\n");
         hasVar = scope.contains(varS);
-        Log("=> $varS 变量${hasVar ? '存在' : '不存在'}");
+        Log("=> Variable $varS ${hasVar ? 'exists' : 'does not exist'}");
       }
     } else {
-      Log("=> 未找到 _STA 方法/名称");
+      Log("=> _STA method/name not found");
     }
 
     /// 检查是否需要为 _STA => XSTA 生成唯一的补丁
@@ -973,7 +973,7 @@ class SSDT {
           return true;
         }
       } catch (e) {
-        Log.error("处理IntObj类型发生错误: $e");
+        Log.error("Error processing IntObj: $e");
         return true;
       }
     }
@@ -989,11 +989,11 @@ class SSDT {
             .join("\n");
         if (staScope.split("Return (").length - 1 > 1 ||
             !staScope.contains("Return (0x0F)")) {
-          Log('=> 存在多个返回语句，或者返回值不是 Return (0x0F)');
+          Log('=> Multiple return statements found, or the return value is not Return (0x0F)');
           return true;
         }
       } catch (e) {
-        Log.error("处理MethodObj类型发生错误: $e");
+        Log.error("Error processing MethodObj: $e");
         return true;
       }
     }
@@ -1577,7 +1577,7 @@ class SSDT {
             devices[name] = val;
           } catch (e) {
             Log.error("Invalid custom IRQ list format! Separate devices with spaces and IRQ values with commas.");
-            Log("=> 示例：RTC:0 IPIC:2 TMR:8,11 \n");
+            Log("=> Example: RTC:0 IPIC:2 TMR:8,11 \n");
             // 错误,返回空字典
             return ({}, []);
           }
@@ -1665,7 +1665,7 @@ class SSDT {
           } catch (e) {
             // "                    Method (_HID, 0, NotSerialized)  // _HID: Hardware ID"
             // 无法获取到 _HID ,忽略错误，继续解析下一行
-            Log.error("=> _HID 解析错误: $e");
+            Log.error("=> _HID parsing error: $e");
           }
         } else {
           // 没有双引号，无法获取 _HID，跳过
@@ -2594,8 +2594,8 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "HPET", 0x00000000)
         "Table": nativePnlf.table,
       });
     } else {
-      Log("=> 未找到原生 PNLF 设备!");
-      Log("=> 无需生成 PNLF to XNLF 重命名补丁!");
+      Log("=> Native PNLF device not found!");
+      Log("=> No PNLF-to-XNLF rename patch is required!");
     }
 
     // NBCF 二进制模式
@@ -2839,7 +2839,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PNLF", 0x00000000)
       comment += " - requires EC _STA to XSTA renames";
     }
 
-    Log("正在创建 $ssdtName.dsl…");
+    Log("Creating $ssdtName.dsl…");
 
     var ssdt = """
 DefinitionBlock ("", "SSDT", 2, "RAPID", "SsdtEC", 0x00001000)
@@ -3180,7 +3180,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CpuPlug", 0x00003000)
             table: table,
           );
           if (uid.isEmpty) {
-            Log("=> Not found!跳过…");
+            Log("=> Not found. Skipping…");
             continue;
           }
 
@@ -3191,7 +3191,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CpuPlug", 0x00003000)
             Log("=> UID: $uid0");
             procList.add({"proc": proc[0], "uid": uid0});
           } catch (e) {
-            Log("=> Not found!跳过…");
+            Log("=> Not found. Skipping…");
           }
         }
 
@@ -3904,7 +3904,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PMCR", 0x00001000)
           "Replace": padl + xstaHex + padr,
         });
       } else {
-        Log("=> Not found _STA 方法!");
+        Log("=> _STA method not found!");
       }
 
       final scopeAdr = d.getNamePaths(obj: "${task["device"]}._ADR");
@@ -4771,7 +4771,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "XOSI", 0x00001000)
     }
     Log("=> APIC table patching completed!");
     final String ssdtName = "SSDT-APIC";
-    Log("正在创建 $ssdtName.dsl…");
+    Log("Creating $ssdtName.dsl…");
     writeSSDT(ssdtName, ssdt);
 
     final acpi = {
@@ -5046,8 +5046,8 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       }
 
       final staIndex = d.findNextHex(index: staMethod[0][1]).$2;
-      Log("=> 在索引 $staIndex 找到 $devName: _STA 方法!");
-      Log("=> 生成 $devName: _STA 到 XSTA 的补丁");
+      Log("=> Found the _STA method for $devName at index $staIndex!");
+      Log("=> Generating the _STA-to-XSTA patch for $devName");
 
       final (padl, padr) = d.getShortestUniquePad(
         currentHex: staHex,
@@ -5160,19 +5160,19 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       Log("Checking $tableName…");
       if (methodPath.isEmpty) {
         // 查找是否存在 DTGP 方法
-        Log("正在检查是否存在 DTGP 方法...");
+        Log("Checking whether the DTGP method exists...");
         final dtgp = d.getMethodPaths(obj: "DTGP", table: table);
         if (dtgp.isNotEmpty && dtgp[0].isNotEmpty) {
           Log.warning(
             "=> 无需创建 SSDT-DTGP,已在 ${dtgp[0].first} 找到 DTGP 方法! 已终止操作！",
           );
         } else {
-          Log("=> 未找到 DTGP 方法!");
+          Log("=> DTGP method not found!");
         }
       }
     }
     if (methodPath.isEmpty) {
-      Log("=> 在上述所有ACPI表中均未找到 DTGP 方法! \n");
+      Log("=> No DTGP method was found in any of the ACPI tables above! \n");
       _ssdtDTGPPrebuilt();
     }
   }
@@ -5204,7 +5204,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       Log("Checking $tableName…");
 
       /// 根据设备ID: PNP0200 查找 DMA 设备
-      Log("正在查找 DMA (PNP0200) 设备...");
+      Log("Searching for the DMA (PNP0200) device...");
       final device = d.getDevicePathsWithHid(hid: "PNP0200", table: table);
       if (device.isNotEmpty && device[0].isNotEmpty) {
         Log.warning(
@@ -5212,12 +5212,12 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
         );
         return;
       } else {
-        Log("=> 未找到 DMA (PNP0200) 设备!");
+        Log("=> DMA (PNP0200) device not found!");
       }
     }
 
     if (devicePath.isEmpty) {
-      Log.warning("=> 在上述所有ACPI表中均未找到 DMA (PNP0200) 设备! 已终止操作！\n");
+      Log.warning("=> No DMA (PNP0200) device was found in any of the ACPI tables above. Operation aborted!\n");
       return;
     }
 
@@ -5367,21 +5367,21 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       var table = d.acpiTables[tableName];
       Log("Checking $tableName…");
       if (needsPts && pts.isEmpty) {
-        Log("正在检查是否存在 _PTS 方法...");
+        Log("Checking whether the _PTS method exists...");
         pts = d.getMethodInfo(obj: "_PTS", table: table);
         if (pts.isNotEmpty) {
-          Log("=> 已找到 ${pts.first} 方法!");
+          Log("=> Found the ${pts.first} method!");
         } else {
-          Log("=> 未找到 _PTS 方法!");
+          Log("=> _PTS method not found!");
         }
       }
       if (needsWak && wak.isEmpty) {
-        Log("正在检查是否存在 _WAK 方法...");
+        Log("Checking whether the _WAK method exists...");
         wak = d.getMethodInfo(obj: "_WAK", table: table);
         if (wak.isNotEmpty) {
-          Log("=> 已找到 ${wak.first} 方法!");
+          Log("=> Found the ${wak.first} method!");
         } else {
-          Log("=> 未找到 _WAK 方法!");
+          Log("=> _WAK method not found!");
         }
       }
       if ((!needsPts || pts.isNotEmpty) && (!needsWak || wak.isNotEmpty)) {
@@ -5688,7 +5688,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       // AOAC机器
       Log.warning("=> Note: This is an AOAC machine; macOS does not support S3 sleep!");
     } else {
-      Log.warning("=> 当前未检测到是否是AOAC机器,请自行确认!");
+      Log.warning("=> AOAC status could not be detected. Please verify it manually!");
       if (systemStatesNotSupported.isEmpty) {
         Log.warning(
           "=> 当前固件支持常见系统状态!如果不是AOAC机器,修复睡眠问题后,macOS可支持S3睡眠,反之不支持S3睡眠!",
@@ -6080,7 +6080,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "LID", 0x00000000)
       _ssdtSLPBPrebuilt();
     } else {
       String ssdtName = "SSDT-SLPB";
-      Log("正在创建 $ssdtName.sdl...");
+      Log("Creating $ssdtName.sdl...");
       String ssdt = "";
       if (hasStaMethod) {
         ssdt =
@@ -6683,7 +6683,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "GPI0", 0x00000000)
             table: table,
           );
           if (uid.isEmpty) {
-            Log("=> Not found!跳过…");
+            Log("=> Not found. Skipping…");
             continue;
           }
 
@@ -6694,7 +6694,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "GPI0", 0x00000000)
             Log("=> UID: $uid0");
             procList.add({"proc": proc[0], "uid": uid0});
           } catch (e) {
-            Log("=> Not found!跳过…");
+            Log("=> Not found. Skipping…");
           }
         }
 
@@ -7296,7 +7296,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
 
         if (hasMethod) {
           foundSet.add(method);
-          Log("=> 在 $tableName 中找到 $pciPath.$method 方法");
+          Log("=> Found method $pciPath.$method in $tableName");
         }
         if (foundSet.length == methods.length) {
           // 所有方法都已找到
@@ -7940,7 +7940,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
           );
 
     if (scope.isEmpty) {
-      Log("=> 未找到设备 $path 的 Scope");
+      Log("=> Scope for device $path not found");
       return {
         "valid": false,
         "path": path,
@@ -8122,11 +8122,11 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
 
       final batteries = d.getDevicePathsWithHid(hid: "PNP0C0A", table: table);
       if (batteries.isEmpty) continue;
-      Log("=> 在 $tableName 中检测到 ${batteries.length} 个电池设备:");
+      Log("=> Detected ${batteries.length} battery device(s) in $tableName:");
       for (final bat in batteries) {
-        Log("=> 电池设备: ${bat[0]}");
+        Log("=> Battery device: ${bat[0]}");
       }
-      Log("正在筛选有效电池设备...");
+      Log("Filtering valid battery devices...");
       for (final bat in batteries) {
         final path = bat[0].toString();
         final info = getDeviceAllInfo(
@@ -8156,7 +8156,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
         final hasBixOrBif = hasBif || hasBix;
 
         if (hasSTA && hasBST && hasBixOrBif) {
-          Log("=> 电池设备 $path 包含必要的方法（_STA/_BST/_BIX 或 _BIF）,有效电池!");
+          Log("=> Battery device $path contains the required methods (_STA/_BST/_BIX or _BIF) and is valid!");
           devices.add({
             "valid": true,
             "name": name,
@@ -8216,7 +8216,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
       );
 
       for (final ec in ecDevices) {
-        Log("=> EC设备: ${ec[0]}");
+        Log("=> EC device: ${ec[0]}");
       }
 
       for (final ec in ecDevices) {
@@ -8233,7 +8233,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
           collectNestedFieldLayouts: true,
         );
         if (!(ecInfo['valid'] ?? false)) {
-          Log.warning("=> EC设备 $ecPath 无效,已跳过!");
+          Log.warning("=> EC device $ecPath is invalid. Skipped!");
           continue;
         }
 
@@ -8381,7 +8381,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
     if (await writeSSDT(ssdtName, ssdt)) {
       makePlist(acpi: acpi, patches: patches, replace: true);
     } else {
-      Log.error('未写入 $ssdtName 的 ACPI 配置：SSDT 编译失败。');
+      Log.error('ACPI configuration for $ssdtName was not written: SSDT compilation failed.');
     }
   }
 
@@ -8424,7 +8424,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
         final devicePath = (device['path'] ?? device['scope'] ?? '')
             .toString()
             .trim();
-        Log("=> $devicePath 中的 ${mutex['text']} 同步等级为 $level,已生成置0补丁!");
+        Log("=> Synchronization level for ${mutex['text']} in $devicePath is $level. A patch to set it to 0 has been generated!");
         patches.add({
           "Comment":
               "Change Mutex ($mutexName, ${util.hexy(level, padTo: 2)} to 0)",
@@ -8573,14 +8573,14 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
     }
 
     if (renameMap.isNotEmpty) {
-      Log("=> 电池依赖方法: ${renameMap.keys.join(', ')}");
+      Log("=> Battery dependency methods: ${renameMap.keys.join(', ')}");
     } else {
-      Log("=> 电池依赖方法为空!");
-      Log("准备合并当前 ${batteryDevices.length} 个电池设备...");
+      Log("=> Battery dependency methods are empty!");
+      Log("Preparing to merge the current ${batteryDevices.length} battery device(s)...");
     }
     // 打印补丁
     for (final entry in renameMap.entries) {
-      Log("=> 生成重命名补丁: ${entry.key} -> ${entry.value}");
+      Log("=> Generating rename patch: ${entry.key} -> ${entry.value}");
     }
 
     // 转换为列表
@@ -8644,14 +8644,14 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
       ssdtName: ssdtName,
     );
     if (renameMap.isNotEmpty) {
-      Log("=> 电池依赖方法: ${renameMap.keys.join(', ')}");
+      Log("=> Battery dependency methods: ${renameMap.keys.join(', ')}");
     } else {
-      Log("=> 电池依赖方法为空!无需热补丁,已终止操作!");
+      Log("=> Battery dependency methods are empty!无需热补丁,已终止操作!");
       return;
     }
     // 打印补丁
     for (final entry in renameMap.entries) {
-      Log("=> 生成重命名补丁: ${entry.key} -> ${entry.value}");
+      Log("=> Generating rename patch: ${entry.key} -> ${entry.value}");
     }
 
     final externalLines = externals.map((x) => "    $x").join("\n");
@@ -10646,7 +10646,7 @@ $elseBranch
     List<Map<String, dynamic>> table,
   ) async {
     if (table.isEmpty) {
-      Log("=> 电池依赖表T为空");
+      Log("=> Battery dependency table T is empty");
       return;
     }
 
@@ -10672,7 +10672,7 @@ $elseBranch
     int printed = 0;
     const maxLines = 250;
 
-    Log("=> 依赖表T列表:");
+    Log("=> Dependency table T list:");
     for (final node in ordered) {
       if (printed >= maxLines) break;
 
@@ -10731,7 +10731,7 @@ $elseBranch
     }
 
     if (printed >= maxLines) {
-      Log.warning("=> 依赖表T输出过长,已截断 (maxLines=$maxLines)");
+      Log.warning("=> Dependency table T output is too long and has been truncated (maxLines=$maxLines)");
     }
     await Log.yieldToUi();
   }
@@ -11287,7 +11287,7 @@ $elseBranch
   /// smbusPath 设备PCI地址
   Future<void> _ssdtSBUSMCHC() async {
     if (!await ensureDSDT()) return;
-    Log("正在收集可能的总线设备…");
+    Log("Collecting possible bus devices…");
     String? busPath, busParent, tableName;
     final dev1F4 = getDevAtAdr(targetAdr: 0x001F0004);
     final dev1F3 = getDevAtAdr(
@@ -11323,7 +11323,7 @@ $elseBranch
     }
 
     if (busCheck == null) {
-      Log.warning("=> 未能找到有效的总线设备,已终止操作!");
+      Log.warning("=> No valid bus devices found. Operation aborted!");
       return;
     }
     // 解构变量
@@ -11454,21 +11454,21 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SBUSMCHC", 0x00000000)
   }) async {
     if (!checkIasl()) return;
     if (gpuPath == null || !util.checkACPIPath(acpiPath: gpuPath)) {
-      Log.warning("未提供有效的显卡ACPI路径! 已终止操作!");
+      Log.warning("No valid GPU ACPI path provided. Operation aborted!");
       return;
     }
     if (deviceId == null || deviceId.isEmpty || deviceId.length != 4) {
-      Log.warning("未提供有效的仿冒显卡ID! 已终止操作!");
+      Log.warning("No valid spoofed GPU device ID provided. Operation aborted!");
       return;
     }
     if (fakeModel == null || fakeModel.isEmpty) {
-      Log.warning("未提供有效的仿冒显卡名称！不会注入仿冒名称!");
+      Log.warning("No valid spoofed GPU name provided. The spoofed name will not be injected!");
     }
     bool adrOverflow = false;
     bool needBridge = false;
     bool sureDsdtOrACPI = d.acpiTables.isNotEmpty;
     if (sureDsdtOrACPI) {
-      Log("正在检查显卡设备 $gpuPath...");
+      Log("Checking GPU device $gpuPath...");
       // 检查显卡设备是否存在
       final (pciPath, overflow) = acpiDevicePath(sanitizeAcpiPath(gpuPath));
       if (pciPath != null && pciPath.isNotEmpty) {
@@ -11476,15 +11476,15 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SBUSMCHC", 0x00000000)
         // 检查 pciPath 是否存在 Method: _PRT
         bool foundMethod = _hasMethodInTables(gpuPath, ['_PRT']);
         if (!foundMethod) {
-          Log('=> 在 DSDT 或 SSDT 中未找到 $gpuPath 对应的 _PRT 方法!');
+          Log('=> No _PRT method for $gpuPath was found in the DSDT or SSDT!');
           needBridge = false;
         } else {
-          Log.warning("当前显卡路径 $gpuPath 可能隐藏真实设备!");
-          Log.warning("=> 设备 $gpuPath 存在 _PRT 方法,可能已隐藏真实设备,将注入一个 GFX0 设备!");
+          Log.warning("The current GPU path $gpuPath may hide the real device!");
+          Log.warning("=> Device $gpuPath has an _PRT method and may hide the real device. A GFX0 device will be injected!");
           needBridge = true;
         }
       } else {
-        Log.warning("=> 在 DSDT 或 SSDT 中未找到设备 $gpuPath! 已终止操作!");
+        Log.warning("=> Device $gpuPath was not found in the DSDT or SSDT. Operation aborted!");
         return;
       }
     } else {
@@ -11503,16 +11503,16 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SBUSMCHC", 0x00000000)
 
     if (adrOverflow) {
       needBridge = true;
-      Log.warning("=> 显卡设备 $gpuPath 的 _ADR 地址存在溢出情况!");
+      Log.warning("=> The _ADR address for GPU device $gpuPath overflows!");
       gpuPath = gpuPath.substring(0, gpuPath.lastIndexOf("."));
-      Log.warning("=> 回溯至父设备路径: $gpuPath 并注入一个 GFX0 设备!");
+      Log.warning("=> Tracing back to parent device path $gpuPath and injecting a GFX0 device!");
     }
 
     String ssdtName = "SSDT-$deviceId-GPU-SPOOF";
     Log("Creating $ssdtName.dsl...");
-    Log("=> 显卡设备路径:  $gpuPath");
-    Log("=> 仿冒显卡ID:  $deviceId");
-    Log("=> 仿冒显卡名称:  $fakeModel");
+    Log("=> GPU device path: $gpuPath");
+    Log("=> Spoofed GPU ID: $deviceId");
+    Log("=> Spoofed GPU name: $fakeModel");
 
     final dsmMethod = """
     Method (_DSM, 4, NotSerialized)
@@ -11631,11 +11631,11 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SBUSMCHC", 0x00000000)
     }
 
     if (p == null) {
-      Log("=> 未找到!");
+      Log("=> Not found!");
       return (matchedPCIPath, adrOverflow);
     }
     matchedPCIPath = deviceDict[p]!['path'];
-    Log("=> 已匹配到PCI路径: $matchedPCIPath");
+    Log("=> Matched PCI path: $matchedPCIPath");
     if (deviceDict[p]?["adr_overflow"] == true) {
       final overFlow = getAllMatches(deviceDict, deviceDict[p]?["path"]);
       List<dynamic> devs = [];
@@ -11646,8 +11646,8 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SBUSMCHC", 0x00000000)
         }
       }
       if (devs.isNotEmpty) {
-        Log.warning("设备路径中存在地址 _ADR 溢出的情况!");
-        Log.warning("以下设备可能会影响属性注入:");
+        Log.warning("The device path contains an _ADR address overflow!");
+        Log.warning("The following devices may affect property injection:");
         final uniqueSorted = devs.toSet().toList()..sort();
         for (var d in uniqueSorted) {
           Log.warning("=> $d");
@@ -11779,7 +11779,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SBUSMCHC", 0x00000000)
       if (plist.isEmpty) continue;
 
       final success = parser.savePlist(entry.key, plist);
-      Log(success ? '已成功保存 plist: ${entry.key}' : '保存 plist 失败: ${entry.key}');
+      Log(success ? 'Successfully saved plist: ${entry.key}' : 'Failed to save plist: ${entry.key}');
       Log('');
     }
   }
@@ -11855,7 +11855,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SBUSMCHC", 0x00000000)
 
     if (!isBatching && plist.isNotEmpty) {
       final success = parser.savePlist(plistPath, plist);
-      Log(success ? '已成功保存 plist: $plistPath' : '保存 plist 失败: $plistPath');
+      Log(success ? 'Successfully saved plist: $plistPath' : 'Failed to save plist: $plistPath');
       Log('');
     }
   }
@@ -12198,13 +12198,13 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SBUSMCHC", 0x00000000)
           if (replace) {
             // 在原位置替换更新
             section[index] = entry;
-            Log('=> 更新$patchType "$comment" 到 ${_plistName(type)}');
+            Log('=> Updated $patchType "$comment" in ${_plistName(type)}');
           } else {
-            Log('=> $patchType "$comment" 已存在于 ${_plistName(type)}，跳过...');
+            Log('=> $patchType "$comment" already exists in ${_plistName(type)}. Skipping...');
           }
         } else {
           // 不存在则追加
-          Log('=> 添加$patchType "$comment" 到 ${_plistName(type)}');
+          Log('=> Added $patchType "$comment" to ${_plistName(type)}');
           section.add(entry);
         }
       }
@@ -12221,18 +12221,18 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SBUSMCHC", 0x00000000)
               if (replace || oldValue != newValue) {
                 section[key] = newValue;
                 if (_lastACPIMatchMode != config.acpiMatchMode) {
-                  Log('=> 更新键 "$key" 的值为 "$newValue" 于 ${_plistName(type)}');
+                  Log('=> Updated key "$key" to "$newValue" in ${_plistName(type)}');
                 }
               } else {
                 if (_lastACPIMatchMode != config.acpiMatchMode) {
-                  Log('=> 键 "$key" 的值已是最新，跳过 ${_plistName(type)}');
+                  Log('=> Key "$key" already has the latest value. Skipping ${_plistName(type)}');
                 }
               }
             } else {
               // 不存在该 key → 添加
               section[key] = newValue;
               if (_lastACPIMatchMode != config.acpiMatchMode) {
-                Log('=> 添加键 "$key" 值 "$newValue" 到 ${_plistName(type)}');
+                Log('=> Added key "$key" with value "$newValue" to ${_plistName(type)}');
               }
             }
           }
