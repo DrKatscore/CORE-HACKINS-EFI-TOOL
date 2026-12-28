@@ -20,8 +20,8 @@
         "last_supported": "macOS 10.13.6 High Sierra",
         "oclp_supported": "macOS 10.14 Mojave ~ macOS Tahoe 26",
         "note": [
-            "Penryn首次发布于2007年,45nm工艺,是Conroe微架构的继承者，属于英特尔的Core 2系列",
-            "“原生支持”表示显卡免驱,无需补丁即可安装macOS(1代之前的平台除外,主板GMA显卡只能安装上古OS X 10.7版本),“补丁支持”表示CPU或显卡不在官方支持列表，需要OCLP打三方补丁",
+            "Penryn launched in 2007 using a 45 nm process. It succeeded the Conroe microarchitecture and belongs to Intel's Core 2 family.",
+            "“Native support” means macOS can be installed without graphics patches (except pre-1st-generation platforms; motherboard GMA graphics may only support OS X 10.7). “Patched support” means the CPU or GPU is not officially supported and requires third-party OCLP patches.",
             "With SSE4.1, patched support may extend to macOS Tahoe 26; otherwise, support is limited to macOS 10.11.6. As of September 2025, graphics patches support up to Sequoia 15, not Tahoe 26.",
             "SSE4 is required to boot macOS 10.12 Sierra and later, so Conroe and older processors are unsupported. Use CPU-Z to check CPU instruction-set support.",
             "Apple removed USB 1.1 drivers in macOS Ventura 13.x. For initial installation, use a driver-free PCIe-to-USB 3.0 expansion card or a USB 3.0 card, then apply the USB 1.1 patch with OCLP after installation.",
@@ -73,7 +73,7 @@
                     ]
                 },
                 "custom": [
-                    "775老平台主板可能并没有官方推荐的那么多设置项，基本只需要SATA开启AHCI即可",
+                    "Older LGA775 motherboards may not have all recommended settings; usually, enabling AHCI for SATA is sufficient.",
                     "Enable AHCI on the motherboard if available. If it is unavailable, apply the AHCI bypass patch and make sure AppleIntelPIIXATA.kext is added.",
                     "If BIOS has no AHCI option, set SATA Mode to Compatible."
                 ]
@@ -97,7 +97,7 @@
         "oclp_supported": "macOS 10.14 Mojave ~ macOS Tahoe 26",
         "note": [
             "Clarksfield launched in 2009 on the 45 nm Nehalem architecture and powered 1st-generation Intel Core i5 and i7 CPUs without integrated graphics.",
-            "Arrandale于2010年发布,32nm的Nehalem架构,第一代Intel Core i3，集成显示核心，并且原生免驱支持macOS 10.13.Arrandale核显通过OCLP 2.0.1及以上版本补丁支持macOS Sequoia 15.x",
+            "Arrandale launched in 2010 on the 32 nm Nehalem architecture and powered 1st-generation Intel Core i3 CPUs with integrated graphics. It natively supports macOS 10.13; Arrandale integrated graphics can be patched for macOS Sequoia 15.x using OCLP 2.0.1 or later.",
             "Most Clarksfield and Arrandale motherboards do not support UEFI and require UEFI emulation."
         ],
         "config": {
@@ -788,7 +788,7 @@
         "oclp_supported": "",
         "note": [
             "Comet Lake launched in 2019 using a 14 nm process as Intel's 10th-generation Core family, with integrated graphics such as UHD 630.",
-            "Comet Lake处理器中的集成图形处理单元(UHD630)在官方上最高免驱支持macOS Tahoe 26版本",
+            "The UHD 630 integrated graphics in Comet Lake officially supports macOS Tahoe 26 without patches.",
             "On 500-series motherboards such as Z590, H570 and B560, integrated graphics HDMI output may show a black screen. Enumerate the connectors and customize the HDMI framebuffer."
         ],
         "config": {
