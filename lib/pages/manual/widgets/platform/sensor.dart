@@ -29,7 +29,7 @@ class Sensor extends StatelessWidget {
       showBundleNameTips: true,
       isMultipleSelection: true,
       allowToggle: true,
-      subTitle: '传感器驱动(除非必要,否则不建议勾选)',
+      subTitle: 'Sensor Drivers (not recommended unless necessary)',
       labelBuilder: kextFunctionOrBundleLabel,
       onChanged: (List<KernelKext> value) {
         final picked = value.toList();
