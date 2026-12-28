@@ -15,11 +15,11 @@ class ConfigKernel {
       maxKernel: '',
       name: 'Lilu',
       url: 'https://github.com/acidanthera/Lilu',
-      function: '一个macOS内核扩展必备驱动,主要为macOS提供扩展性和兼容性,这使得其他开发者可以编写用于扩展macOS的内核扩展',
+      function: 'An essential macOS kernel extension that provides extensibility and compatibility, allowing developers to create additional kernel extensions.',
       note: [
-        "例如 WhateverGreen、AppleALC、VirtualSMC等可以通过Lilu.kext实现对macOS的各种修改和增强功能,例如支持不同的显卡、声卡、虚拟机管理等",
-        "Lilu.kext通常是macOS内核扩展的第一个加载,因为其他插件可能需要依赖它的功能。这确保了插件在macOS启动时能够正确加载",
-        "必备基础驱动"
+        "Extensions such as WhateverGreen, AppleALC and VirtualSMC use Lilu.kext to modify and enhance macOS, including support for different graphics cards, audio devices and virtualization.",
+        "Lilu.kext is usually loaded before other kernel extensions because they may depend on its functions. This ensures that extensions load correctly during macOS startup.",
+        "Essential base driver"
       ]);
 
   static KernelKext VirtualSMC = KernelKext(
@@ -30,7 +30,7 @@ class ConfigKernel {
       maxKernel: '',
       name: "VirtualSMC",
       url: "https://github.com/acidanthera/VirtualSMC",
-      function: '一个macOS内核扩展必备驱动,主要为macOS提供扩展性和兼容性,这使得其他开发者可以编写用于扩展macOS的内核扩展',
+      function: 'An essential macOS kernel extension that provides extensibility and compatibility, allowing developers to create additional kernel extensions.',
       note: [
         "在真正的苹果硬件上,SMC负责管理硬件传感器、风扇控制、电源管理、温度传感器、电池状态等系统管理功能。VirtualSMC在非苹果硬件上提供了这些功能,以确保macOS可以在这些系统上正常运行",
         "通常与其他内核扩展一起使用,例如 Lilu.kext、WhateverGreen等,以在非苹果硬件上创建一个接近真实Mac的环境",
@@ -45,10 +45,10 @@ class ConfigKernel {
       name: "WhateverGreen",
       url: "https://github.com/acidanthera/WhateverGreen",
       function:
-          '主要提供GPU图形驱动支持,绝大多数强烈建议勾选(MacPro7,1机型且RX460,RX560等以上AMD独显用户可以去掉勾选),通常与NootRX,NootedRed驱动存在冲突，安装阶段不要同时选择',
+          'Provides graphics driver support. Recommended for most systems. MacPro7,1 systems with AMD discrete GPUs such as RX460/RX560 or newer may leave it unchecked. Usually conflicts with NootRX and NootedRed; do not select them together during installation.',
       note: [
-        "支持多种图形卡，包括 NVIDIA、AMD 和 Intel 图形卡。该扩展可以修复和配置正确的Framebuffer,以使显示器和分辨率工作正常",
-        "提供了对 HDMI 和 DisplayPort(DP)连接的支持,以确保音频和视频输出正常工作",
+        "Supports NVIDIA, AMD and Intel graphics cards. This extension fixes and configures the framebuffer so displays and resolutions work correctly.",
+        "Provides HDMI and DisplayPort (DP) support to ensure audio and video output work correctly.",
       ]);
 
   static KernelKext AppleALC = KernelKext(
@@ -59,7 +59,7 @@ class ConfigKernel {
       url: "https://github.com/acidanthera/AppleALC",
       minKernel: '',
       maxKernel: '',
-      function: '使用AppleALC仿冒内建声卡(相对较完美,优先选择)');
+      function: 'Emulates the onboard audio device using AppleALC (generally the preferred option).');
 
   static KernelKext VoodooHDA = KernelKext(
       bundlePath: 'VoodooHDA.kext',
@@ -68,7 +68,7 @@ class ConfigKernel {
       minKernel: '',
       maxKernel: '20.3.0',
       function:
-          '使用VoodooHDA万能声卡(引导中加载,仅支持macOS BigSur 11.2.3以下,更高macOS版本需要将此驱动打入系统内核扩展才能生效,据作者测试,最高支持macOS Tahoe 26.x正式版)');
+          'Use the universal VoodooHDA audio driver. It loads during boot and supports macOS Big Sur 11.2.3 and earlier. On newer macOS versions, it must be installed as a system extension. According to the maintainer's tests, it supports stable macOS Tahoe 26.x.');
 
   static KernelKext AppleIntelPIIXATA = KernelKext(
       bundlePath: 'AppleIntelPIIXATA.kext',
@@ -76,7 +76,7 @@ class ConfigKernel {
       plistPath: 'Contents/Info.plist',
       minKernel: '',
       maxKernel: '',
-      function: '老平台或AMD平台USB 3.0控制器兼容性修复');
+      function: 'USB 3.0 controller compatibility fix for older or AMD platforms');
 
   static KernelKext telemetrap = KernelKext(
     bundlePath: 'telemetrap.kext',
@@ -126,7 +126,7 @@ class ConfigKernel {
       minKernel: '17.0.0',
       maxKernel: '',
       function:
-          "修复AMD Ryzen系列CPU电源管理(仅适用于AMD Ryzen系列,如果出现电源管理导致的重启问题,可以考虑去掉勾选)");
+          "Fixes CPU power management on AMD Ryzen processors only. If power-management-related restarts occur, consider disabling this option.");
 
   static KernelKext ACPIBatteryManager = KernelKext(
       bundlePath: 'ACPIBatteryManager.kext',
@@ -134,7 +134,7 @@ class ConfigKernel {
       plistPath: 'Contents/Info.plist',
       minKernel: '',
       maxKernel: '',
-      function: "电池驱动方案一(适用于3代及更老平台的笔记本)",
+      function: "Battery driver option 1 (for laptops up to 3rd-generation platforms)",
       note: []);
 
   static KernelKext SMCBatteryManager = KernelKext(
@@ -143,7 +143,7 @@ class ConfigKernel {
       plistPath: 'Contents/Info.plist',
       minKernel: '',
       maxKernel: '',
-      function: "电池驱动方案二(适用于3代及更新平台的笔记本)",
+      function: "Battery driver option 2 (for laptops with 3rd-generation and newer platforms)",
       note: []);
 
   static KernelKext SMCLightSensor = KernelKext(
@@ -152,7 +152,7 @@ class ConfigKernel {
       plistPath: 'Contents/Info.plist',
       minKernel: '',
       maxKernel: '',
-      function: "环境光传感器(自动屏幕亮度),如果没有环境光传感器,请勿使用,否则可能会导致问题",
+      function: "Ambient light sensor (automatic display brightness). Do not use if your device has no ambient light sensor, as this may cause issues.",
       note: []);
 
   static KernelKext AsusSMC = KernelKext(
@@ -161,7 +161,7 @@ class ConfigKernel {
       plistPath: 'Contents/Info.plist',
       minKernel: '',
       maxKernel: '',
-      function: "华硕(Asus)笔记本风扇控制、电源管理和其他系统传感器优化等,非华硕不建议使用",
+      function: "ASUS laptop fan control, power management and other system sensor optimizations. Not recommended for non-ASUS systems.",
       note: []);
 
   static KernelKext YogaSMC = KernelKext(
@@ -170,7 +170,7 @@ class ConfigKernel {
       plistPath: 'Contents/Info.plist',
       minKernel: '',
       maxKernel: '',
-      function: "联想(Lenovo)笔记本风扇控制、电源管理和其他系统传感器优化等,非联想机器不建议使用",
+      function: "Lenovo laptop fan control, power management and other system sensor optimizations. Not recommended for non-Lenovo systems.",
       note: []);
 
   static KernelKext SMCDellSensors = KernelKext(
@@ -179,7 +179,7 @@ class ConfigKernel {
       plistPath: 'Contents/Info.plist',
       minKernel: '',
       maxKernel: '',
-      function: "戴尔(Dell)笔记本专用传感器,对风扇进行更准确的监视和控制,非戴尔机器不建议使用",
+      function: "Dell laptop-specific sensors for more accurate fan monitoring and control. Not recommended for non-Dell systems.",
       note: []);
 
   static KernelKext SMCAMDProcessor = KernelKext(
@@ -189,7 +189,7 @@ class ConfigKernel {
       minKernel: '17.0.0',
       maxKernel: '',
       function:
-          '允许将AMD处理器的传感器信息(如温度、功耗、频率等)暴露给 macOS 的监控工具.此驱动支持 AMD Ryzen 系列处理器和部分 AMD FX 系列处理器,其他AMD处理器可能会导致意外问题,同时Sequoia 15及以上系统部分平台可能存在兼容性问题,谨慎选择.');
+          'Exposes AMD processor sensor information (temperature, power consumption, frequency, etc.) to macOS monitoring tools. Supports AMD Ryzen and some AMD FX processors. Other AMD CPUs may cause unexpected issues, and some platforms may have compatibility problems on Sequoia 15 and later. Use with caution.');
 
   static KernelKext NootRX = KernelKext(
       bundlePath: 'NootRX.kext',
@@ -199,10 +199,10 @@ class ConfigKernel {
       maxKernel: '',
       name: 'NootRX',
       note: [
-        '用于支持RX6700、RX6750XT、RX6750GRE等官方不支持的RX6XXX系列独显,与WhateverGreen驱动存在冲突，安装阶段不要同时选择',
-        '自动配置优先采用macOS原生支持或设备ID仿冒；仅在两者均不适用时，才按NootRX官方PCI ID匹配',
-        'NootRX源码支持Navi 21(Big Sur及以上)、Navi 22/23(Monterey及以上)，但原生或可仿冒显卡无需改用NootRX',
-        '首次安装macOS时添加此驱动可能导致无法进入系统,建议完成安装后再添加',
+        'Supports otherwise unsupported RX 6XXX discrete GPUs such as RX6700, RX6750XT and RX6750GRE. Conflicts with WhateverGreen; do not select both during installation.',
+        'Automatic configuration prefers native macOS support or device-ID spoofing. NootRX's official PCI ID matching is used only when neither option applies.',
+        'NootRX source supports Navi 21 (Big Sur and later) and Navi 22/23 (Monterey and later). GPUs with native support or supported device-ID spoofing do not need NootRX.',
+        'Adding this driver during the initial macOS installation may prevent the system from booting. Add it after installation instead.',
       ]);
 
   static KernelKext NootedRed = KernelKext(
@@ -223,7 +223,7 @@ class ConfigKernel {
       maxKernel: '',
       name: 'BFixup',
       function:
-          '修复AMD Ryzen 2000~5000系列核显Edge,Chrome浏览器未关闭硬件加速导致的缓慢问题(仅适用于AMD Ryzen系列,主要降低使用OpenGL渲染,正常使用QQ,Chrome浏览器.使用该驱动可能会导致其他应用无法正常使用，自行取舍)');
+          'Fixes slow performance in Edge and Chrome caused by hardware acceleration on Ryzen 2000–5000 integrated graphics. Ryzen systems only; reduces reliance on OpenGL rendering. QQ and Chrome should work normally, but other applications may be affected.');
 
   static KernelKext AAAMouSSE = KernelKext(
     bundlePath: 'AAAMouSSE.kext',
@@ -239,7 +239,7 @@ class ConfigKernel {
       plistPath: 'Contents/Info.plist',
       minKernel: '',
       maxKernel: '',
-      function: "电池读数修复,修复部分电池显示问题",
+      function: "Battery reading fix for certain battery reporting issues",
       note: []);
 
   static KernelKext NVMeFix = KernelKext(
@@ -249,9 +249,9 @@ class ConfigKernel {
     minKernel: '18.0.0',
     maxKernel: '',
     note: [
-      '提升非苹果NVMe固态硬盘兼容性,减少闲置能耗',
-      '不兼容的三星等黑名单NVMe磁盘并不能有效修复超时崩溃问题',
-      '兼容性良好的NVMe固态硬盘使用此驱动可能导致内核崩溃,多数时候谨慎使用',
+      'Improves compatibility with non-Apple NVMe SSDs and reduces idle power consumption.',
+      'Does not reliably fix timeout crashes on incompatible or blacklisted NVMe drives, including some Samsung models.',
+      'This driver may cause kernel panics on NVMe SSDs that are already compatible. Use with caution.',
     ],
   );
 
@@ -270,7 +270,7 @@ class ConfigKernel {
       minKernel: '18.0.0',
       maxKernel: '',
       function:
-          "增强绕过或禁用AMFI的能力.注意:添加该驱动可能会导致某些应用无法打开或闪退,此时可以尝试去掉该驱动,仅使用禁用AMFI启动参数(如amfi=0x80)");
+          "Enhances the ability to bypass or disable AMFI. Note: This driver may prevent some applications from opening or cause crashes. If that happens, remove the driver and use only an AMFI-disabling boot argument (such as amfi=0x80).");
 
   static KernelKext Innie = KernelKext(
     bundlePath: 'Innie.kext',
@@ -278,7 +278,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['修复NVMe固态硬盘被识别成外置磁盘的问题'],
+    note: ['Fixes NVMe SSDs being detected as external drives'],
   );
 
   static KernelKext FeatureUnlock = KernelKext(
@@ -287,7 +287,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['解锁不受支持Mac上的通用控制、随航等功能'],
+    note: ['Enables Universal Control, Sidecar and other features on unsupported Mac models'],
   );
 
   static KernelKext HibernationFixup = KernelKext(
@@ -296,7 +296,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['修复常见休眠、睡眠相关问题'],
+    note: ['Fixes common hibernation and sleep issues'],
   );
 
   static KernelKext HoRNDIS = KernelKext(
@@ -305,7 +305,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['允许macOS通过USB连接使用Android设备的网络共享功能'],
+    note: ['Allows macOS to use Android USB tethering'],
   );
 
   static KernelKext CryptexFixup = KernelKext(
@@ -330,7 +330,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['CPU变频驱动,主要提供11代及以上平台 MacPro7,1变频支持'],
+    note: ['CPU frequency-scaling driver; primarily provides MacPro7,1 power management support for 11th-generation and newer platforms'],
   );
 
   static KernelKext CPUFriendDataProvider = KernelKext(
@@ -339,7 +339,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['CPUFriend配套数据驱动,提供具体机型的CPU变频数据'],
+    note: ['Companion data driver for CPUFriend; provides CPU frequency-scaling data for specific models'],
   );
 
   static KernelKext CpuTopologyRebuild = KernelKext(
@@ -349,8 +349,8 @@ class ConfigKernel {
     minKernel: '',
     maxKernel: '',
     note: [
-      '优化Intel 12代及之后CPU大小核心配置',
-      '可以提高单核性能,但可能导致多核性能有所下降,仅适用于12代及以上平台',
+      'Optimizes performance-core and efficiency-core configuration on Intel 12th-generation and newer CPUs',
+      'May improve single-core performance but reduce multi-core performance. For 12th-generation and newer platforms only.',
     ],
   );
 
@@ -361,8 +361,8 @@ class ConfigKernel {
     minKernel: '',
     maxKernel: '',
     note: [
-      'CPU TSC同步方案一,通常优先选择',
-      '常用于多核心X79、X99、X299以及AMD等平台',
+      'CPU TSC synchronization option 1; usually the preferred option',
+      'Commonly used on multi-core X79, X99, X299 and AMD platforms',
       'Fixes system lag, boot-logo hangs, audio/video synchronization issues and failed sleep/wake.',
     ],
   );
@@ -374,8 +374,8 @@ class ConfigKernel {
     minKernel: '',
     maxKernel: '',
     note: [
-      'CPU TSC同步方案二,通常用于AMD Ryzen以及部分Intel平台',
-      '用于修复操作卡顿、偶发崩溃、音视频同步异常、睡眠唤醒失败等问题',
+      'CPU TSC synchronization option 2; usually for AMD Ryzen and some Intel platforms',
+      'Fixes system lag, occasional crashes, audio/video synchronization issues and failed sleep/wake.',
     ],
   );
 
@@ -403,7 +403,7 @@ class ConfigKernel {
     minKernel: '',
     maxKernel: '',
     note: [
-      'CPU TSC同步方案三,通常用于较老Intel平台和较老macOS系统',
+      'CPU TSC synchronization option 3; usually for older Intel platforms and older macOS versions',
       'For multi-core platforms such as X79, X99 and X299; fixes system lag and boot-logo hangs.',
     ],
   );
@@ -414,7 +414,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['修复部分英特尔核显HDMI音频问题'],
+    note: ['Fixes HDMI audio issues on some Intel integrated graphics'],
   );
 
   static KernelKext NullEthernet = KernelKext(
@@ -423,7 +423,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['修复无法登录Apple ID和iCloud的问题,通常用于没有本地有线网卡的笔记本'],
+    note: ['Fixes Apple ID and iCloud sign-in issues, usually on laptops without a built-in Ethernet adapter'],
   );
 
   static KernelKext RTCMemoryFixup = KernelKext(
@@ -432,7 +432,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['修复新平台macOS AppleRTC与PC BIOS之间的冲突,例如RTC导致卡死、突然重启或休眠秒醒'],
+    note: ['Fixes AppleRTC and PC BIOS conflicts on newer platforms, such as freezes, unexpected restarts or immediate wake caused by RTC.'],
   );
 
   static KernelKext ApplePS2SmartTouchPad = KernelKext(
@@ -467,7 +467,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['PS接口类型键盘鼠标驱动(台式机主板PS圆口键鼠驱动)'],
+    note: ['PS/2 keyboard and mouse drivers (for desktop motherboards with PS/2 ports)'],
   );
 
   static KernelKext VoodooPS2ControllerVoodooPS2Keyboard = KernelKext(
@@ -477,7 +477,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['PS接口类型键盘驱动(台式机主板PS圆口键盘驱动)'],
+    note: ['PS/2 keyboard driver (for desktop motherboards with PS/2 ports)'],
   );
 
   static KernelKext VoodooPS2ControllerVoodooPS2Mouse = KernelKext(
@@ -486,7 +486,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['PS接口类型鼠标驱动(台式机主板PS圆口鼠标驱动)'],
+    note: ['PS/2 mouse driver (for desktop motherboards with PS/2 ports)'],
   );
 
   static KernelKext VoodooPS2ControllerVoodooPS2Trackpad = KernelKext(
@@ -615,7 +615,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    function: 'Microsoft Surface 专用键盘触摸板驱动',
+    function: 'Keyboard and touchpad drivers for Microsoft Surface devices',
   );
 
   static KernelKext BigSurfaceHIDDriver = KernelKext(
@@ -632,7 +632,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    function: "亮度快捷键修复",
+    function: "Brightness hotkey fix",
   );
   static KernelKext RadeonBoost = KernelKext(
     bundlePath: 'RadeonBoost.kext',
@@ -640,7 +640,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['优化AMD Radeon显卡性能,但某些场景可能导致系统崩溃或无法启动,谨慎勾选'],
+    note: ['Optimizes AMD Radeon graphics performance but may cause crashes or prevent booting in some cases. Select with caution.'],
   );
   static KernelKext RadeonSensor = KernelKext(
     bundlePath: 'RadeonSensor.kext',
@@ -648,7 +648,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['允许RadeonGadget.app读取AMD显卡GPU温度等信息'],
+    note: ['Allows RadeonGadget.app to read AMD GPU temperature and other information'],
   );
 
   static KernelKext SMCRadeonGPU = KernelKext(
@@ -657,7 +657,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['将AMD GPU温度等信息导出到VirtualSMC,供监控工具读取'],
+    note: ['Exports AMD GPU temperature and other information to VirtualSMC for monitoring tools'],
   );
 
   static KernelKext GenericUSBXHCI = KernelKext(
@@ -666,7 +666,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['老平台或AMD平台USB 3.0控制器兼容性修复'],
+    note: ['USB 3.0 controller compatibility fix for older or AMD platforms'],
   );
 
   static KernelKext XLNCUSBFix = KernelKext(
@@ -675,7 +675,7 @@ class ConfigKernel {
       plistPath: 'Contents/Info.plist',
       minKernel: '17.0.0',
       maxKernel: '',
-      function: '修复AMD FM1/FM2/AM3等老平台USB控制器兼容性问题');
+      function: 'Fixes USB controller compatibility issues on older AMD FM1/FM2/AM3 platforms');
 
   static KernelKext USBInjectAll = KernelKext(
       bundlePath: 'USBInjectAll.kext',
@@ -683,7 +683,7 @@ class ConfigKernel {
       plistPath: 'Contents/Info.plist',
       minKernel: '',
       maxKernel: '',
-      function: '通用USB注入方案,未定制USB时的默认选择');
+      function: 'Generic USB injection method; default choice when USB has not been customized');
 
   static KernelKext USBToolBox = KernelKext(
       bundlePath: 'USBToolBox.kext',
@@ -691,7 +691,7 @@ class ConfigKernel {
       plistPath: 'Contents/Info.plist',
       minKernel: '',
       maxKernel: '',
-      function: 'USBToolBox方案,通常配合定制好的UTBMap.kext使用');
+      function: 'USBToolBox method, usually used with a customized UTBMap.kext');
 
   static KernelKext UTBMap = KernelKext(
     bundlePath: 'UTBMap.kext',
@@ -736,7 +736,7 @@ class ConfigKernel {
       plistPath: 'Contents/Info.plist',
       minKernel: '22.0.0',
       maxKernel: '',
-      function: '修复Intel 3代以及更老平台Ventura 13及以上系统CPU电源管理');
+      function: 'Fix CPU power management on Intel 3rd-generation and older platforms running Ventura 13 or later');
 
   static KernelKext AppleIntelCPUPowerManagementClient = KernelKext(
       bundlePath: 'AppleIntelCPUPowerManagementClient.kext',
@@ -744,7 +744,7 @@ class ConfigKernel {
       plistPath: 'Contents/Info.plist',
       minKernel: '22.0.0',
       maxKernel: '',
-      function: '修复Intel 3代以及更老平台Ventura 13及以上系统CPU电源管理');
+      function: 'Fix CPU power management on Intel 3rd-generation and older platforms running Ventura 13 or later');
 
   static KernelKext RealtekCardReader = KernelKext(
     bundlePath: 'RealtekCardReader.kext',
