@@ -4,7 +4,7 @@ class DeviceIdUtils {
   static String reverseDeviceId(String deviceId) {
     final normalized = deviceId.replaceAll(RegExp(r'\s+'), '');
     if (normalized.length != 4) {
-      throw ArgumentError.value(deviceId, 'deviceId', 'device-id 必须是4个字符');
+      throw ArgumentError.value(deviceId, 'deviceId', 'device-id must contain exactly 4 characters');
     }
 
     return normalized.replaceFirstMapped(
