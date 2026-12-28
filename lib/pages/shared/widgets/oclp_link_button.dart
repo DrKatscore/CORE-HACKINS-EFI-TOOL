@@ -5,7 +5,7 @@ import 'package:rapidefi/widgets/link_button.dart';
 class OclpLinkButton extends StatelessWidget {
   const OclpLinkButton({
     super.key,
-    this.buttonText = '获取修改版OCLP',
+    this.buttonText = 'Get Modified OCLP',
   });
 
   static const url = 'https://github.com/JeoJay127/OCLP-X/releases';
