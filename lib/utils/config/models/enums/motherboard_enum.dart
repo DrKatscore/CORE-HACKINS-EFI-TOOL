@@ -50,14 +50,14 @@ enum SpecialMotherboard {
     vendor: MotherboardVendor.intel,
     text: EnumText(
       title: '6-Series Chipsets',
-      description: 'Intel 3代CPU,6-Series Chipsets(例如:H61,HM65)混合时勾选',
+      description: 'Select for Intel 3rd-generation CPUs paired with 6-series chipsets (e.g. H61, HM65)',
     ),
   ),
   intelS7(
     vendor: MotherboardVendor.intel,
     text: EnumText(
       title: '7-Series Chipsets',
-      description: 'Intel 2代CPU,7-Series Chipsets(例如:B75,HM76)混合时勾选',
+      description: 'Select for Intel 2nd-generation CPUs paired with 7-series chipsets (e.g. B75, HM76)',
     ),
   ),
   intelOem(
