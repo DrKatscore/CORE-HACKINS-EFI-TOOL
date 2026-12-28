@@ -38,7 +38,7 @@ class ConfigKextGroups {
     id: 'apple_ps2_smart_touchpad',
     title: 'ApplePS2SmartTouchPad',
     description:
-        '适用于3代及以下老平台,基于PS/2总线协议连接的输入设备,如键盘、鼠标、触摸板等.能实现一定程度的多点触控功能，但支持有限。',
+        'For older platforms up to 3rd generation, for PS/2-connected input devices such as keyboards, mice and touchpads. Provides limited multitouch support.',
     kexts: [
       ConfigKernel.ApplePS2SmartTouchPad,
       ConfigKernel.ApplePS2SmartTouchPadApplePS2Controller,
@@ -50,7 +50,7 @@ class ConfigKextGroups {
     id: 'voodoo_ps2_controller',
     title: 'VoodooPS2Controller',
     description:
-        '适用于3代及以上平台,基于PS/2总线协议连接的输入设备,如键盘、鼠标、触摸板等.通过子驱动提供对 PS/2 触摸板的支持，并且能实现一定程度的多点触控功能，但支持有限。',
+        'For 3rd-generation and newer platforms, for PS/2-connected input devices such as keyboards, mice and touchpads. Uses companion drivers to support PS/2 touchpads and provides limited multitouch support.',
     kexts: [
       ConfigKernel.VoodooPS2Controller,
       ConfigKernel.VoodooPS2ControllerVoodooInput,
@@ -64,7 +64,7 @@ class ConfigKextGroups {
     id: 'voodoo_ps2_controller_with_i2c',
     title: 'VoodooPS2Controller + VoodooI2C',
     description:
-        'PS2键盘,适用于基于I2C总线协议连接的触摸板、触摸屏、传感器和其他输入设备。提供多点触控手势支持，模拟 macOS 原生的触控体验。',
+        'PS/2 keyboard support and drivers for I2C-connected touchpads, touchscreens, sensors and other input devices. Supports multitouch gestures to provide a macOS-like touch experience.',
     kexts: [
       ConfigKernel.VoodooPS2Controller,
       ConfigKernel.VoodooPS2ControllerVoodooPS2Keyboard,
@@ -80,7 +80,7 @@ class ConfigKextGroups {
     id: 'voodoo_ps2_controller_with_rmi',
     title: 'VoodooPS2Controller + VoodooRMI',
     description:
-        'PS2键盘,适用于基于RMI4协议总线协议连接的Synaptics触摸板。专注于更好地支持 Synaptics 设备，提供类似 macOS 原生触摸板的多点触控和手势功能。',
+        'PS/2 keyboard support and drivers for Synaptics touchpads using the RMI4 protocol. Provides improved Synaptics support, multitouch and gestures similar to a native macOS touchpad.',
     kexts: [
       ConfigKernel.VoodooPS2Controller,
       ConfigKernel.VoodooPS2ControllerVoodooPS2Keyboard,
@@ -97,7 +97,7 @@ class ConfigKextGroups {
     id: 'voodoo_ps2_controller_with_rmi_i2c',
     title: 'VoodooPS2Controller + VoodooRMII2C + VoodooI2C',
     description:
-        'PS2键盘,适用于基于I2C总线的触摸设备和使用RMI4协议的Synaptics触摸板。RMII2C结合 VoodooI2C 和 VoodooRMI 的优势。',
+        'PS/2 keyboard support and drivers for I2C touch devices and Synaptics touchpads using RMI4. RMII2C combines features from VoodooI2C and VoodooRMI.',
     kexts: [
       ConfigKernel.VoodooPS2Controller,
       ConfigKernel.VoodooPS2ControllerVoodooPS2Keyboard,
@@ -138,7 +138,7 @@ class ConfigKextGroups {
     id: 'brcm94360',
     title: 'Broadcom BCM94360 native-support series',
     description:
-        'Apple AirPort和Fenvi免驱卡,Ventura及以下免驱,补丁支持Sonoma 14及Sequoia 15! 注意:Sonoma 14及以上系统需要使用OCLP打补丁方可正常使用！！！',
+        'Native-support Apple AirPort and Fenvi cards. Work without patches on Ventura and earlier; Sonoma 14 and Sequoia 15 require OCLP patches.',
     kexts: [
       ConfigKernel.IOSkywalkFamily,
       ConfigKernel.IO80211FamilyLegacy,
@@ -150,7 +150,7 @@ class ConfigKextGroups {
     id: 'brcm943xx',
     title: 'Broadcom BCM943XX series requiring additional drivers',
     description:
-        'Apple AirPort和Fenvi以外的卡,Catalina及以下免驱,补丁支持Sonoma 14及Sequoia 15! 注意:Sonoma 14及以上系统需要使用OCLP打补丁方可正常使用！！！',
+        'Cards other than Apple AirPort and Fenvi. Work without patches on Catalina and earlier; Sonoma 14 and Sequoia 15 require OCLP patches.',
     kexts: [
       ConfigKernel.IOSkywalkFamily,
       ConfigKernel.IO80211FamilyLegacy,
