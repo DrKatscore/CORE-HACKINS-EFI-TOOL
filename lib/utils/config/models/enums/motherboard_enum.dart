@@ -18,53 +18,53 @@ enum SpecialMotherboard {
   amdNormal(
     vendor: MotherboardVendor.amd,
     text: EnumText(
-      title: '常规主板',
+      title: 'Standard Motherboard',
     ),
   ),
   amdB550A520(
     vendor: MotherboardVendor.amd,
     text: EnumText(
-      title: 'B850,B650,B550和A520主板,550系列芯片组笔记本',
+      title: 'B850, B650, B550 and A520 motherboards; 550-series chipset laptops',
     ),
   ),
   amdTrx40(
     vendor: MotherboardVendor.amd,
     text: EnumText(
-      title: 'TRx40主板',
+      title: 'TRX40 Motherboards',
     ),
   ),
   amdX570(
     vendor: MotherboardVendor.amd,
     text: EnumText(
-      title: 'X570主板',
+      title: 'X570 Motherboards',
     ),
   ),
   amdX470B450(
     vendor: MotherboardVendor.amd,
     text: EnumText(
-      title: 'X470或B450主板2020年底或更新BIOS',
+      title: 'X470 or B450 Motherboards with BIOS updated in late 2020 or later',
     ),
   ),
 
   intelS6(
     vendor: MotherboardVendor.intel,
     text: EnumText(
-      title: '6系芯片组',
-      description: 'Intel 3代CPU,6系芯片组(例如:H61,HM65)混合时勾选',
+      title: '6-Series Chipsets',
+      description: 'Intel 3代CPU,6-Series Chipsets(例如:H61,HM65)混合时勾选',
     ),
   ),
   intelS7(
     vendor: MotherboardVendor.intel,
     text: EnumText(
-      title: '7系芯片组',
-      description: 'Intel 2代CPU,7系芯片组(例如:B75,HM76)混合时勾选',
+      title: '7-Series Chipsets',
+      description: 'Intel 2代CPU,7-Series Chipsets(例如:B75,HM76)混合时勾选',
     ),
   ),
   intelOem(
     vendor: MotherboardVendor.intel,
     text: EnumText(
-      title: 'H110,B150,B250,Q270等',
-      description: '部分OEM主板存在USB所有权释放问题:EHCI Hand-off失效',
+      title: 'H110, B150, B250, Q270 and similar',
+      description: 'Some OEM motherboards have USB ownership release issues because EHCI Hand-off does not work',
     ),
   ),
   intelZ390(
@@ -82,7 +82,7 @@ enum SpecialMotherboard {
   intelZ490(
     vendor: MotherboardVendor.intel,
     text: EnumText(
-      title: 'Z490等2020年更新BIOS',
+      title: 'Z490 and similar boards with BIOS updated in 2020',
     ),
   ),
   intelZ590(
@@ -130,33 +130,33 @@ enum SpecialMotherboard {
         'AMDMLB.normal': SpecialMotherboard.amdNormal,
         'nomal': SpecialMotherboard.amdNormal,
         'normal': SpecialMotherboard.amdNormal,
-        '常规主板': SpecialMotherboard.amdNormal,
+        'Standard Motherboard': SpecialMotherboard.amdNormal,
         'AMDMLB.b550AndA520': SpecialMotherboard.amdB550A520,
         'b550AndA520': SpecialMotherboard.amdB550A520,
-        'B850,B650,B550和A520主板,550系列芯片组笔记本': SpecialMotherboard.amdB550A520,
+        'B850, B650, B550 and A520 motherboards; 550-series chipset laptops': SpecialMotherboard.amdB550A520,
         'AMDMLB.trx40': SpecialMotherboard.amdTrx40,
         'trx40': SpecialMotherboard.amdTrx40,
-        'TRx40主板': SpecialMotherboard.amdTrx40,
+        'TRX40 Motherboards': SpecialMotherboard.amdTrx40,
         'AMDMLB.x570': SpecialMotherboard.amdX570,
         'x570': SpecialMotherboard.amdX570,
-        'X570主板': SpecialMotherboard.amdX570,
+        'X570 Motherboards': SpecialMotherboard.amdX570,
         'AMDMLB.x470': SpecialMotherboard.amdX470B450,
         'x470': SpecialMotherboard.amdX470B450,
-        'X470或B450主板2020年底或更新BIOS': SpecialMotherboard.amdX470B450,
+        'X470 or B450 Motherboards with BIOS updated in late 2020 or later': SpecialMotherboard.amdX470B450,
         'SpecialMainBoard.nil': SpecialMotherboard.none,
         'nil': SpecialMotherboard.none,
         '': SpecialMotherboard.none,
         'SpecialMainBoard.S6': SpecialMotherboard.intelS6,
         'S6': SpecialMotherboard.intelS6,
-        '6系芯片组(Intel 3代CPU,6系芯片组(例如:H61,HM65)混合时勾选)':
+        '6-Series Chipsets(Intel 3代CPU,6-Series Chipsets(例如:H61,HM65)混合时勾选)':
             SpecialMotherboard.intelS6,
         'SpecialMainBoard.S7': SpecialMotherboard.intelS7,
         'S7': SpecialMotherboard.intelS7,
-        '7系芯片组(Intel 2代CPU,7系芯片组(例如:B75,HM76)混合时勾选)':
+        '7-Series Chipsets(Intel 2代CPU,7-Series Chipsets(例如:B75,HM76)混合时勾选)':
             SpecialMotherboard.intelS7,
         'SpecialMainBoard.OEM': SpecialMotherboard.intelOem,
         'OEM': SpecialMotherboard.intelOem,
-        'H110,B150,B250,Q270等(部分OEM主板存在USB所有权释放问题:EHCI Hand-off失效)':
+        'H110, B150, B250, Q270 and similar(Some OEM motherboards have USB ownership release issues because EHCI Hand-off does not work)':
             SpecialMotherboard.intelOem,
         'SpecialMainBoard.Z390': SpecialMotherboard.intelZ390,
         'Z390': SpecialMotherboard.intelZ390,
@@ -164,7 +164,7 @@ enum SpecialMotherboard {
         'B460': SpecialMotherboard.intelB460,
         'SpecialMainBoard.Z490': SpecialMotherboard.intelZ490,
         'Z490': SpecialMotherboard.intelZ490,
-        'Z490等2020年更新BIOS': SpecialMotherboard.intelZ490,
+        'Z490 and similar boards with BIOS updated in 2020': SpecialMotherboard.intelZ490,
         'SpecialMainBoard.Z590': SpecialMotherboard.intelZ590,
         'Z590': SpecialMotherboard.intelZ590,
       },
