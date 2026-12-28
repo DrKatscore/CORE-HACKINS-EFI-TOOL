@@ -181,7 +181,7 @@ class Log {
       if (!await _logFile.exists()) await _logFile.create(recursive: true);
       await _rotateLogIfNeeded();
     } catch (e) {
-      throw Exception('日志文件初始化失败: $e');
+      throw Exception('Failed to initialize the log file: $e');
     }
   }
 
