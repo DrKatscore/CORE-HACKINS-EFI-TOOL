@@ -6218,7 +6218,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SLPB", 0x00000000)
   /// SSDT-FixShutdown
   Future<void> _ssdtFixShutdown() async {
     if (!await ensureDSDT()) return;
-    Log('正在收集 XHC/XHCI/XDCI/CNVW 设备...');
+    Log('Collecting XHC/XHCI/XDCI/CNVW devices...');
     var devices = [
       'XHCI',
       'XHC',
@@ -6236,20 +6236,20 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SLPB", 0x00000000)
       if (xhciDevice.isNotEmpty &&
           xhciDevice[0].isNotEmpty &&
           xhciDevice[0][0].isNotEmpty) {
-        Log('=> 正在检查 ${xhciDevice[0][0]} 设备是否支持 PMEE...');
+        Log('=> Checking whether device ${xhciDevice[0][0]} supports PMEE...');
         final fieldLines = getFieldVarWithPath(xhciDevice[0][0]);
         bool hasPMEE = fieldLines.any((line) => line.contains('PMEE'));
         if (!hasPMEE) {
-          Log('=> ${xhciDevice[0][0]} 不支持 PMEE，已跳过');
+          Log('=> ${xhciDevice[0][0]} does not support PMEE. Skipped.');
           continue;
         } else {
-          Log('=> ${xhciDevice[0][0]} 支持 PMEE');
+          Log('=> ${xhciDevice[0][0]} supports PMEE');
           xhcis.add(xhciDevice[0][0]);
         }
       }
     }
     if (xhcis.isEmpty) {
-      Log.warning('=> 未找到任何符合条件的 XHC/XHCI/XDCI/CNVW 设备！已终止操作！\n');
+      Log.warning('=> No eligible XHC/XHCI/XDCI/CNVW devices found. Operation aborted!\n');
       return;
     }
 
@@ -6379,16 +6379,16 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PFSH", 0x00000000)
       }
     }
 
-    Log('正在检查是否存在 GPRW 方法...');
+    Log('Checking whether the GPRW method exists...');
     if (gprwPath.isNotEmpty) {
-      Log('=> 已在 $gprwPath 找到 GPRW 方法！');
+      Log('=> Found the GPRW method at $gprwPath!');
       await _ssdtGPRWPrebuilt();
       return;
     }
 
-    Log.warning('=> 未找到 GPRW 方法，正在检查直接定义的 _PRW Package...');
+    Log.warning('=> GPRW method not found. Checking directly defined _PRW packages...');
     if (hasXprw) {
-      Log.warning('=> 已找到 XPRW 方法，当前 ACPI 可能已被修改；仍将按实际 _PRW 内容继续检查。');
+      Log.warning('=> XPRW method found. The ACPI may already be modified; continuing based on the actual _PRW contents.');
     }
 
     final targetBytes = util.getHexBytes(prwPackageHex);
@@ -6441,7 +6441,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PFSH", 0x00000000)
           'Find': find,
           'Replace': replace,
         });
-        Log('=> 已在 $tableName 的 ${object[0]} 找到目标 _PRW Package。');
+        Log('=> Found the target _PRW package at ${object[0]} in $tableName.');
         Log('           Find: $find');
         Log('     Replace: $replace');
       }
@@ -6455,7 +6455,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PFSH", 0x00000000)
     }
 
     await makePlist(patches: patches, replace: true);
-    Log('=> 已生成 ${patches.length} 个 _PRW 即时唤醒修复补丁；此场景不需要 SSDT-GPRW。');
+    Log('=> Generated ${patches.length} _PRW immediate-wake fix patch(es). SSDT-GPRW is not required for this case.');
   }
 
   /// SSDT-GPRW
@@ -6486,22 +6486,22 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PFSH", 0x00000000)
   Future<void> _ssdtUPRW() async {
     if (!await ensureDSDT()) return;
     // 检查是否存在 UPRW 方法
-    Log('正在检查是否存在 UPRW 方法...');
+    Log('Checking whether the UPRW method exists...');
     var uprw = d.getMethodPaths(obj: 'UPRW');
     if (uprw.isEmpty) {
-      Log.warning('=> 未找到 UPRW 方法！');
+      Log.warning('=> UPRW method not found!');
       // 检查是否存在 XPRW 方法
-      Log('正在检查是否存在 XPRW 方法...');
+      Log('Checking whether the XPRW method exists...');
       var xprw = d.getMethodPaths(obj: 'XPRW');
       if (xprw.isNotEmpty) {
-        Log.warning('=> 已找到 XPRW 方法！当前方法已经被重命名,可能非原始ACPI表!请重新获取原始ACPI表后再尝试!\n');
+        Log.warning('=> XPRW method found. The method has already been renamed; the ACPI table may not be original. Retrieve the original ACPI tables and try again!\n');
         return;
       } else {
-        Log.warning('=> 未找到 XPRW 方法！已终止操作！');
+        Log.warning('=> XPRW method not found. Operation aborted!');
       }
     }
     if (uprw.isNotEmpty) {
-      Log('=> 已在 ${uprw[0][0]} 找到 UPRW 方法！');
+      Log('=> Found the UPRW method at ${uprw[0][0]}!');
       _ssdtUPRWPrebuilt();
     }
   }
@@ -6533,26 +6533,26 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PFSH", 0x00000000)
 
   Future<void> _ssdtGPI0() async {
     if (!await ensureDSDT()) return;
-    Log("正在检查是否存在 GPI0 设备...");
+    Log("Checking whether the GPI0 device exists...");
     var gpi0s = d.getDevicePaths(obj: "GPI0");
     if (gpi0s.isEmpty || gpi0s[0].isEmpty) {
-      Log.warning('=> 未找到 GPI0 设备！已终止操作！\n');
+      Log.warning('=> GPI0 device not found. Operation aborted!\n');
       return;
     }
-    Log('=> 已在 ${gpi0s[0].first} 找到 GPI0 设备！');
+    Log('=> Found a GPI0 device at ${gpi0s[0].first}!');
 
     // 检查 GPI0 是否存在 _STA 方法
-    Log("正在检查是否存在 _STA 方法...");
+    Log("Checking whether the _STA method exists...");
     final gpioPath = gpi0s[0][0];
     final staMethod = d.getMethodPaths(obj: "$gpioPath._STA");
     if (staMethod.isEmpty) {
-      Log.warning('=> 未找到 _STA 方法！已终止操作！\n');
+      Log.warning('=> _STA method not found. Operation aborted!\n');
       return;
     }
 
     final staIndex = d.findNextHex(index: staMethod[0][1]).$2;
-    Log("=> 在索引 $staIndex 找到 ${gpioPath.split('.').last}: _STA 方法!");
-    Log("=> 生成 ${gpioPath.split('.').last}: _STA 到 XSTA 的补丁");
+    Log("=> Found the _STA method for ${gpioPath.split('.').last} at index $staIndex!");
+    Log("=> Generating the _STA-to-XSTA patch for ${gpioPath.split('.').last}");
 
     List<Map<String, dynamic>> patches = [];
     const staHex = "5F535441"; // _STA
@@ -6758,7 +6758,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
       }
     }
     if (!found) {
-      Log.warning("=> 未发现符合要求的 CPU 设备,无需 SSDT-CPUR 补丁!已终止操作!");
+      Log.warning("=> No eligible CPU devices found. The SSDT-CPUR patch is not required. Operation aborted!");
     }
   }
 
@@ -6816,7 +6816,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
       }
     }
 
-    Log("正在创建预编译 $fileName.dsl...");
+    Log("Generating precompiled $fileName.dsl...");
     writeSSDT(fileName, ssdtContent);
 
     final acpi = {"Comment": comment, "Enabled": true, "Path": "$fileName.aml"};
@@ -7035,7 +7035,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
     if (!checkIasl()) return;
 
     if (acpiPath == null || !util.checkACPIPath(acpiPath: acpiPath)) {
-      Log.warning('未提供有效 ACPI 设备路径! 已终止操作!');
+      Log.warning('No valid ACPI device path provided. Operation aborted!');
       return;
     }
 
@@ -7047,21 +7047,21 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
 
     if (sureDsdtOrACPI) {
       if (disableMethod == 'OFF') {
-        Log('正在检查设备 $pciPath 是否存在 _ON 或 _OFF 方法...');
+        Log('Checking whether device $pciPath has an _ON or _OFF method...');
         foundMethod = _hasMethodInTables(pciPath, ['_ON', '_OFF']);
         if (!foundMethod) {
-          Log.warning('在 DSDT 或 SSDT 中未找到 $pciPath 对应的 _ON 或 _OFF 方法! 已终止操作!');
+          Log.warning('No _ON or _OFF method for $pciPath was found in the DSDT or SSDT. Operation aborted!');
           return;
         }
       } else if (disableMethod == 'PS3') {
-        Log('正在检查设备 $pciPath 是否存在 _PS3 或 _DSM 方法...');
+        Log('Checking whether device $pciPath has an _PS3 or _DSM method...');
         foundMethod = _hasMethodInTables(pciPath, ['_PS3', '_DSM']);
         if (!foundMethod) {
-          Log.warning('在 DSDT 或 SSDT 中未找到 $pciPath 对应的 _PS3 或 _DSM 方法! 已终止操作!');
+          Log.warning('No _PS3 or _DSM method for $pciPath was found in the DSDT or SSDT. Operation aborted!');
           return;
         }
       } else if (disableMethod == 'IOName') {
-        Log('正在检查设备 $pciPath...');
+        Log('Checking device $pciPath...');
         // 检查显卡设备是否存在
         final (pPath, overflow) = acpiDevicePath(sanitizeAcpiPath(pciPath));
         if (pPath != null && pPath.isNotEmpty) {
@@ -7069,38 +7069,38 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
           // 检查 pciPath 是否存在 Method: _PRT
           foundMethod = _hasMethodInTables(pciPath, ['_PRT']);
           if (!foundMethod) {
-            Log('=> 在 DSDT 或 SSDT 中未找到 $pciPath 对应的 _PRT 方法!');
+            Log('=> No _PRT method for $pciPath was found in the DSDT or SSDT!');
             needBridge = false;
           } else {
-            Log.warning("=> 设备 $pciPath 存在 _PRT 方法,可能已隐藏真实设备,将注入一个 BRG0 桥接设备!");
+            Log.warning("=> Device $pciPath has an _PRT method and may hide the real device. A BRG0 bridge device will be injected!");
             needBridge = true;
           }
         } else {
-          Log.warning("=> 设备 $pciPath 不存在!");
+          Log.warning("=> Device $pciPath does not exist!");
           return;
         }
       }
     }
 
     if (needBridge) {
-      Log.warning("当前设备路径 $pciPath 可能隐藏真实设备!");
+      Log.warning("The current device path $pciPath may hide the real device!");
     }
     if (adrOverflow) {
       needBridge = true;
-      Log.warning("=> 显卡设备 $pciPath 的 _ADR 地址存在溢出情况!");
+      Log.warning("=> The _ADR address for GPU device $pciPath overflows!");
       pciPath = pciPath.substring(0, pciPath.lastIndexOf("."));
-      Log.warning("=> 回溯至父设备路径: $pciPath 并注入一个 BRG0 桥接设备!");
+      Log.warning("=> Tracing back to parent device path $pciPath and injecting a BRG0 bridge device!");
     }
 
     final ssdtName = "SSDT-$type-DISABLE-$disableMethod";
     Log('Creating $ssdtName.dsl...');
-    Log('=> 需要屏蔽的 $type 设备路径:  $pciPath');
-    Log('=> 屏蔽方法: $disableMethod 方法');
+    Log('=> Device path to disable ($type): $pciPath');
+    Log('=> Disable method: $disableMethod');
 
     // 确保是绝对路径
     if (!pciPath.startsWith('\\')) {
       pciPath = '\\$pciPath';
-      Log('=> 设备相对路径已转换成绝对路径: $pciPath');
+      Log('=> Device-relative path converted to absolute path: $pciPath');
     }
 
     // 生成 SSDT 源代码
@@ -7116,7 +7116,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
     };
 
     if (ssdt.isEmpty) {
-      Log.warning('未知的屏蔽方法: $disableMethod，操作已终止。');
+      Log.warning('Unknown disable method: $disableMethod. Operation aborted.');
       return;
     }
 
@@ -7308,7 +7308,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
     // 如果只找到部分，打印提示
     if (foundSet.isNotEmpty) {
       final missing = methods.where((m) => !foundSet.contains(m)).join(', ');
-      Log.warning('部分方法未找到: $missing');
+      Log.warning('Some methods were not found: $missing');
     }
 
     return false;
@@ -7319,7 +7319,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
     try {
       await _ssdtBAT();
     } on StateError catch (error) {
-      Log.error("SSDT-BAT 生成失败：${error.message}");
+      Log.error("SSDT-BAT generation failed: ${error.message}");
     }
   }
 
@@ -7336,31 +7336,31 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
     // 根据是否存在B1B2电池方法，简单判断是否已经补丁
     final batteryMethodB1B2 = d.getMethodPaths(obj: "B1B2");
     if (batteryMethodB1B2.isNotEmpty) {
-      Log.warning("检测到 B1B2 电池宽字节(超过8字节)读取方法,当前DSDT可能已经打过补丁,请提取原始ACPI表再尝试!");
+      Log.warning("A B1B2 battery wide-field read method (over 8 bytes) was detected. The current DSDT may already be patched. Extract the original ACPI tables and try again!");
       return;
     }
     // 根据是否存在B1B4电池方法，简单判断是否已经补丁
     final batteryMethodB1B4 = d.getMethodPaths(obj: "B1B4");
     if (batteryMethodB1B4.isNotEmpty) {
-      Log.warning("检测到 B1B4 电池宽字节(超过8字节)读取方法,当前DSDT可能已经打过补丁,请提取原始ACPI表再尝试!");
+      Log.warning("A B1B4 battery wide-field read method (over 8 bytes) was detected. The current DSDT may already be patched. Extract the original ACPI tables and try again!");
       return;
     }
 
-    Log("正在分析电池设备（PNP0C0A）…");
+    Log("Analyzing battery devices (PNP0C0A)…");
     await Log.yieldToUi();
     // 1. 查找所有符合条件的电池设备
     final batteryDevices = _findBatteryDevices();
     if (batteryDevices.isEmpty) {
-      Log.warning("=> 未找到可用于热补丁的电池设备（需包含 _STA/_BST/_BIX 或 _BIF）");
+      Log.warning("=> No battery device suitable for hotpatching was found (must contain _STA/_BST/_BIX or _BIF).");
       return;
     }
 
     // 2.查找所有EC设备
-    Log("正在分析EC设备（PNP0C09）…");
+    Log("Analyzing EC devices (PNP0C09)…");
     await Log.yieldToUi();
     final ecDevices = _findECDevices();
     if (ecDevices.isEmpty) {
-      Log.warning("=> 未找到EC设备,已终止操作！");
+      Log.warning("=> No EC device found. Operation aborted!");
       return;
     }
     _batteryNamespaceObjects = BatteryNamespaceResolver.mergeDeviceObjects(
@@ -7381,7 +7381,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
           .map((battery) => (battery['scope'] ?? '').toString().toUpperCase())
           .toSet();
       if (parentScopes.length != 1) {
-        Log.warning('=> 多个电池不在同一父作用域，无法创建单一 BATC 逻辑设备。');
+        Log.warning('=> The batteries do not share the same parent scope; a single BATC logical device cannot be created.');
         return;
       }
       bool hasMethod(Map<String, dynamic> battery, String name) {
@@ -7398,12 +7398,12 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
         (battery) => hasMethod(battery, '_BIX'),
       );
       if (!allBif && !allBix) {
-        Log.warning('=> 多个电池未提供一致的 _BIX 或 _BIF 接口，无法安全合并包结构。');
+        Log.warning('=> The batteries do not provide a consistent _BIX or _BIF interface; their package structures cannot be merged safely.');
         return;
       }
     }
 
-    Log(isMultiBattery ? "正在分析多电池依赖..." : "正在分析单电池依赖...");
+    Log(isMultiBattery ? "Analyzing multi-battery dependencies..." : "Analyzing single-battery dependencies...");
     await Log.yieldToUi();
     final (
       dependencyTable,
@@ -7419,12 +7419,12 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
     await _logBatteryDependencyTable(dependencyTable);
 
     if (dependencyTable.isEmpty) {
-      Log.warning("=> 电池依赖表T为空,已终止操作!");
+      Log.warning("=> Battery dependency table T is empty. Operation aborted!");
       return;
     }
 
     if (relatedFields.isNotEmpty) {
-      Log("=> 电池依赖方法中检测到 ${relatedFields.length} 个宽字节(超过8字节)字段:");
+      Log("=> Detected ${relatedFields.length} wide fields (over 8 bytes) in battery dependency methods:");
       for (final field in relatedFields.values) {
         final name = field["name"] as String;
         final bitLen = field["bitLength"] as int;
@@ -7439,15 +7439,15 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
         );
       }
     } else {
-      Log("=> 电池依赖方法中未检测到宽字节(超过8字节)字段!");
+      Log("=> No wide fields (over 8 bytes) detected in battery dependency methods!");
       if (!isMultiBattery) {
-        Log("=> 单电池无需热补丁!已终止操作!");
+        Log("=> A single battery does not require a hotpatch. Operation aborted!");
         return;
       }
     }
 
     // 依赖方法检测 Symbol（用于 External 与 Mutex patch 等）
-    Log("正在分析电池依赖方法...");
+    Log("Analyzing battery dependency methods...");
     final relatedMethodTexts = relatedMethods.values
         .expand(_relatedMethodOrigins)
         .map((e) => (e["text"] ?? "").toString())
@@ -7482,7 +7482,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
         ssdtName: "SSDT-BAT",
       );
     } else {
-      Log.warning("=> 未找到电池设备（需包含 _STA/_BST/_BIX 或 _BIF）,已终止操作!");
+      Log.warning("=> No battery device found (must contain _STA/_BST/_BIX or _BIF). Operation aborted!");
     }
   }
 
