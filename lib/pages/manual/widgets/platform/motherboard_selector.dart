@@ -215,6 +215,7 @@ class _MotherboardSelectorWidgetState
       '富士通': 'Fujitsu',
       'Intel主板': 'Intel Motherboard',
       '小新': 'Xiaoxin',
+      'Acer-Swift310代U': 'Acer Swift 3 (10th Gen U-series)',
       '启天': 'Qitian',
       '天逸': 'Tianyi',
       '支持安装macOS': 'Supports macOS ',
@@ -238,6 +239,7 @@ class _MotherboardSelectorWidgetState
       '正式版': 'Stable Release',
       '最新': 'Latest',
       '～': '–',
+      '、': ' / ',
     };
     var label = value;
     for (final entry in translations.entries) {
