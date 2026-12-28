@@ -102,11 +102,11 @@ class _WifiCardState extends State<WifiCard> {
       CloseButtonVisibilityMode.never;
   bool showScrollButtons = true;
   List<String> titles = [
-    "英特尔(Intel)",
-    "博通(Brcm)",
-    "高通(Atheros)",
+    "Intel",
+    "Broadcom",
+    "Qualcomm (Atheros)",
     "USB Wi-Fi",
-    "蓝牙驱动"
+    "Bluetooth Driver"
   ];
 
   List<IconData> iconDatas = [
@@ -162,7 +162,7 @@ class _WifiCardState extends State<WifiCard> {
               header: Padding(
                 padding: const EdgeInsets.only(top: 8.0),
                 child: const Text(
-                  '方案一，使用AirportItlwm驱动,英特尔(Intel系列)Z大WiFi驱动,加入以下所有WiFi驱动(体积较大,谨慎选择).注意与方案二冲突，可能造成启动崩溃，不可同时使用!!!',
+                  'Option 1: Use the AirportItlwm driver for Intel Wi-Fi. Add all the Wi-Fi drivers below (large download; choose carefully). This conflicts with Option 2 and may cause a boot crash. Do not use both options.',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
               ),
@@ -170,7 +170,7 @@ class _WifiCardState extends State<WifiCard> {
                 choices: intelAirportOptions,
                 selectedChoices: intelSelectedChoices,
                 isMultipleSelection: true,
-                expandTitle: '加入以下所有WiFi驱动(体积较大,谨慎选择)',
+                expandTitle: 'Add all of the following Wi-Fi drivers (large download; choose carefully)',
                 onChanged: (List<KernelKext> value) {
                   _handleIntelSelectionChange.call(value);
                 },
@@ -181,7 +181,7 @@ class _WifiCardState extends State<WifiCard> {
               header: Padding(
                 padding: const EdgeInsets.only(top: 8.0),
                 child: const Text(
-                  '方案二,使用itlwm驱动(需配合HeliPort客户端),英特尔(Intel系列)Z大WiFi驱动.注意与方案一冲突，可能造成启动崩溃，不可同时使用!!!',
+                  'Option 2: Use the itlwm driver with the HeliPort client for Intel Wi-Fi. This conflicts with Option 1 and may cause a boot crash. Do not use both options.',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
               ),
@@ -216,7 +216,7 @@ class _WifiCardState extends State<WifiCard> {
             const Padding(
               padding: EdgeInsets.only(top: 10, left: 10),
               child: Text(
-                "工具提供的驱动支持macOS Mojave 10.14 ~ macOS Sequoia 15系统！注意Monterey 12及以上系统还需要使用OCLP补丁后方可正常使用！！！",
+                "The included drivers support macOS Mojave 10.14 through macOS Sequoia 15. Monterey 12 and later also require OCLP patches.",
                 style: TextStyle(fontSize: 12),
               ),
             ),
@@ -256,9 +256,9 @@ class _WifiCardState extends State<WifiCard> {
     });
 
     return TitleCard(
-      title: "WiFi蓝牙驱动:",
-      subTitle: "(默认不配置WiFi驱动,请自行配置添加)",
-      content: const OclpLinkButton(buttonText: '获取Intel专用修改版OCLP'),
+      title: "WiFiBluetooth Driver:",
+      subTitle: "(Wi-Fi drivers are not configured by default; add the appropriate driver for your hardware)",
+      content: const OclpLinkButton(buttonText: 'Get the Intel-specific modified OCLP'),
       expander: SizedBox(
         height: 300,
         child: TabView(
