@@ -113,7 +113,7 @@ class _HistoryWidgetState extends State<HistoryWidget> {
                 child: Row(
                   children: [
                     Tooltip(
-                      message: '更改EFI标题',
+                      message: 'Rename EFI Entry',
                       child: IconButton(
                         icon: const Icon(
                           Icons.edit,
@@ -124,15 +124,15 @@ class _HistoryWidgetState extends State<HistoryWidget> {
                             context: context,
                             builder: (context) {
                               return fluent.ContentDialog(
-                                title: const Text('修改当前EFI名称'),
+                                title: const Text('Rename This EFI Entry'),
                                 content: fluent.InfoLabel(
-                                  label: '原EFI名称: ${widget.historyModel.name}',
+                                  label: 'Current EFI Name: ${widget.historyModel.name}',
                                   child: fluent.Padding(
                                     padding: const EdgeInsets.only(top: 10),
                                     child: fluent.SizedBox(
                                       height: 40,
                                       child: fluent.TextBox(
-                                        placeholder: '请输入修改后的名称',
+                                        placeholder: 'Enter the new name',
                                         onChanged: (value) {
                                           if (value.isNotEmpty) {
                                             updateName = value;
@@ -144,7 +144,7 @@ class _HistoryWidgetState extends State<HistoryWidget> {
                                 ),
                                 actions: [
                                   fluent.FilledButton(
-                                    child: const Text('确认'),
+                                    child: const Text('Confirm'),
                                     onPressed: () {
                                       Navigator.pop(context);
                                       if (updateName.isNotEmpty) {
@@ -155,7 +155,7 @@ class _HistoryWidgetState extends State<HistoryWidget> {
                                     },
                                   ),
                                   fluent.Button(
-                                    child: const Text('取消'),
+                                    child: const Text('Cancel'),
                                     onPressed: () {
                                       Navigator.pop(context);
                                     },
@@ -168,7 +168,7 @@ class _HistoryWidgetState extends State<HistoryWidget> {
                       ),
                     ),
                     Tooltip(
-                      message: '删除此记录',
+                      message: 'Delete This Record',
                       child: IconButton(
                         icon: const Icon(
                           Icons.delete,
@@ -180,7 +180,7 @@ class _HistoryWidgetState extends State<HistoryWidget> {
                       ),
                     ),
                     Tooltip(
-                      message: '导出此EFI',
+                      message: 'Export This EFI',
                       child: IconButton(
                         icon: const Icon(
                           Icons.output,
