@@ -28,17 +28,17 @@ class _FakeGPUState extends State<FakeGPU> {
       TextEditingController(text: dgpuFakeID);
   final FocusNode _focusNodePci = FocusNode();
   final FocusNode _focusNodeFakeId = FocusNode();
-  final String placeholder = '选择需要仿冒的显卡设备';
+  final String placeholder = 'Select the GPU device to spoof';
   String? _selectedComboBoxValue;
   late final Future<void> _gpuCompatibilityFuture =
       GpuCompatibilityData.ensureLoaded();
 
   final String tip = r'''
-  AMD 独显仿冒(设备属性):
-   1. 需要补充填写显卡PCI路径,例如: PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)
-   2. 需要填写显卡仿冒设备ID(4位16进制),例如: 73BF
-   3. 显卡仿冒后,仍然需要考虑AMD显卡所需启动参数(可以在独显配置->AMD独显->按需勾选)
-   4. 工具预制了部分显卡设备ID,如果没有,请自行查找或者联系作者补充
+  AMD Dedicated GPU Spoofing (Device Properties):
+   1. Enter the GPU PCI path, for example: PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)
+   2. Enter the 4-digit hexadecimal GPU spoof device ID, for example: 73BF
+   3. After spoofing the GPU, you may still need AMD-specific boot arguments (Dedicated GPU → AMD GPU). Select only what applies.
+   4. The tool includes some predefined GPU device IDs. If yours is missing, look it up or contact the project maintainer.
   ''';
 
   @override
@@ -133,7 +133,7 @@ class _FakeGPUState extends State<FakeGPU> {
               spacing: 15,
               children: [
                 const Text(
-                  '显卡PCI路径:',
+                  'GPU PCI Path:',
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
                 ),
                 Flexible(
@@ -145,7 +145,7 @@ class _FakeGPUState extends State<FakeGPU> {
                       ),
                       child: PathTextField(
                         pathType: PathType.pci,
-                        hintText: '填写PCI路径',
+                        hintText: 'Enter PCI path',
                         onChanged: (value, _) {
                           _controllerPci.text = value;
                           _emitChanged();
@@ -166,7 +166,7 @@ class _FakeGPUState extends State<FakeGPU> {
                 spacing: 15,
                 children: [
                   const Text(
-                    ' 仿冒显卡ID:',
+                    ' Spoofed GPU ID:',
                     style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
                   ),
                   DeviceIdTextField(
@@ -211,7 +211,7 @@ class _FakeGPUState extends State<FakeGPU> {
             ? _selectedComboBoxValue
             : placeholder;
         final placeholderText =
-            snapshot.hasError ? '显卡仿冒数据加载失败' : placeholder;
+            snapshot.hasError ? 'Failed to load GPU spoofing data' : placeholder;
 
         return ComboBox<String>(
           isExpanded: false,
