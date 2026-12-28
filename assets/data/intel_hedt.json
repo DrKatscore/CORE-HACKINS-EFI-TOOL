@@ -14,7 +14,7 @@
         "note": [
             "Nehalem launched in 2008 using a 45 nm process; Westmere followed in 2010 using 32 nm and refined the Nehalem architecture.",
             "Nehalem processors include desktop models (LGA1156) as well as server and workstation models (LGA1366).",
-            "Apple在macOS Ventua 13.x中移除了USB1.1驱动,初始安装时建议使用免驱PCI转USB3.0拓展卡或者USB3.0拓展卡完成安装,安装之后再使用oclp打USB1.1补丁",
+            "Apple removed USB 1.1 drivers in macOS Ventura 13.x. For initial installation, use a driver-free PCIe-to-USB 3.0 expansion card or a USB 3.0 card, then apply the USB 1.1 patch with OCLP after installation.",
             "Most X58 motherboards do not support UEFI and require UEFI emulation."
         ],
         "config": {
@@ -229,8 +229,8 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Haswell-E处理器于2014年推出，22纳米制程技术",
-            "增加了AVX2指令集,原生支持macOS Ventura及以上系统",
+            "Haswell-E processors launched in 2014 using a 22 nm process.",
+            "Adds the AVX2 instruction set and natively supports macOS Ventura and later.",
             "Primarily used in high-performance computing, workstations and high-end desktop systems."
         ],
         "config": {
@@ -274,7 +274,7 @@
                     ],
                     "ch": [
                         "VT-x Virtualization",
-                        "Above 4G Decoding(内存映射 I/O 高基址。确保”MMIOH Base“设置为12 TB或更低以解决可能出现的问题)",
+                        "Above 4G Decoding (memory-mapped I/O high base address. Set “MMIOH Base” to 12 TB or lower to avoid potential issues).",
                         "Hyper-Threading",
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
@@ -301,7 +301,7 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Broadwell-E处理器于2016年推出，14纳米制程技术",
+            "Broadwell-E processors launched in 2016 using a 14 nm process.",
             "Primarily used in high-performance computing, workstations and high-end desktop systems."
         ],
         "config": {
@@ -345,7 +345,7 @@
                     ],
                     "ch": [
                         "VT-x Virtualization",
-                        "Above 4G Decoding(内存映射 I/O 高基址。确保”MMIOH Base“设置为12 TB或更低以解决可能出现的问题)",
+                        "Above 4G Decoding (memory-mapped I/O high base address. Set “MMIOH Base” to 12 TB or lower to avoid potential issues).",
                         "Hyper-Threading",
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
@@ -372,7 +372,7 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Skylake-X/W处理器于2017年推出，14纳米制程技术",
+            "Skylake-X/W processors launched in 2017 using a 14 nm process.",
             "Primarily used in high-performance computing, workstations and high-end desktop systems."
         ],
         "config": {
@@ -416,7 +416,7 @@
                     ],
                     "ch": [
                         "VT-x Virtualization",
-                        "Above 4G Decoding(内存映射 I/O 高基址。确保”MMIOH Base“设置为12 TB或更低以解决可能出现的问题)",
+                        "Above 4G Decoding (memory-mapped I/O high base address. Set “MMIOH Base” to 12 TB or lower to avoid potential issues).",
                         "Hyper-Threading",
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
@@ -443,7 +443,7 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Cascade Lake-X/W处理器于2019年推出，14纳米制程技术",
+            "Cascade Lake-X/W processors launched in 2019 using a 14 nm process.",
             "Primarily used in high-performance computing, workstations and high-end desktop systems."
         ],
         "config": {
@@ -489,7 +489,7 @@
                     ],
                     "ch": [
                         "VT-x Virtualization",
-                        "Above 4G Decoding(内存映射 I/O 高基址。确保”MMIOH Base“设置为12 TB或更低以解决可能出现的问题)",
+                        "Above 4G Decoding (memory-mapped I/O high base address. Set “MMIOH Base” to 12 TB or lower to avoid potential issues).",
                         "Hyper-Threading",
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
