@@ -12,11 +12,11 @@ extension GpuResolvedTypeLabel on GpuResolvedType {
   String get label {
     switch (this) {
       case GpuResolvedType.integrated:
-        return '核心显卡';
+        return 'Integrated GPU';
       case GpuResolvedType.discrete:
-        return '独立显卡';
+        return 'Discrete GPU';
       case GpuResolvedType.unknown:
-        return '未知显卡';
+        return 'Unknown GPU';
     }
   }
 }
