@@ -441,7 +441,7 @@ class DSDT {
         }
       } else {
         Log.warning("Invalid path: $tablePath");
-        throw FileSystemException("无效路径", tablePath);
+        throw FileSystemException("Invalid path", tablePath);
       }
 
       if (validFiles.isEmpty && exclude.isEmpty) {
@@ -1364,7 +1364,7 @@ class DSDT {
   }) {
     table ??= getDsdt();
     if (table?["lines"] == null) {
-      Log("=> $table getScopesOfPath: 无效的 table 参数");
+      Log("=> $table getScopesOfPath: Invalid table parameter");
       return <List<String>>[];
     }
 
@@ -1404,7 +1404,7 @@ class DSDT {
         );
         if (scopeLines.isNotEmpty) results.add(scopeLines);
       } catch (error) {
-        Log.warning("getScopesOfPath: 提取 Scope 时发生错误: $error");
+        Log.warning("getScopesOfPath: Error extracting Scope: $error");
       }
     }
     return results;
@@ -1421,7 +1421,7 @@ class DSDT {
   }) {
     table ??= getDsdt();
     if (table?["lines"] == null) {
-      Log("=> getScopeOfDevice: 无效的 table 参数");
+      Log("=> getScopeOfDevice: Invalid table parameter");
       return <String>[];
     }
 
@@ -1506,7 +1506,7 @@ class DSDT {
     }
 
     if (foundIndex == null) {
-      Log("=> 未在表中找到 Device ($deviceName) 的定义（devicePath=$devicePath）");
+      Log("=> Definition for Device ($deviceName) not found in the table (devicePath=$devicePath)");
       return <String>[];
     }
 
@@ -1518,7 +1518,7 @@ class DSDT {
         table: table,
       );
       if (scopeLines.isEmpty) {
-        Log("=> 找到 Device ($deviceName) 行 (index=$foundIndex)，但无法提取 Scope");
+        Log("=> Found the Device ($deviceName) entry (index=$foundIndex), but could not extract its Scope");
         return <String>[];
       }
 
@@ -1535,7 +1535,7 @@ class DSDT {
 
       return scopeLines;
     } catch (e) {
-      Log.error("getScopeOfDevice: 在提取 scope 时发生错误: $e");
+      Log.error("getScopeOfDevice: Error extracting Scope: $e");
       return <String>[];
     }
   }
@@ -1993,7 +1993,7 @@ class DSDT {
           }
         }
       } catch (e) {
-        Log.error('getDevicePathsWithId方法处理路径发生错误 $p: $e');
+        Log.error('getDevicePathsWithId encountered an error while processing path $p: $e');
         continue;
       }
     }
