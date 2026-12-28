@@ -39,7 +39,7 @@ class _USBWidgetState extends State<USBWidget> {
 
   Widget chooseUTBMap() {
     return ChooseFileWidget(
-      buttonText: '选择UTBMap',
+      buttonText: 'Select UTBMap',
       onValid: (filePath) async {
         return filePath.endsWith('UTBMap.kext');
       },
@@ -48,7 +48,7 @@ class _USBWidgetState extends State<USBWidget> {
         widget.onUTBMapPathChanged?.call(filePath);
       },
       directoryPath: '',
-      hintText: utbMapPath ?? '选择使用USBToolBox工具定制好的UTBMap.kext驱动',
+      hintText: utbMapPath ?? 'Select the UTBMap.kext generated with USBToolBox',
       allowedExtensions: Device.isMacOS ? null : const ['kext'],
       openFile: Device.isMacOS ? true : !Device.isWindows,
     );
@@ -59,10 +59,10 @@ class _USBWidgetState extends State<USBWidget> {
     final choices = USBWidget.choices;
     final bool owner = uefiQuirks.releaseUsbOwnership;
     const releaseUsbOwnershipText =
-        "启用'UEFI->Quirks->ReleaseUsbOwnership'怪癖,从固件驱动程序中释放USB控制器的所有权,虽然大部分的主板都有自动释放USB所有权的功能(可以在主板BIOS设置中将XHCI EHCI hand-off开启即可),但是有些固件做不到(比如某些H110,B150,B250,联想Q270等OEM主板)。具体表现是,可能在启动mac系统时因USB问题卡住,无法进入系统,或者开机USB键盘鼠标无法正常使用。此怪癖,除非必要，否则不建议使用";
+        "Enable the UEFI → Quirks → ReleaseUsbOwnership option to release USB controller ownership from firmware drivers. Most motherboards release USB ownership automatically (often through the XHCI/EHCI hand-off BIOS option), but some firmware does not, including certain H110, B150, B250 and Lenovo Q270 OEM boards. Symptoms may include macOS boot hangs caused by USB issues or USB keyboards and mice not working at startup. Use this quirk only when necessary.";
     return KextChoiceListCard(
-      title: "USB驱动:",
-      cardSubTitle: "(默认使用USBInjectAll)",
+      title: "USB Driver:",
+      cardSubTitle: "(USBInjectAll is used by default)",
       choices: choices,
       selectedChoices: usbDriverType?.bundlePath.isNotEmpty == true
           ? [usbDriverType!]
