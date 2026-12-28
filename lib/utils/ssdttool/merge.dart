@@ -142,7 +142,7 @@ class PatchMerge {
     } else {
       for (String key in sig) {
         if (_extractData(patchOrDrop[key] ?? 0).contains(0x3F)) {
-          Log.warning('\nWarning: NormalizeHeaders is disabled, and the table ID contains '?' characters!');
+          Log.warning("\nWarning: NormalizeHeaders is disabled, and the table ID contains '?' characters!");
           Log.warning('$checkType may not match or may not be applied.\n');
           return true;
         }
