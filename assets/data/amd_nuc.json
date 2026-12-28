@@ -72,7 +72,7 @@
         "oclp_supported": "",
         "note": [
             "Integrated graphics in Ryzen 2000–5000 series processors use the third-party NootedRed driver. Metal is supported, but VDA hardware decoding is not.",
-            "NootedRed支持整个 Vega Raven ASIC 家族（涵盖 Ryzen 1xxx 系列（Athlon Silver/Gold）到 Ryzen 5xxx，以及 7x30 系列",
+            "NootedRed supports the Vega Raven ASIC family, covering Ryzen 1xxx (Athlon Silver/Gold) through Ryzen 5xxx and 7x30 series.",
             "Supports macOS Catalina 10.15 through macOS Tahoe 26. For major releases such as macOS Big Sur, choose a newer point release (for example, Big Sur 11.6); early releases such as 11.0 may not be supported.",
             "Integrated graphics on Ryzen 2000–5000 series can use reduced OpenGL rendering and should run browsers such as Edge and Chrome normally.",
             "In BIOS, allocate at least 2 GB of memory to AMD integrated graphics if possible. Consider motherboard and RAM limits; if no BIOS option is available, a USB-based BIOS configuration utility may be required."
