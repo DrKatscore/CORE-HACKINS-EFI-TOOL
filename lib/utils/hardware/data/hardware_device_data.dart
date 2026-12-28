@@ -96,7 +96,7 @@ class HardwareDeviceData {
   ];
 
   static const _bluetoothGroups = [
-    _DeviceGroup('博通', [
+    _DeviceGroup('Broadcom', [
       '000A-0001',
       '03F0-231D',
       '0489-E030',
@@ -252,7 +252,7 @@ class HardwareDeviceData {
       '413C-8143',
       '413C-8197',
     ]),
-    _DeviceGroup('高通', [
+    _DeviceGroup('Qualcomm', [
       '0489-E036',
       '0489-E03C',
       '0489-E04D',
@@ -309,7 +309,7 @@ class HardwareDeviceData {
     _DeviceGroup('Dongle', [
       '0A12-0001',
     ]),
-    _DeviceGroup('英特尔', [
+    _DeviceGroup('Intel', [
       '8087-0025',
       '8087-0026',
       '8087-0029',
@@ -830,28 +830,28 @@ class HardwareDeviceData {
       '168C-0036',
       '168C-0037',
     ]),
-    _NetworkDeviceGroup('有线网卡', 'RealtekRTL8111.kext', [
+    _NetworkDeviceGroup('Ethernet Adapter', 'RealtekRTL8111.kext', [
       '10EC-2502',
       '10EC-2600',
       '10EC-8168',
       '1186-8168',
     ]),
-    _NetworkDeviceGroup('有线网卡', 'LucyRTL8125Ethernet.kext', [
+    _NetworkDeviceGroup('Ethernet Adapter', 'LucyRTL8125Ethernet.kext', [
       '10EC-3000',
       '10EC-8125',
       '1186-8125',
     ]),
-    _NetworkDeviceGroup('有线网卡', 'RTL812xLucy.kext', [
+    _NetworkDeviceGroup('Ethernet Adapter', 'RTL812xLucy.kext', [
       '10EC-5000',
       '10EC-8126',
       '10EC-3000',
       '10EC-8125',
       '1186-8125',
     ]),
-    _NetworkDeviceGroup('有线网卡', 'RealtekRTL8100.kext', [
+    _NetworkDeviceGroup('Ethernet Adapter', 'RealtekRTL8100.kext', [
       '10EC-8136',
     ]),
-    _NetworkDeviceGroup('有线网卡', 'BCM5722D.kext', [
+    _NetworkDeviceGroup('Ethernet Adapter', 'BCM5722D.kext', [
       '14E4-1600',
       '14E4-165A',
       '14E4-1672',
@@ -896,7 +896,7 @@ class HardwareDeviceData {
     _NetworkDeviceGroup('PCI WiFi', '', [
       '14E4-4434',
     ]),
-    _NetworkDeviceGroup('有线网卡', 'AtherosL1cEthernet.kext', [
+    _NetworkDeviceGroup('Ethernet Adapter', 'AtherosL1cEthernet.kext', [
       '1969-1062',
       '1969-1063',
       '1969-1073',
@@ -904,7 +904,7 @@ class HardwareDeviceData {
       '1969-2060',
       '1969-2062',
     ]),
-    _NetworkDeviceGroup('有线网卡', 'AtherosE2200Ethernet.kext', [
+    _NetworkDeviceGroup('Ethernet Adapter', 'AtherosE2200Ethernet.kext', [
       '1969-1090',
       '1969-1091',
       '1969-10A0',
@@ -913,7 +913,7 @@ class HardwareDeviceData {
       '1969-E0A1',
       '1969-E0B1',
     ]),
-    _NetworkDeviceGroup('有线网卡', 'AppleEthernetAquantiaAqtion.kext', [
+    _NetworkDeviceGroup('Ethernet Adapter', 'AppleEthernetAquantiaAqtion.kext', [
       '1D6A-0001',
       '1D6A-00B1',
       '1D6A-00C0',
@@ -1020,7 +1020,7 @@ class HardwareDeviceData {
       '8086-A0F0',
       '8086-A370',
     ]),
-    _NetworkDeviceGroup('有线网卡', 'AppleIGB.kext', [
+    _NetworkDeviceGroup('Ethernet Adapter', 'AppleIGB.kext', [
       '8086-034A',
       '8086-0438',
       '8086-043C',
@@ -1060,7 +1060,7 @@ class HardwareDeviceData {
       '8086-1F41',
       '8086-1F45',
     ]),
-    _NetworkDeviceGroup('有线网卡', 'IntelMausi.kext', [
+    _NetworkDeviceGroup('Ethernet Adapter', 'IntelMausi.kext', [
       '8086-10EA',
       '8086-10EB',
       '8086-10EF',
@@ -1126,7 +1126,7 @@ class HardwareDeviceData {
       '8086-550C',
       '8086-550D',
     ]),
-    _NetworkDeviceGroup('有线网卡', 'AppleIntelE1000e.kext', [
+    _NetworkDeviceGroup('Ethernet Adapter', 'AppleIntelE1000e.kext', [
       '8086-1049',
       '8086-104A',
       '8086-104B',
@@ -1174,7 +1174,7 @@ class HardwareDeviceData {
       '8086-1525',
       '8086-294C',
     ]),
-    _NetworkDeviceGroup('有线网卡', 'IntelLucy.kext', [
+    _NetworkDeviceGroup('Ethernet Adapter', 'IntelLucy.kext', [
       '8086-10B6',
       '8086-10C6',
       '8086-10C7',
@@ -1222,7 +1222,7 @@ class HardwareDeviceData {
       '8086-15E4',
       '8086-15E5',
     ]),
-    _NetworkDeviceGroup('有线网卡', 'AppleIGC.kext', [
+    _NetworkDeviceGroup('Ethernet Adapter', 'AppleIGC.kext', [
       '8086-125B',
       '8086-125C',
       '8086-125D',
