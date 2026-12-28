@@ -16,11 +16,11 @@ class _EDIDPageState extends State<EDIDPage> {
   late final TextEditingController _controller = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   final String tip = r'''
-  1. 通常用于修复 Intel 6～10 代核显黑屏无信号问题（这里只处理核显 EDID）。
-  2. 500 系台式机主板（H510/B560/H570/Q570/Z590/W580）使用核显 HDMI 输出时，必须注入真实显示器 EDID。
-  3. 可在 Windows 版 RapidEFI 或 hdinfo 的显示器详情中复制 EDID。
-  4. 注入前请先在“高级配置”中勾选需要注入的 AAPL0X 接口。
-  5. EDID 通常为 256 位或 512 位十六进制数据。
+  1. Usually used to fix black screens or no signal on Intel 6th–10th generation integrated graphics (integrated GPU EDID only).
+  2. On 500-series desktop motherboards (H510/B560/H570/Q570/Z590/W580), inject the real monitor EDID when using integrated GPU HDMI output.
+  3. Copy the EDID from the monitor details in RapidEFI for Windows or hdinfo.
+  4. Before injecting, select the AAPL0X connector to patch in Advanced Configuration.
+  5. EDID is usually 256 or 512 hexadecimal characters.
   ''';
 
   String? _edidError;
@@ -64,9 +64,9 @@ class _EDIDPageState extends State<EDIDPage> {
     if (edidText.isNotEmpty) {
       final isHex = RegExp(r'^[0-9A-Fa-f]+$').hasMatch(edidText);
       if (!isHex) {
-        error = 'EDID数据包含非十六进制字符,请检查!';
+        error = 'EDID contains non-hexadecimal characters. Please check the value.';
       } else if (edidText.length != 256 && edidText.length != 512) {
-        error = 'EDID 数据长度只能是 256 或 512 位，当前为 ${edidText.length} 位';
+        error = 'EDID must contain 256 or 512 characters; the current length is ${edidText.length}.';
       }
     }
 
@@ -78,7 +78,7 @@ class _EDIDPageState extends State<EDIDPage> {
     });
 
     if (error != null) {
-      showToast('EDID数据不正确,请检查确认后再输入!');
+      showToast('The EDID is invalid. Please check it and try again.');
     }
   }
 
@@ -101,7 +101,7 @@ class _EDIDPageState extends State<EDIDPage> {
           ),
           const SizedBox(height: 10),
           const Text(
-            '注入显示器 EDID（通常为 256 位或 512 位）：',
+            'Inject Monitor EDID (usually 256 or 512 characters):',
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 10),
@@ -111,7 +111,7 @@ class _EDIDPageState extends State<EDIDPage> {
             maxLines: 3,
             expandWidth: true,
             keyboardType: TextInputType.text,
-            hintText: '填写显示器 EDID（通常为 256 位或 512 位，自动处理换行、空格和逗号）',
+            hintText: 'Enter monitor EDID (usually 256 or 512 characters; line breaks, spaces and commas are handled automatically)',
             hintStyle: TextStyle(
               fontSize: 12,
               color: isDarkMode ? Colors.grey.shade500 : Colors.grey.shade400,
