@@ -17,7 +17,7 @@
             "The first AMD Bulldozer processors launched in 2011 using a 32 nm process and were used mainly in desktop and server product lines.",
             "Bulldozer CPUs target desktop systems. Typical models include AMD Athlon X4 760K, A8 5600K, FX4300, FX6300, FX8150 and FX8350.",
             "The first AMD Jaguar processors launched in 2013 and were manufactured using a 28 nm process.",
-            "Jaguar架构的CPU,主要面向笔记本移动端,比较Typical processors include A4-5000, A6-5200, A8-6410 and A10-5745M."
+            "Jaguar CPUs mainly target mobile laptops. Typical models include A4-5000, A6-5200, A8-6410 and A10-5745M."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/AMD/fx.html",
