@@ -41,11 +41,11 @@ class _SoundWidgetState extends State<SoundWidget> {
   List<Object>? _lastPickerSelection;
 
   final String tip = r'''
-  常见HPET路径:
+  Common HPET paths:
   \_SB.PCI0.LPCB.HPET
   \_SB.PCI0.LPC.HPET
   \_SB.PCI0.HPET
-  此选项用于修复部分声卡IRQ问题!注意:如果你的声卡没有IRQ问题,请不要使用此功能!!!
+  This option can fix IRQ issues on some audio devices. Do not use it if your audio device has no IRQ issues.
   ''';
 
   @override
@@ -130,7 +130,7 @@ class _SoundWidgetState extends State<SoundWidget> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Text(
-                  'ALC布局ID:',
+                  'ALC Layout ID:',
                 ),
                 IncrementalInput(
                   number: _selectedLayoutId,
@@ -148,7 +148,7 @@ class _SoundWidgetState extends State<SoundWidget> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   label: const Text(
-                    "查询布局ID",
+                    "Find Layout IDs",
                   ),
                   onPressed: () {
                     showPickerModal(context);
@@ -161,7 +161,7 @@ class _SoundWidgetState extends State<SoundWidget> {
               spacing: 15,
               children: [
                 const Text(
-                  '高精度计时器ACPI路径(用于修复声卡IRQ问题):',
+                  'HPET ACPI Path (for audio IRQ fixes):',
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
                 ),
                 CustomTextField(
@@ -185,7 +185,7 @@ class _SoundWidgetState extends State<SoundWidget> {
                 ),
                 TipSwitch(
                   tip: tip,
-                  title: '修复IRQ',
+                  title: 'Fix IRQ',
                   checked: _enableHpetPatch,
                   onChanged: (value) {
                     setState(() {
@@ -223,14 +223,14 @@ class _SoundWidgetState extends State<SoundWidget> {
         spacing: 5,
         children: [
           Text(
-            "选择声卡布局ID(数据库:${AppleALCResolver.published} v${AppleALCResolver.version})",
+            "Select an audio layout ID (database: ${AppleALCResolver.published} v${AppleALCResolver.version})",
             style: TextStyle(
               fontSize: 20,
               color: Theme.of(context).colorScheme.primary,
             ),
           ),
           Text(
-            "(鼠标滑轮选择后,点击确定即可)",
+            "(Use the mouse wheel to select, then click Confirm)",
             style: TextStyle(
               fontSize: 14,
               color: Colors.grey[600],
@@ -266,8 +266,8 @@ class _SoundWidgetState extends State<SoundWidget> {
   Widget build(BuildContext context) {
     final soundChoices = [ConfigKernel.AppleALC, ConfigKernel.VoodooHDA];
     return KextChoiceListCard(
-      title: "声卡驱动:",
-      cardSubTitle: '(默认使用AppleALC驱动)',
+      title: "Audio Driver:",
+      cardSubTitle: '(AppleALC is used by default)',
       choices: soundChoices,
       selectedChoices:
           soundDriverType != null && soundDriverType!.bundlePath.isNotEmpty
