@@ -25,7 +25,7 @@ class _UEFIWidgetState extends State<UEFIWidget> {
   late List<String> choices;
   late List<String> selectedChoices;
   String provideConsoleGopText =
-      'ProvideConsoleGop怪癖默认开启,可以用于修复OpenCore启动UI不显示问题.如果仍然不显示启动UI,可以尝试去掉勾选';
+      'The ProvideConsoleGop quirk is enabled by default and can fix a missing OpenCore boot UI. If the boot UI still does not appear, try disabling this option.';
 
   List<EfiDriverOption> get _hfsOptions => widget.efiDriverOptions
       .where((option) => option.category == 'hfs')
@@ -51,7 +51,7 @@ class _UEFIWidgetState extends State<UEFIWidget> {
     return ScrollableChoiceListPanel(
       children: [
         ChoiceList(
-          subTitle: 'UEFI-Drivers(修复HFS驱动导致OpenCore启动UI不显示问题)',
+          subTitle: 'UEFI Drivers (fixes OpenCore boot UI not appearing due to HFS drivers)',
           choices: choices,
           selectedChoices: selectedChoices,
           allowToggle: false,
@@ -69,7 +69,7 @@ class _UEFIWidgetState extends State<UEFIWidget> {
           },
         ),
         ChoiceList(
-          subTitle: 'UEFI - Output (修复OpenCore启动UI不显示问题)',
+          subTitle: 'UEFI → Output (fixes OpenCore boot UI display issues)',
           choices: [provideConsoleGopText],
           selectedChoices: [
             widget.uefi.uefiOutput.provideConsoleGop
