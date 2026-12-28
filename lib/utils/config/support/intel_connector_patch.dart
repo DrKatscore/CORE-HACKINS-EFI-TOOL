@@ -34,13 +34,13 @@ class IntelConnectorType {
   );
   static const dviDual = IntelConnectorType(
     id: 'dvi_dual',
-    label: 'DVI 双链',
+    label: 'DVI Dual-Link',
     value: '04000000',
     recommended: false,
   );
   static const dviSingle = IntelConnectorType(
     id: 'dvi_single',
-    label: 'DVI 单链',
+    label: 'DVI Single-Link',
     value: '00020000',
     recommended: false,
   );
