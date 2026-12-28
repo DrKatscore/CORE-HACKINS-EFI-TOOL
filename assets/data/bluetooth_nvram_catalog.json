@@ -2,20 +2,20 @@
   "bluetoothInternalControllerInfo": [
     {
       "id": "bluetooth.nvram.default",
-      "title": "蓝牙NVRAM参数方案一(默认方案,当添加蓝牙驱动后,自动添加此NVRAM参数)",
+      "title": "Bluetooth NVRAM Option 1 (default; added automatically when a Bluetooth driver is selected)",
       "key": "bluetoothInternalControllerInfo",
       "dataType": "data",
       "value": "0000000000000000000000000000",
-      "description": "默认蓝牙 NVRAM 参数",
+      "description": "Default Bluetooth NVRAM settings",
       "legacyAliases": ["BluetoothNVRAMType.BluetoothNVRAMType1"]
     },
     {
       "id": "bluetooth.nvram.ax",
-      "title": "蓝牙NVRAM参数方案二(适用于部分 Intel AX200/AX201 等网卡)",
+      "title": "Bluetooth NVRAM Option 2 (for some adapters such as Intel AX200/AX201)",
       "key": "bluetoothInternalControllerInfo",
       "dataType": "data",
       "value": "000000000000000089653A552EFD",
-      "description": "适用于部分 Intel AX200/AX201 等网卡",
+      "description": "For some adapters such as Intel AX200/AX201",
       "legacyAliases": ["BluetoothNVRAMType.BluetoothNVRAMType2"]
     }
   ]
