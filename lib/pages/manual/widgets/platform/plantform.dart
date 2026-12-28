@@ -32,7 +32,7 @@ class _PlantformWidgetState extends State<PlantformWidget> {
   @override
   Widget build(BuildContext context) {
     return TitleCard(
-      title: "平台选择:",
+      title: "Platform:",
       content: ButtonSegmentWidget(
         initialSelection: {platformType.value},
         labels: PlatformType.values.map((type) => type.value).toList(),
