@@ -57,7 +57,7 @@ class _KernelWidgetState extends State<KernelWidget> {
   }
 
   static const String powerManagementText =
-      '禁用电源管理(DummyPowerManagement),修复CPU电源管理导致的重启问题(表现为出现AppleIntelCPUPowerManagement内核崩溃日志,或卡开机Logo,或刚进入系统就重启等问题).对于4代及以上平台,是NullCpuPowerManagement.kext的首选替代品';
+      'Disable CPU power management (DummyPowerManagement) to fix restarts caused by CPU power management. Symptoms include AppleIntelCPUPowerManagement kernel panic logs, getting stuck at the boot logo, or restarting shortly after entering macOS. On 4th-generation and newer platforms, this is the preferred alternative to NullCpuPowerManagement.kext.';
 
   static String rtcWake = KernelPatch.fixRTCWakeScheduling.note;
 
@@ -78,7 +78,7 @@ class _KernelWidgetState extends State<KernelWidget> {
       choices: [powerManagementText],
       selectedChoices: [dummyPowerManagement ? powerManagementText : ''],
       allowToggle: true,
-      subTitle: '电源管理',
+      subTitle: 'Power Management',
       onChanged: (value) {
         // 提取更新状态和调用回调的逻辑到一个方法中
         updateDummyPowerManagement(value.isEmpty);
@@ -126,7 +126,7 @@ class _KernelWidgetState extends State<KernelWidget> {
       selectedChoices: selectedChoices,
       isMultipleSelection: true,
       allowToggle: true,
-      subTitle: 'Kernel - Quirks 建议保持默认配置,除非必要或者清楚每一项的含义',
+      subTitle: 'Kernel → Quirks: Keep the default settings unless necessary or you understand what each option does',
       onChanged: (value) {
         selectedChoices = List<String>.from(value);
         final selected = selectedChoices.toSet();
@@ -149,7 +149,7 @@ class _KernelWidgetState extends State<KernelWidget> {
           .map((e) => e.comment)
           .toList(),
       allowToggle: false,
-      subTitle: 'SSD固态硬盘Trim策略',
+      subTitle: 'SSD TRIM Policy',
       tiplist: kernelTrims.map((e) => e.note.description).toList(),
       onChanged: (value) {
         final selectedComment = value.first;
