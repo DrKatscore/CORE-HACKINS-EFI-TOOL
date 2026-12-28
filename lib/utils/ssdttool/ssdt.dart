@@ -454,7 +454,7 @@ class SSDT {
       Log.warning(legacyWarning);
     }
     if (d.acpiTool.iasl.isEmpty) {
-      Log.error("iasl工具准备失败!请先更新或者使用内置的iasl工具!");
+      Log.error("The iasl tool is not ready. Update it or use the bundled iasl tool.");
       return false;
     }
     return true;
@@ -480,7 +480,7 @@ class SSDT {
       // 清空 acpiTables
       d.acpiTables.clear();
       if (Directory(fileOrFolderPath).existsSync()) {
-        Log("正在从目录 $fileOrFolderPath 收集有效ACPI表...");
+        Log("Collecting valid ACPI tables from $fileOrFolderPath...");
         final dir = Directory(fileOrFolderPath);
         final items = dir
             .listSync()
@@ -497,7 +497,7 @@ class SSDT {
             tables.add(item);
           }
         }
-        Log('共找到 ${items.length} 个ACPI表, 其中 ${tables.length} 个有效:');
+        Log('Found ${items.length} ACPI table(s), of which ${tables.length} are valid:');
         for (var table in tables) {
           Log('   $table');
         }
@@ -507,7 +507,7 @@ class SSDT {
             return await loadTables(path.join(fileOrFolderPath, "ACPI"));
           }
 
-          Log.warning("未找到有效的 .aml 文件!\n");
+          Log.warning("No valid .aml files found!\n");
           d.acpiTables.addAll(priorTables);
           return null;
         }
@@ -522,11 +522,11 @@ class SSDT {
           return null;
         }
         if (dsdtList.length > 1) {
-          Log("多个带有 DSDT 签名的文件已通过验证：");
+          Log("Multiple files with a DSDT signature passed validation:");
           for (var dsdt in sortedNicely(dsdtList)) {
             Log("=> $dsdt");
           }
-          Log.warning("当前检测到多个 DSDT 文件，每次仅允许处理一个.请保留一个 DSDT 文件，其余请移除后再试.\n");
+          Log.warning("Multiple DSDT files were detected. Only one can be processed at a time. Keep one DSDT file, remove the others, and try again.\n");
           d.acpiTables = priorTables;
           return null;
         }
@@ -534,7 +534,7 @@ class SSDT {
         final dsdt = dsdtList.isNotEmpty ? dsdtList.first : null;
         if (dsdt != null && dsdt.isNotEmpty) {
           Log("");
-          Log("正在反编译 DSDT/SSDT，并检查是否需要应用预制补丁…");
+          Log("Disassembling DSDT/SSDT files and checking whether preset patches are needed…");
           final mixedTables = tables
               .where(
                 (table) => const {"DSDT", "SSDT"}.contains(
@@ -559,7 +559,7 @@ class SSDT {
           );
           if (dsdtResult.isNotEmpty) {
             externalDsdtPath = dsdtPath;
-            Log('=> $dsdt 反编译成功！');
+            Log('=> Successfully disassembled $dsdt!');
 
             final failed = <dynamic>[...dsdtFailed];
             final retryTables = <String>[];
@@ -571,9 +571,9 @@ class SSDT {
                 logProgress: false,
               );
               if (tableResult.isNotEmpty) {
-                Log('=> $table 反编译成功！');
+                Log('=> Successfully disassembled $table!');
               } else {
-                Log.warning('=> $table 反编译失败！');
+                Log.warning('=> Failed to disassemble $table!');
                 retryTables.add(table);
               }
               await Log.yieldToUi();
@@ -581,7 +581,7 @@ class SSDT {
 
             if (retryTables.isNotEmpty) {
               Log('');
-              Log('正在单独反编译失败的.aml 文件...');
+              Log('Retrying disassembly of the .aml files that failed...');
               for (final table in retryTables) {
                 final tablePath = path.join(fileOrFolderPath, table);
                 final (tableResult, tableFailed) = await d.loadTable(
@@ -589,9 +589,9 @@ class SSDT {
                   logProgress: false,
                 );
                 if (tableResult.isNotEmpty) {
-                  Log('=> $table 反编译成功！');
+                  Log('=> Successfully disassembled $table!');
                 } else {
-                  Log.error('=> $table 反编译失败！');
+                  Log.error('=> Failed to disassemble $table!');
                   failed.addAll(
                     tableFailed.isEmpty ? [tablePath] : tableFailed,
                   );
@@ -602,7 +602,7 @@ class SSDT {
             }
 
             if (otherTables.isNotEmpty) {
-              Log('正在反编译其他.aml文件...');
+              Log('Disassembling the remaining .aml files...');
               for (final table in otherTables) {
                 final (tableResult, tableFailed) = await d.loadTable(
                   path.join(fileOrFolderPath, table),
@@ -610,19 +610,19 @@ class SSDT {
                 );
                 failed.addAll(tableFailed);
                 if (tableResult.isNotEmpty) {
-                  Log('=>  $table 反编译成功！');
+                  Log('=> Successfully disassembled $table!');
                 }
                 await Log.yieldToUi();
               }
             }
 
-            Log('=> 无需应用预制补丁!\n');
+            Log('=> No preset patches need to be applied!\n');
             if (failed.isNotEmpty) {
               Log.warning(
                 '=> ${failed.length} 个非 DSDT 表反编译失败并已跳过: ${failed.map((item) => path.basename(item.toString())).join(', ')}',
               );
             }
-            Log("所有有效ACPI表反编译完成!");
+            Log("All valid ACPI tables have been disassembled!");
             return fileOrFolderPath;
           }
           troubleDsdt = dsdt;
@@ -632,26 +632,26 @@ class SSDT {
         Log("正在加载 ${path.basename(fileOrFolderPath)}...");
         final (result, failed) = await d.loadTable(fileOrFolderPath);
         if (d.tableSignature(fileOrFolderPath) != "DSDT") {
-          Log.warning("无效 DSDT 文件！请重新选择一个有效 DSDT 文件!");
+          Log.warning("Invalid DSDT file. Please select a valid DSDT file again!");
           d.acpiTables.addAll(priorTables);
           return null;
         }
         if (result.isNotEmpty || (result[0] != null && result[0].isNotEmpty)) {
-          Log("已处理完成!\n");
+          Log("Processing completed!\n");
           return path.dirname(fileOrFolderPath);
         }
         troubleDsdt = path.basename(fileOrFolderPath);
         tables.add(troubleDsdt);
         fileOrFolderPath = path.dirname(fileOrFolderPath);
       } else {
-        Log("传入的文件或文件夹不存在!\n");
+        Log("The specified file or folder does not exist!\n");
         d.acpiTables = priorTables;
         return null;
       }
 
       // 处理有问题的 DSDT 文件
       if (troubleDsdt != null && troubleDsdt.isNotEmpty) {
-        Log("处理有问题的 DSDT 文件 ...");
+        Log("Processing the problematic DSDT file...");
         temp = Directory.systemTemp.createTempSync().path;
         for (var table in tables) {
           File(
@@ -660,8 +660,8 @@ class SSDT {
         }
 
         final troublePath = path.join(temp, troubleDsdt);
-        Log("检查可用的预制补丁…");
-        Log("正在将 $troubleDsdt 文件加载到内存…");
+        Log("Checking available preset patches…");
+        Log("Loading $troubleDsdt into memory…");
         var data = await File(troublePath).readAsBytes();
         final out = await util.checkPath(
           filePath: path.join(temp, "output"),
@@ -674,7 +674,7 @@ class SSDT {
         );
 
         List<Map<String, String>> patches = [];
-        Log("正在逐个处理补丁…\n");
+        Log("Processing patches one by one…\n");
         for (var patch in prePatches) {
           if (!(patch.containsKey("PrePatch") &&
               patch.containsKey("Comment") &&
@@ -689,7 +689,7 @@ class SSDT {
             final replace = Uint8List.fromList(
               List.from(patch["Replace"]!.codeUnits),
             );
-            Log("=> 已定位, 正在应用…");
+            Log("=> Located; applying…");
             data = Uint8List.fromList(
               data.sublist(0, data.indexOf(find.first)) +
                   replace +
@@ -700,18 +700,18 @@ class SSDT {
             if (result.isNotEmpty) {
               fixed = true;
               externalDsdtPath = troublePath;
-              Log("=> 先前问题DSDT文件反编译成功!");
+              Log("=> Successfully disassembled the previously problematic DSDT file!");
               exclude.remove(troublePath);
               makePlist(acpi: null, patches: patches);
               File(path.join(outputFolder, targetName)).writeAsBytesSync(data);
-              Log("=> 补丁已应用到修改后的文件，文件保存在 Results 文件夹中：\n   $targetName");
+              Log("=> The patch was applied to the modified file and saved in the Results folder:\n   $targetName");
               break;
             }
           }
         }
 
         if (!fixed) {
-          Log.error("$troubleDsdt 反编译失败!\n");
+          Log.error("Failed to disassemble $troubleDsdt!\n");
           Directory(temp).deleteSync(recursive: true);
           d.acpiTables = priorTables;
           return null;
@@ -719,7 +719,7 @@ class SSDT {
       }
 
       if (tables.length > 1) {
-        Log("正在加载 $fileOrFolderPath 中的有效ACPI表…");
+        Log("Loading valid ACPI tables from $fileOrFolderPath…");
       }
       final result = <String, dynamic>{};
       final failed = <dynamic>[];
@@ -741,7 +741,7 @@ class SSDT {
       if (result.isEmpty && failed.isNotEmpty) {
         d.acpiTables = priorTables;
       }
-      Log("所有有效ACPI表反编译完成!");
+      Log("All valid ACPI tables have been disassembled!");
       if (temp != null && temp.isNotEmpty) {
         Directory(temp).deleteSync(recursive: true);
       }
@@ -750,7 +750,7 @@ class SSDT {
       stopwatch.stop();
       final totalTimeMs = stopwatch.elapsedMilliseconds;
       final totalSeconds = (totalTimeMs / 1000).toStringAsFixed(2);
-      Log('总耗时：$totalSeconds 秒\n');
+      Log('Total time: $totalSeconds seconds\n');
     }
   }
 
@@ -794,7 +794,7 @@ class SSDT {
         {'args': iaslArgs},
       ]);
       if (out[2] != '0') {
-        Log.error('编译结果 : ${out[1]}');
+        Log.error('Compilation result: ${out[1]}');
         Log.error(
           '编译失败!'
           '${config.useLeagcyiAsl ? ' 建议更换新版 iasl 或开启强制编译再试!' : ''}',
@@ -802,7 +802,7 @@ class SSDT {
         return false;
       }
 
-      Log('编译 $ssdtName.aml 成功!');
+      Log('Successfully compiled $ssdtName.aml!');
       // 编译成功，重命名 AML 文件
       await File(tmpAml).rename(finalAml);
       return true;
@@ -811,7 +811,7 @@ class SSDT {
       final tmpDslFile = File(tmpDsl);
       if (await tmpDslFile.exists()) {
         // 用于日志提示删除操作
-        if (delDsl) Log('删除 $ssdtName.dsl 源文件');
+        if (delDsl) Log('Deleting source file $ssdtName.dsl');
         await tmpDslFile.delete();
       }
       // 如果不保留 DSL，删除最终 DSL
@@ -862,24 +862,24 @@ class SSDT {
     if (device != null && device.isNotEmpty) {
       devList = d.getDevicePaths(obj: device, table: table);
       if (devList.isEmpty) {
-        Log("=> 无法定位 $device");
+        Log("=> Unable to locate $device");
         return {"value": false};
       }
     } else {
       // 如果没有提供设备,直接定位 HID
-      Log("正在定位 $devHid ($devName) 设备…");
+      Log("Locating device $devHid ($devName)…");
       devList = d.getDevicePathsWithHid(hid: devHid, table: table);
       if (devList.isEmpty) {
-        Log("=> 无法定位到任何 $devHid 设备");
+        Log("=> Unable to locate any $devHid device");
         return {"valid": false};
       }
     }
 
     var dev = devList[0];
-    Log("=> 找到 ${dev[0]}");
+    Log("=> Found ${dev[0]}");
 
     root = dev[0].split(".")[0];
-    Log("=> 正在查找验证 _STA…");
+    Log("=> Searching for and validating _STA…");
 
     // 先检查方法,再检查名称
     String staType = "MethodObj";
@@ -895,8 +895,8 @@ class SSDT {
 
     /// 检查是否已经 XSTA 重命名
     if (xsta.isNotEmpty && sta.isEmpty) {
-      Log("=> _STA 已经重命名为 XSTA！跳过其他检查…");
-      Log("=> 请禁用DSDT中该设备的 _STA 到 XSTA 的重命名，重启后再试!\n");
+      Log("=> _STA has already been renamed to XSTA. Skipping further checks…");
+      Log("=> Disable the _STA-to-XSTA rename for this device in the DSDT, restart, and try again!\n");
       return {
         "valid": false,
         "break": true,
@@ -927,10 +927,10 @@ class SSDT {
     /// 检查是否需要为 _STA => XSTA 生成唯一的补丁
     if (sta.isNotEmpty && !hasVar) {
       var staIndex = d.findNextHex(index: sta[0][1], table: table).$2;
-      Log("=> 在索引 $staIndex 处找到 _STA 方法!");
+      Log("=> Found the _STA method at index $staIndex!");
       String staHex = "5F535441"; // _STA
       String xstaHex = "58535441"; // XSTA
-      Log("=> 正在生成 _STA 到 XSTA 的重命名");
+      Log("=> Generating the _STA-to-XSTA rename");
       final (padl, padr) = d.getShortestUniquePad(
         currentHex: staHex,
         index: staIndex,
@@ -1103,7 +1103,7 @@ class SSDT {
 
   (Map<String, Map<String, dynamic>>, List<Map<String, dynamic>>)
   getDevicePaths() {
-    Log("正在收集 ACPI 设备信息…");
+    Log("Collecting ACPI device information…");
     final deviceDict = <String, Map<String, dynamic>>{};
     final pciRootPaths = <Map<String, dynamic>>[];
     final orphanedDevices = <List<dynamic>>[];
@@ -1144,7 +1144,7 @@ class SSDT {
       }
     }
 
-    Log("正在收集 ACPI 设备路径…");
+    Log("Collecting ACPI device paths…");
 
     bool checkPath(List<dynamic> path) {
       final adr = path[3];
@@ -1210,7 +1210,7 @@ class SSDT {
     }
 
     if (orphanedDevices.isNotEmpty) {
-      Log("正在重新检查孤立设备…");
+      Log("Rechecking orphaned devices…");
       while (true) {
         final removed = <List<dynamic>>[];
         for (final path in orphanedDevices) {
@@ -1488,19 +1488,19 @@ class SSDT {
   }) {
     // 检查是否有 IRQ 信息
     if (irqs == null || irqs.isEmpty) {
-      Log.warning("没有发现任何 IRQ 信息!");
+      Log.warning("No IRQ information was found!");
       return ({}, []);
     }
 
     if (selectedOption.isEmpty) {
-      Log.warning("当前选项或者自定义IRQs为空!无法生成IRQ补丁!");
+      Log.warning("The current option or custom IRQ list is empty. Cannot generate the IRQ patch!");
       return ({}, []);
     }
 
     final validOptions = {'C', 'O', 'L'};
     final upperCaseOption = selectedOption.toUpperCase();
     if (!validOptions.contains(upperCaseOption)) {
-      Log("当前自定义IRQs: $upperCaseOption");
+      Log("Current custom IRQs: $upperCaseOption");
     }
 
     int hidPad = irqs.values
@@ -1514,7 +1514,7 @@ class SSDT {
     }).toList();
     List<String> currentLegacyIRQs = [];
     if (irqs.isEmpty) {
-      Log.warning("=> 未找到任何 IRQ 信息!");
+      Log.warning("=> No IRQ information was found!");
     }
     const String kHighlightSymbol = '*';
     const String kEmptySymbol = ' ';
@@ -1576,7 +1576,7 @@ class SSDT {
                 : <int>[];
             devices[name] = val;
           } catch (e) {
-            Log.error("自定义 IRQ 列表格式错误！！!设备之间用空格分隔，IRQ之间用逗号分隔！！！");
+            Log.error("Invalid custom IRQ list format! Separate devices with spaces and IRQ values with commas.");
             Log("=> 示例：RTC:0 IPIC:2 TMR:8,11 \n");
             // 错误,返回空字典
             return ({}, []);
