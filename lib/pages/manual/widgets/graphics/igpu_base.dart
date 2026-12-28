@@ -169,7 +169,7 @@ class _IgpuBaseState extends State<IgpuBase> {
 
     if (!silent) {
       showToast(
-        '已从 ${cpu.cpuModel} 加载 ${cpu.igpuName} 核显配置，写入 ${_checkedIndices.length} 项属性',
+        'Loaded the ${cpu.igpuName} integrated graphics configuration for ${cpu.cpuModel}; applied ${_checkedIndices.length} properties',
         duration: const Duration(seconds: 3),
       );
     }
@@ -203,12 +203,12 @@ class _IgpuBaseState extends State<IgpuBase> {
       segments: const [
         ButtonSegment(
           value: _ConfigMode.preset,
-          label: Text('预设方案'),
+          label: Text('Presets'),
           icon: Icon(Icons.list_alt_outlined, size: 16),
         ),
         ButtonSegment(
           value: _ConfigMode.cpu,
-          label: Text('按 CPU 型号'),
+          label: Text('By CPU Model'),
           icon: Icon(Icons.memory_outlined, size: 16),
         ),
       ],
@@ -233,7 +233,7 @@ class _IgpuBaseState extends State<IgpuBase> {
       tips: tips,
       choices: choices,
       selectedChoices: [selectedChoice.nullSafe],
-      subTitle: '对应则勾选，否则不勾选',
+      subTitle: 'Select only the options that match your hardware',
       allowToggle: true,
       onChanged: (List<String> value) {
         if (value.isNotEmpty) {
@@ -287,16 +287,16 @@ class _IgpuBaseState extends State<IgpuBase> {
         initiallyExpanded: false,
         tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
         title: const Text(
-          '从 CPU 型号加载核显配置',
+          'Load integrated graphics settings by CPU model',
           style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
         ),
         subtitle: _selectedCpu != null
             ? Text(
-                '已选：${_selectedCpu!.cpuModel}  ${_selectedCpu!.igpuName}',
+                'Selected: ${_selectedCpu!.cpuModel}  ${_selectedCpu!.igpuName}',
                 style: TextStyle(fontSize: 12, color: colorScheme.primary),
               )
             : const Text(
-                '选择 CPU 代数和型号，勾选要应用的属性',
+                'Choose a CPU generation and model, then select the properties to apply',
                 style: TextStyle(fontSize: 12, color: Colors.grey),
               ),
         children: [
@@ -342,13 +342,13 @@ class _IgpuBaseState extends State<IgpuBase> {
             initialValue: _selectedGeneration,
             isExpanded: true,
             decoration: const InputDecoration(
-              labelText: 'CPU 代数',
+              labelText: 'CPU Generation',
               border: OutlineInputBorder(),
               contentPadding:
                   EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               isDense: true,
             ),
-            hint: const Text('选择代数'),
+            hint: const Text('Select generation'),
             items: genNames
                 .map((g) => DropdownMenuItem(value: g, child: Text(g)))
                 .toList(),
@@ -362,14 +362,14 @@ class _IgpuBaseState extends State<IgpuBase> {
             initialValue: _selectedCpu,
             isExpanded: true,
             decoration: InputDecoration(
-              labelText: 'CPU 型号',
+              labelText: 'CPU Model',
               border: const OutlineInputBorder(),
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               isDense: true,
               enabled: cpuList.isNotEmpty,
             ),
-            hint: const Text('选择 CPU'),
+            hint: const Text('Select CPU'),
             items: cpuList
                 .map((cpu) => DropdownMenuItem(
                       value: cpu,
@@ -402,16 +402,16 @@ class _IgpuBaseState extends State<IgpuBase> {
         spacing: 24,
         runSpacing: 4,
         children: [
-          _previewItem('核显', cpu.igpuName, colorScheme),
+          _previewItem('Integrated GPU', cpu.igpuName, colorScheme),
           if (cpu.platformId != null)
             _previewItem(
               cpu.platformIdKey ?? 'platform-id',
               cpu.platformId!,
               colorScheme,
             ),
-          _previewItem('型号', cpu.modelName, colorScheme),
+          _previewItem('Model', cpu.modelName, colorScheme),
           if (cpu.note != null)
-            _previewItem('⚠️ 备注', cpu.note!, colorScheme,
+            _previewItem('⚠️ Note', cpu.note!, colorScheme,
                 valueColor: Colors.orange.shade700),
         ],
       ),
@@ -475,12 +475,12 @@ class _IgpuBaseState extends State<IgpuBase> {
                   onChanged: (v) => _toggleAll(v == true),
                 ),
                 const Text(
-                  '选择要应用的属性',
+                  'Select properties to apply',
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  '(${_checkedIndices.length}/${props.length} 已选)',
+                  '(${_checkedIndices.length}/${props.length} selected)',
                   style: const TextStyle(fontSize: 12, color: Colors.grey),
                 ),
               ],
