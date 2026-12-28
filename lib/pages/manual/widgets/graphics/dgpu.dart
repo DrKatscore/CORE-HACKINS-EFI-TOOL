@@ -33,7 +33,7 @@ class _DgpuWidgetState extends State<DgpuWidget> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    tabName = ['Nvidia独显', 'AMD独显', 'AMD独显仿冒'];
+    tabName = ['NVIDIA GPU', 'AMD GPU', 'AMD GPU Spoofing'];
     _tabController = TabController(vsync: this, length: tabName.length);
   }
 
@@ -68,8 +68,8 @@ class _DgpuWidgetState extends State<DgpuWidget> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return TabbedTitleCard(
-      title: '独显配置:',
-      subTitle: '(可选项-对应则勾选)',
+      title: 'Dedicated GPU:',
+      subTitle: '(Optional — select only if applicable)',
       initiallyExpanded: false,
       content: const OclpLinkButton(),
       controller: _tabController,
