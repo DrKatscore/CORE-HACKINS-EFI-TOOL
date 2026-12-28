@@ -42,7 +42,7 @@ class _CPUWidgetState extends State<CPUWidget> {
   @override
   Widget build(BuildContext context) {
     return TitleCard(
-      title: "CPU选择:",
+      title: "CPU:",
       content: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(
@@ -74,8 +74,8 @@ class _CPUWidgetState extends State<CPUWidget> {
             const SizedBox(width: 10),
             if (cpuType == CpuType.intel)
               TipSwitch(
-                tip: "奔腾或赛扬处理器需要仿冒CPU,请务必开启!\n注意:奔腾赛扬核显通常是无法驱动的!!!",
-                title: '奔腾赛扬',
+                tip: "Pentium or Celeron CPUs require CPU spoofing. Please enable this option.\nNote: Integrated graphics on Pentium/Celeron processors may not be supported.",
+                title: 'Pentium / Celeron',
                 checked: widget.pentiumOrCeleron,
                 onChanged: (value) {
                   widget.onPentiumChanged?.call(value);
