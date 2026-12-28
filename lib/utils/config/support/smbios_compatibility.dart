@@ -81,30 +81,30 @@ class SMBIOSCompatibility {
   };
 
   static const Map<String, String> _supportDescriptions = {
-    'iMac10,1': '支持OS X Snow Leopard 10.6 ~ macOS High Sierra 10.13',
-    'iMac11,1': '支持OS X Snow Leopard 10.6 ~ macOS High Sierra 10.13',
-    'iMac11,2': '支持OS X Snow Leopard 10.6 ~ macOS High Sierra 10.13',
-    'iMac12,2': '支持OS X Snow Leopard 10.6 ~ macOS High Sierra 10.13,适用于核显+独显机型',
+    'iMac10,1': 'Supports OS X Snow Leopard 10.6 through macOS High Sierra 10.13',
+    'iMac11,1': 'Supports OS X Snow Leopard 10.6 through macOS High Sierra 10.13',
+    'iMac11,2': 'Supports OS X Snow Leopard 10.6 through macOS High Sierra 10.13',
+    'iMac12,2': 'Supports OS X Snow Leopard 10.6 through macOS High Sierra 10.13,适用于核显+独显机型',
     'iMac13,1':
-        '支持OS X Mountain Lion 10.8 ~ macOS Catalina 10.15,适用于Ivy Bridge架构,仅核显机型',
+        'Supports OS X Mountain Lion 10.8 through macOS Catalina 10.15 — Ivy Bridge architecture, integrated graphics only',
     'iMac13,2':
-        '支持OS X Mountain Lion 10.8 ~ macOS Catalina 10.15,适用于Ivy Bridge架构,核显解码+独显输出机型',
+        'Supports OS X Mountain Lion 10.8 through macOS Catalina 10.15 — Ivy Bridge architecture, integrated graphics decoding with discrete GPU output',
     'iMac14,2':
-        '支持OS X Mavericks 10.9 ~ macOS Big Sur 11,适用于Haswell架构NVIDIA Maxwell 和 Pascal独显',
-    'iMac14,4': '支持OS X Mavericks 10.9 ~ macOS Big Sur 11,适用于Haswell架构仅核显机型',
-    'iMac15,1': '支持OS X Mavericks 10.9 ~ macOS Big Sur 11,适用于Haswell架构核显+独显机型',
-    'iMac16,1': '支持macOS El Capitan 10.11 ~ macOS Monterey 12,适用于核显(或带独显)机型',
+        'Supports OS X Mavericks 10.9 through macOS Big Sur 11 — Haswell systems with NVIDIA Maxwell or Pascal discrete graphics',
+    'iMac14,4': 'Supports OS X Mavericks 10.9 through macOS Big Sur 11 — Haswell systems with integrated graphics only',
+    'iMac15,1': 'Supports OS X Mavericks 10.9 through macOS Big Sur 11 — Haswell systems with integrated and discrete graphics',
+    'iMac16,1': 'Supports macOS El Capitan 10.11 through macOS Monterey 12 — systems with integrated graphics, with or without a discrete GPU',
     'iMac16,2':
         '支持macOS El Capitan 10.11 ~ macOS Monterey 12,适用于Broadwell架构核显(或带独显)',
     'iMac17,1':
         '支持macOS El Capitan 10.11 ~ macOS Monterey 12,适用于Broadwell架构核显(或带独显)',
     'iMac18,1':
         '支持macOS Sierra 10.12 ~ macOS Ventura 13.适用于核显+独显机型.需要注意的是,使用此机型,多数仅核显用户会出现屏幕颜色不正常.仅核显用户,不推荐此机型',
-    'iMac18,3': '支持macOS Sierra 10.12 ~ macOS Ventura 13,适用于核显解码+独显输出机型',
-    'iMac19,2': '支持macOS 10.14 ~ macOS Sequoia 15,适用于核显(或带独显)机型',
-    'iMac19,1': '支持macOS 10.14 ~ macOS Sequoia 15,适用于核显(或带独显)机型',
-    'iMac20,1': '支持macOS 10.15 ~ macOS Tahoe 26,适用于i7-10700K及以下处理器核显(或带独显)机型',
-    'iMac20,2': '支持macOS 10.15 ~ macOS Tahoe 26,适用于i9-10850K更高处理器核显(或带独显)机型',
+    'iMac18,3': 'Supports macOS Sierra 10.12 through macOS Ventura 13 — integrated graphics decoding with discrete GPU output',
+    'iMac19,2': 'Supports macOS 10.14 through macOS Sequoia 15 — systems with integrated graphics, with or without a discrete GPU',
+    'iMac19,1': 'Supports macOS 10.14 through macOS Sequoia 15 — systems with integrated graphics, with or without a discrete GPU',
+    'iMac20,1': 'Supports macOS 10.15 through macOS Tahoe 26 — systems with an i7-10700K or older CPU and integrated graphics, with or without a discrete GPU',
+    'iMac20,2': 'Supports macOS 10.15 through macOS Tahoe 26 — systems with an i9-10850K or newer CPU and integrated graphics, with or without a discrete GPU',
     'MacBookPro5,1': '支持macOS 10.5 ~ macOS El Capitan 10.11',
     'MacBookPro5,2': '支持macOS 10.5 ~ macOS El Capitan 10.11',
     'MacBookPro5,3': '支持macOS 10.5 ~ macOS El Capitan 10.11',
@@ -161,7 +161,7 @@ class SMBIOSCompatibility {
     'MacBookPro16,4': '支持macOS Catalina 10.15 ~ macOS Tahoe 26',
     'MacBookAir9,1': '支持macOS Catalina 10.15 ~ macOS Sequoia 15',
     'MacBookPro16,2': '支持macOS Catalina 10.15 ~ macOS Tahoe 26',
-    'MacPro6,1': '支持macOS 10.9 ~ macOS Monterey 12,适用于仅独显机型',
+    'MacPro6,1': 'Supports macOS 10.9 through macOS Monterey 12 — discrete graphics only',
     'iMacPro1,1':
         '支持macOS 10.13 ~ macOS Sequoia 15.适用于仅独显机型.对于Intel 11代及以上,通常使用此机型,CPU变频和睿频正常,无需额外Kext补丁(如果macOS系统睿频不正常,请提取使用本机SSDT-PLUG)',
     'MacPro7,1':
@@ -276,10 +276,10 @@ class SMBIOSCompatibility {
 
     final range = supportRange(smbios);
     if (range == null) {
-      return '未配置macOS兼容范围';
+      return 'No macOS compatibility range configured';
     }
 
-    return '支持${MacOSVersions.labelFromDarwinMajor(range.min)} ~ '
+    return 'Supports ${MacOSVersions.labelFromDarwinMajor(range.min)} through '
         '${MacOSVersions.labelFromDarwinMajor(range.max)}';
   }
 }
