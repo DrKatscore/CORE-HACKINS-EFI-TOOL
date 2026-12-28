@@ -74,7 +74,7 @@
                 },
                 "custom": [
                     "Older LGA775 motherboards may not have all recommended settings; usually, enabling AHCI for SATA is sufficient.",
-                    "注意Enable AHCI on the motherboard,没有可忽略,但是必须打免AHCI补丁(确保AppleIntelPIIXATA.kext已添加)",
+                    "Enable AHCI on the motherboard if available. If it is unavailable, apply the AHCI bypass patch and make sure AppleIntelPIIXATA.kext is added.",
                     "If BIOS has no AHCI option, set SATA Mode to Compatible."
                 ]
             }
@@ -97,9 +97,9 @@
         "oclp_supported": "macOS 10.14 Mojave ~ macOS Tahoe 26",
         "note": [
             "Lynnfield launched in 2009 on the 45 nm Nehalem architecture and powered 1st-generation Intel Core i5 and i7 CPUs without integrated graphics. Clarkdale launched in 2010 on the 32 nm Nehalem architecture and powered 1st-generation Intel Core i3 CPUs.",
-            "“原生支持”表示显卡免驱,无需补丁即可安装macOS,“补丁支持”表示CPU或显卡不在官方支持列表,需要OCLP打三方补丁",
-            "苹果不支持台式机上的Iron Lake集成图形处理单元 (iGPU),因此必须搭配可驱动独立显卡",
-            "大多数Lynnfield和Clarkdale主板不支持UEFI,需要模拟UEFI"
+            "“Native support” means macOS can be installed without graphics patches. “Patched support” means the CPU or GPU is not officially supported and requires third-party OCLP patches.",
+            "Apple does not support Iron Lake integrated graphics on desktop systems; a supported discrete GPU is required.",
+            "Most Lynnfield and Clarkdale motherboards do not support UEFI and require UEFI emulation."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config.plist/clarkdale.html",
@@ -182,9 +182,9 @@
         "oclp_supported": "macOS 10.14 Mojave ~ macOS Tahoe 26",
         "note": [
             "Sandy Bridge launched in 2011 using a 32 nm process as Intel's 2nd-generation Core family, with integrated graphics such as HD 3000.",
-            "“原生支持”表示显卡免驱,无需补丁即可安装macOS,“补丁支持”表示CPU或显卡不在官方支持列表,需要OCLP打三方补丁",
+            "“Native support” means macOS can be installed without graphics patches. “Patched support” means the CPU or GPU is not officially supported and requires third-party OCLP patches.",
             "The HD 3000 integrated graphics in Sandy Bridge officially supports macOS 10.13 without patches. OCLP 2.0.1 and later can patch it for macOS Sequoia 15.x.",
-            "Sandy Bridge 6系主板(例如H61)多数不支持UEFI,需要模拟UEFI"
+            "Most Sandy Bridge 6-series motherboards (such as H61) do not support UEFI and require UEFI emulation."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config.plist/sandy-bridge.html",
@@ -233,7 +233,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -268,10 +268,10 @@
         "last_supported": "macOS 11 BigSur",
         "oclp_supported": "macOS Tahoe 26",
         "note": [
-            "Ivy Bridge于2012年发布,22nm架构工艺,英特尔的第三代Core系列处理器,集成图形处理单元(iGPU),例如HD4000",
-            "“原生支持”表示显卡免驱,无需补丁即可安装macOS,“补丁支持”表示CPU或显卡不在官方支持列表,需要OCLP打三方补丁",
-            "Ivy Bridge处理器中的集成图形处理单元(HD4000)在官方上最高免驱支持 macOS 11 Big Sur版本。使用OCLP 2.0.1及以上版本可以补丁支持macOS Sequoia 15.x",
-            "Ivy Bridge B75等7系主板开始全面支持UEFI"
+            "Ivy Bridge launched in 2012 using a 22 nm process as Intel's 3rd-generation Core family, with integrated graphics such as HD 4000.",
+            "“Native support” means macOS can be installed without graphics patches. “Patched support” means the CPU or GPU is not officially supported and requires third-party OCLP patches.",
+            "The HD 4000 integrated graphics in Ivy Bridge officially supports macOS 11 Big Sur without patches. OCLP 2.0.1 and later can patch it for macOS Sequoia 15.x.",
+            "Ivy Bridge 7-series motherboards such as B75 introduced full UEFI support."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config.plist/ivy-bridge.html",
@@ -320,7 +320,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -348,9 +348,9 @@
         "last_supported": "macOS 12 Monterey",
         "oclp_supported": "macOS Tahoe 26",
         "note": [
-            "Haswell于2013年发布,22nm架构工艺,英特尔的第四代Core系列处理器,集成图形处理单元(iGPU),例如HD4400,HD4600",
-            "“原生支持”表示显卡免驱,无需补丁即可安装macOS,“补丁支持”表示CPU或显卡不在官方支持列表,需要OCLP打三方补丁",
-            "Haswell处理器中的集成图形处理单元(HD4600)在官方上最高免驱支持 macOS 12 Monterey版本。截止目前,使用OCLP 2.0.1及以上版本可以补丁支持macOS Sequoia 15.x"
+            "Haswell launched in 2013 using a 22 nm process as Intel's 4th-generation Core family, with integrated graphics such as HD 4400 and HD 4600.",
+            "“Native support” means macOS can be installed without graphics patches. “Patched support” means the CPU or GPU is not officially supported and requires third-party OCLP patches.",
+            "The HD 4600 integrated graphics in Haswell officially supports macOS 12 Monterey without patches. OCLP 2.0.1 and later can patch it for macOS Sequoia 15.x."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config.plist/haswell.html",
@@ -378,7 +378,7 @@
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
                         "Intel SGX",
                         "Intel Platform Trust Technology",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）.对于10.10及更早版本,您还需要启用AppleCpuPmCfgLock"
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting. For macOS 10.10 and earlier, also enable AppleCpuPmCfgLock."
                     ]
                 },
                 "enable": {
@@ -399,7 +399,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -425,9 +425,9 @@
         "last_supported": "macOS 12 Monterey",
         "oclp_supported": "macOS Tahoe 26",
         "note": [
-            "Broadwell于2014年发布,14nm架构工艺,英特尔的第五代Core系列处理器,集成图形处理单元(iGPU),例如HD5500等",
-            "“原生支持”表示显卡免驱,无需补丁即可安装macOS,“补丁支持”表示CPU或显卡不在官方支持列表,需要OCLP打三方补丁",
-            "Broadwell处理器中的集成图形处理单元(HD5500)在官方上最高免驱支持 macOS 12 Monterey版本。截止目前,使用OCLP 2.0.1及以上版本可以补丁支持macOS Sequoia 15.x"
+            "Broadwell launched in 2014 using a 14 nm process as Intel's 5th-generation Core family, with integrated graphics such as HD 5500.",
+            "“Native support” means macOS can be installed without graphics patches. “Patched support” means the CPU or GPU is not officially supported and requires third-party OCLP patches.",
+            "The HD 5500 integrated graphics in Broadwell officially supports macOS 12 Monterey without patches. OCLP 2.0.1 and later can patch it for macOS Sequoia 15.x."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config.plist/haswell.html",
@@ -455,7 +455,7 @@
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
                         "Intel SGX",
                         "Intel Platform Trust Technology",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）.对于10.10及更早版本,您还需要启用AppleCpuPmCfgLock"
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting. For macOS 10.10 and earlier, also enable AppleCpuPmCfgLock."
                     ]
                 },
                 "enable": {
@@ -476,7 +476,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -499,10 +499,10 @@
         ],
         "initial_support": "OS X 10.11, El Capitan",
         "last_supported": "macOS 12 Monterey",
-        "oclp_supported": "核显需仿冒HD620,HD630即可支持最新macOS Tahoe 26",
+        "oclp_supported": "Spoof the integrated GPU as HD 620 or HD 630 to support macOS Tahoe 26.",
         "note": [
-            "Skylake于2015年发布,14nm架构工艺,英特尔的第六代Core系列处理器,集成图形处理单元(iGPU),例如HD520,HD530等",
-            "Skylake处理器中的集成图形处理单元(HD520等)在官方上最高免驱支持macOS 12 Monterey版本。截止目前,核显需仿冒HD620,HD630即可支持macOS Tahoe 26"
+            "Skylake launched in 2015 using a 14 nm process as Intel's 6th-generation Core family, with integrated graphics such as HD 520 and HD 530.",
+            "Skylake integrated graphics (such as HD 520) officially supports macOS 12 Monterey without patches. Spoofing the GPU as HD 620 or HD 630 may enable macOS Tahoe 26."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config.plist/skylake.html",
@@ -530,7 +530,7 @@
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
                         "Intel SGX",
                         "Intel Platform Trust Technology",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -551,7 +551,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -576,8 +576,8 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Kaby Lake于2016年发布,14nm架构工艺,英特尔的第七代Core系列处理器,集成图形处理单元(iGPU),例如HD620,HD630",
-            "Kaby Lake处理器中的集成图形处理单元(HD620)在官方上最高免驱支持macOS Tahoe 26版本"
+            "Kaby Lake launched in 2016 using a 14 nm process as Intel's 7th-generation Core family, with integrated graphics such as HD 620 and HD 630.",
+            "The HD 620 integrated graphics in Kaby Lake officially supports macOS Tahoe 26 without patches."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config.plist/kaby-lake.html",
@@ -605,7 +605,7 @@
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
                         "Intel SGX",
                         "Intel Platform Trust Technology",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -626,7 +626,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -653,8 +653,8 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Coffee Lake于2017年发布,14nm架构工艺,英特尔的第八代Core系列处理器,集成图形处理单元(iGPU),例如HD630,UHD630",
-            "Coffee Lake处理器中的集成图形处理单元(HD630)在官方上最高免驱支持macOS Tahoe 26版本"
+            "Coffee Lake launched in 2017 using a 14 nm process as Intel's 8th-generation Core family, with integrated graphics such as HD 630 and UHD 630.",
+            "The HD 630 integrated graphics in Coffee Lake officially supports macOS Tahoe 26 without patches."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config.plist/coffee-lake.html",
@@ -684,7 +684,7 @@
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
                         "Intel SGX",
                         "Intel Platform Trust Technology",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -705,7 +705,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -730,8 +730,8 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Coffee Lake Refresh于2018年发布,14nm架构工艺,英特尔的第九代Core系列处理器,集成图形处理单元(iGPU),例如UHD630",
-            "Coffee Lake Refresh处理器中的集成图形处理单元(HD630)在官方上最高免驱支持macOS Tahoe 26版本"
+            "Coffee Lake Refresh launched in 2018 using a 14 nm process as Intel's 9th-generation Core family, with integrated graphics such as UHD 630.",
+            "The integrated graphics in Coffee Lake Refresh officially supports macOS Tahoe 26 without patches."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config.plist/coffee-lake.html",
@@ -761,7 +761,7 @@
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
                         "Intel SGX",
                         "Intel Platform Trust Technology",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -782,7 +782,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -810,9 +810,9 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Comet Lake于2019年发布,14nm架构工艺,英特尔的第十代Core系列处理器,集成图形处理单元(iGPU),例如UHD630",
+            "Comet Lake launched in 2019 using a 14 nm process as Intel's 10th-generation Core family, with integrated graphics such as UHD 630.",
             "Comet Lake处理器中的集成图形处理单元(UHD630)在官方上最高免驱支持macOS Tahoe 26版本",
-            "搭配Z590、H570、B560等500系主板,通常核显HDMI输出会出现黑屏情况,需要遍历总线,定制HDMI缓冲帧"
+            "On 500-series motherboards such as Z590, H570 and B560, integrated graphics HDMI output may show a black screen. Enumerate the connectors and customize the HDMI framebuffer."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config.plist/comet-lake.html",
@@ -842,7 +842,7 @@
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
                         "Intel SGX",
                         "Intel Platform Trust Technology",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -858,12 +858,12 @@
                     ],
                     "ch": [
                         "VT-x Virtualization",
-                        "Above 4G Decoding(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
+                        "Above 4G Decoding (on BIOS versions from 2020 onward, some Z490 and newer motherboards may offer adjustable BAR support when enabled. If using this option, set Booter → Quirks → ResizeAppleGpuBars to 0).",
                         "Hyper-Threading",
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -919,7 +919,7 @@
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
                         "Intel SGX",
                         "Intel Platform Trust Technology",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -935,12 +935,12 @@
                     ],
                     "ch": [
                         "VT-x Virtualization",
-                        "Above 4G Decoding(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
+                        "Above 4G Decoding (on BIOS versions from 2020 onward, some Z490 and newer motherboards may offer adjustable BAR support when enabled. If using this option, set Booter → Quirks → ResizeAppleGpuBars to 0).",
                         "Hyper-Threading",
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -998,7 +998,7 @@
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
                         "Intel SGX",
                         "Intel Platform Trust Technology",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -1014,12 +1014,12 @@
                     ],
                     "ch": [
                         "VT-x Virtualization",
-                        "Above 4G Decoding(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
+                        "Above 4G Decoding (on BIOS versions from 2020 onward, some Z490 and newer motherboards may offer adjustable BAR support when enabled. If using this option, set Booter → Quirks → ResizeAppleGpuBars to 0).",
                         "Hyper-Threading",
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -1077,7 +1077,7 @@
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
                         "Intel SGX",
                         "Intel Platform Trust Technology",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -1093,12 +1093,12 @@
                     ],
                     "ch": [
                         "VT-x Virtualization",
-                        "Above 4G Decoding(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
+                        "Above 4G Decoding (on BIOS versions from 2020 onward, some Z490 and newer motherboards may offer adjustable BAR support when enabled. If using this option, set Booter → Quirks → ResizeAppleGpuBars to 0).",
                         "Hyper-Threading",
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -1153,7 +1153,7 @@
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
                         "Intel SGX",
                         "Intel Platform Trust Technology",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -1169,12 +1169,12 @@
                     ],
                     "ch": [
                         "VT-x Virtualization",
-                        "Above 4G Decoding(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
+                        "Above 4G Decoding (on BIOS versions from 2020 onward, some Z490 and newer motherboards may offer adjustable BAR support when enabled. If using this option, set Booter → Quirks → ResizeAppleGpuBars to 0).",
                         "Hyper-Threading",
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -1231,7 +1231,7 @@
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
                         "Intel SGX",
                         "Intel Platform Trust Technology",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -1247,12 +1247,12 @@
                     ],
                     "ch": [
                         "VT-x Virtualization",
-                        "Above 4G Decoding(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
+                        "Above 4G Decoding (on BIOS versions from 2020 onward, some Z490 and newer motherboards may offer adjustable BAR support when enabled. If using this option, set Booter → Quirks → ResizeAppleGpuBars to 0).",
                         "Hyper-Threading",
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
