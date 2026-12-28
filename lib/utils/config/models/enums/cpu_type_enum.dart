@@ -4,7 +4,7 @@ import 'enum_codec.dart';
 enum CpuType {
   intel(EnumText(title: 'Intel')),
   amd(EnumText(title: 'AMD')),
-  unknown(EnumText(title: '未知'));
+  unknown(EnumText(title: 'Unknown'));
 
   const CpuType(this.text);
 
