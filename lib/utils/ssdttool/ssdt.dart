@@ -5390,15 +5390,15 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
     }
 
     if (needsPts && pts.isEmpty) {
-      Log.warning("=> 未找到 _PTS 方法, 将不生成 _PTS 调度入口和重命名补丁!");
+      Log.warning("=> _PTS method not found. The _PTS dispatch entry and rename patch will not be generated!");
     }
     if (needsWak && wak.isEmpty) {
-      Log.warning("=> 未找到 _WAK 方法, 将不生成 _WAK 调度入口和重命名补丁!");
+      Log.warning("=> _WAK method not found. The _WAK dispatch entry and rename patch will not be generated!");
     }
     final hasPtsEntry = needsPts && pts.isNotEmpty;
     final hasWakEntry = needsWak && wak.isNotEmpty;
     if (!hasPtsEntry && !hasWakEntry) {
-      Log.warning("=> 未找到可调度的 _PTS/_WAK 方法, 已跳过 SSDT-SleepHook!\n");
+      Log.warning("=> No schedulable _PTS/_WAK methods found. SSDT-SleepHook skipped!\n");
       return;
     }
 
@@ -5520,18 +5520,18 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       var table = d.acpiTables[tableName];
       Log("Checking $tableName…");
       if (sstPath.isEmpty) {
-        Log("正在检查是否存在 _SST 方法...");
+        Log("Checking whether the _SST method exists...");
         final sst = d.getMethodPaths(obj: "_SST", table: table);
         if (sst.isNotEmpty && sst[0].isNotEmpty) {
-          Log("=> 已在 ${sst[0].first} 找到 _SST 方法!");
+          Log("=> Found the _SST method at ${sst[0].first}!");
           sstPath = sst[0].first;
         } else {
-          Log("=> 未找到 _SST 方法!");
+          Log("=> _SST method not found!");
         }
       }
     }
     if (sstPath.isEmpty) {
-      Log.warning("=> 在上述所有ACPI表中均未找到 _SST 方法! 已终止操作！\n");
+      Log.warning("=> No _SST method was found in any of the ACPI tables above. Operation aborted!\n");
       return;
     }
     final hookMethod = getUniqueObjectName(
@@ -5540,7 +5540,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       startingNumber: -1,
     ).name;
     if (hookMethod != 'WLED') {
-      Log("=> 根作用域 WLED 已被占用，改用 $hookMethod。");
+      Log("=> Root-scope WLED is already in use. Using $hookMethod instead.");
     }
     final ssdtName = "SSDT-LED";
     Log("Creating $ssdtName.dsl...");
@@ -5582,18 +5582,18 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       var table = d.acpiTables[tableName];
       Log("Checking $tableName…");
       if (devicePath.isEmpty) {
-        Log("正在检查是否存在 PNP0C0D 设备...");
+        Log("Checking whether a PNP0C0D device exists...");
         final device = d.getDevicePathsWithHid(hid: "PNP0C0D", table: table);
         if (device.isNotEmpty && device[0].isNotEmpty) {
           devicePath = device[0].first;
-          Log("=> 已在 $devicePath 找到 PNP0C0D 设备!");
+          Log("=> Found a PNP0C0D device at $devicePath!");
         } else {
-          Log("=> 未找到 PNP0C0D 设备!");
+          Log("=> PNP0C0D device not found!");
         }
       }
     }
     if (devicePath.isEmpty) {
-      Log.warning("=> 在上述所有ACPI表中均未找到 PNP0C0D 设备! 已终止操作！\n");
+      Log.warning("=> No PNP0C0D device was found in any of the ACPI tables above. Operation aborted!\n");
       return;
     }
     final hookMethod = getUniqueObjectName(
@@ -5602,7 +5602,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       startingNumber: -1,
     ).name;
     if (hookMethod != 'WSCN') {
-      Log("=> 根作用域 WSCN 已被占用，改用 $hookMethod。");
+      Log("=> Root-scope WSCN is already in use. Using $hookMethod instead.");
     }
     final ssdtName = "SSDT-WakeScreen";
     Log("Creating $ssdtName.dsl...");
@@ -5645,48 +5645,48 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       Log("Checking $tableName…");
       for (final systemState in systemStatesCheck) {
         if (systemStatesFound.contains(systemState)) continue;
-        Log("正在检查是否存在 $systemState...");
+        Log("Checking whether $systemState exists...");
         final nameSystemState = d.getNamePaths(obj: systemState, table: table);
         final methodSystemState = d.getMethodPaths(
           obj: systemState,
           table: table,
         );
         if (nameSystemState.isNotEmpty && nameSystemState[0].isNotEmpty) {
-          Log("=> 已在 ${nameSystemState[0].first} 找到 $systemState");
+          Log("=> Found $systemState at ${nameSystemState[0].first}");
           systemStatesFound.add(systemState);
         } else if (methodSystemState.isNotEmpty &&
             methodSystemState[0].isNotEmpty) {
-          Log("=> 已在 ${methodSystemState[0].first} 找到 $systemState");
+          Log("=> Found $systemState at ${methodSystemState[0].first}");
           systemStatesFound.add(systemState);
         } else {
-          Log("=> 未找到 $systemState");
+          Log("=> $systemState not found");
         }
       }
       if (systemStatesFound.length == systemStatesCheck.length) {
         break;
       }
     }
-    Log("已检查所有ACPI表!");
+    Log("All ACPI tables have been checked!");
     // 支持系统状态
-    Log("=> 支持系统状态: ${systemStatesFound.join(", ")}");
+    Log("=> Supported system states: ${systemStatesFound.join(", ")}");
     // 不支持的系统状态
     final systemStatesNotSupported = systemStatesCheck
         .where((element) => !systemStatesFound.contains(element))
         .toList();
     if (systemStatesNotSupported.isNotEmpty) {
-      Log.warning("=> 不支持系统状态: ${systemStatesNotSupported.join(", ")}");
+      Log.warning("=> Unsupported system states: ${systemStatesNotSupported.join(", ")}");
     }
     // 非AOAC机器
     if (false == aoacState) {
       if (systemStatesNotSupported.isEmpty) {
-        Log("=> 当前固件支持常见系统状态!修复睡眠问题后,macOS可支持S3睡眠!");
+        Log("=> The current firmware supports common system states. macOS may support S3 sleep after sleep issues are fixed!");
       }
       if (systemStatesNotSupported.contains("_S3")) {
-        Log.warning("=> 注意: 当前固件不支持 _S3 状态, 如果BIOS设置没有禁用 S3 功能, 那么机器不支持S3睡眠!");
+        Log.warning("=> Note: The current firmware does not support _S3. If S3 is not disabled in BIOS, the machine does not support S3 sleep!");
       }
     } else if (true == aoacState) {
       // AOAC机器
-      Log.warning("=> 注意: 当前是AOAC机器,macOS不支持S3睡眠!");
+      Log.warning("=> Note: This is an AOAC machine; macOS does not support S3 sleep!");
     } else {
       Log.warning("=> 当前未检测到是否是AOAC机器,请自行确认!");
       if (systemStatesNotSupported.isEmpty) {
@@ -5705,20 +5705,20 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       tablePath: facpPath,
     );
     if (!valid) return null;
-    Log("正在检查 Low Power S0 Idle (V5) 值…");
+    Log("Checking the Low Power S0 Idle (V5) value…");
     List<String> lines = table['lines'] ?? [];
     final lowPower = findFacpField(lines, 'Low Power S0 Idle (V5) :');
-    Log("获取到 Low Power S0 Idle (V5) : $lowPower");
+    Log("Retrieved Low Power S0 Idle (V5): $lowPower");
 
     if (lowPower.isEmpty) {
-      Log.warning("未找到 Low Power S0 Idle (V5) 值!");
+      Log.warning("Low Power S0 Idle (V5) value not found!");
       return null;
     }
 
     if (lowPower == '0') {
-      Log("当前不是 AOAC 机器, 不影响macOS系统 S3 睡眠!");
+      Log("This is not an AOAC machine; macOS S3 sleep is not affected!");
     } else {
-      Log.warning("当前是 AOAC 机器, macOS不支持 S3 睡眠!");
+      Log.warning("This is an AOAC machine; macOS does not support S3 sleep!");
     }
     Log("");
     return lowPower == '1';
@@ -5729,7 +5729,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
 
   Future<void> _ssdtS3Disable() async {
     if (!await ensureDSDT()) return;
-    Log("正在检查是否存在 _S3...");
+    Log("Checking whether _S3 exists...");
     String? externalLine;
     String ssdtBody = "";
     bool found = false;
@@ -5742,7 +5742,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       // 大多数都是 Name _S3
       if (nameS3.isNotEmpty && nameS3[0].isNotEmpty) {
         final target = nameS3[0].first;
-        Log("=> 已在 $target 找到 Name _S3!");
+        Log("=> Found Name _S3 at $target!");
         found = true;
         externalLine = 'External (XS3, IntObj)';
         ssdtBody = '''
@@ -5754,7 +5754,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
         break;
       } else if (methodS3.isNotEmpty && methodS3[0].isNotEmpty) {
         final target = methodS3[0].first;
-        Log("=> 已在 $target 找到 Method _S3!");
+        Log("=> Found Method _S3 at $target!");
         found = true;
         externalLine = 'External ($target, MethodObj)';
         ssdtBody = '''
@@ -5765,11 +5765,11 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
     ''';
         break;
       } else {
-        Log("=> 未找到 Name或Method _S3");
+        Log("=> Neither Name nor Method _S3 was found");
       }
     }
     if (!found) {
-      Log.warning("=> 未找到 Name 或 Method _S3,当前配置不支持S3睡眠! 已终止操作!");
+      Log.warning("=> Neither Name nor Method _S3 was found. The current configuration does not support S3 sleep. Operation aborted!");
       return;
     }
     final String ssdtName = "SSDT-S3-Disable";
@@ -5841,13 +5841,13 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       Log("Checking $tableName…");
       if (devicePath.isEmpty) {
         /// 根据设备ID: PNP0C0D 查找 LID 设备
-        Log("正在查找 LID (PNP0C0D) 设备...");
+        Log("Searching for the LID (PNP0C0D) device...");
         final device = d.getDevicePathsWithHid(hid: "PNP0C0D", table: table);
         if (device.isNotEmpty && device[0].isNotEmpty) {
           devicePath = device[0].first;
-          Log("=> 已在 ${device[0].first} 找到 PNP0C0D 设备!");
+          Log("=> Found a PNP0C0D device at ${device[0].first}!");
         } else {
-          Log("=> 未找到 LID (PNP0C0D) 设备!");
+          Log("=> LID (PNP0C0D) device not found!");
         }
       }
       if (!foundMethodLID) {
@@ -5855,26 +5855,26 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
         final methodLID = d.getMethodPaths(obj: "_LID", table: table);
         if (methodLID.isNotEmpty && methodLID[0].isNotEmpty) {
           foundMethodLID = true;
-          Log("=> 已在 ${methodLID[0].first} 找到 Method _LID!");
+          Log("=> Found Method _LID at ${methodLID[0].first}!");
         } else {
-          Log("=> 未找到 Method _LID!");
+          Log("=> Method _LID not found!");
         }
       }
       if (tts.isEmpty) {
-        Log("正在检查是否存在 _TTS方法...");
+        Log("Checking whether the _TTS method exists...");
         tts = d.getMethodInfo(obj: "_TTS", table: table);
         if (tts.isNotEmpty) {
-          Log("=> 已找到 ${tts.first} 方法!");
+          Log("=> Found the ${tts.first} method!");
         } else {
-          Log("=> 未找到 _TTS 方法!");
-          Log("正在检查是否存在 ZTTS 方法...");
+          Log("=> _TTS method not found!");
+          Log("Checking whether the ZTTS method exists...");
           // 检查是否存在 ZTTS 方法
           final ztts = d.getMethodInfo(obj: "ZTTS");
           if (ztts.isNotEmpty) {
-            Log.warning("=> 已找到 ${ztts.first} 方法!");
-            Log.warning("=> 当前方法已经被重命名,可能非原始ACPI表!请重新获取原始ACPI表后再尝试!\n");
+            Log.warning("=> Found the ${ztts.first} method!");
+            Log.warning("=> This method has already been renamed; the ACPI table may not be original. Retrieve the original ACPI tables and try again!\n");
           } else {
-            Log("=> 未找到 ZTTS 方法!");
+            Log("=> ZTTS method not found!");
           }
         }
       }
@@ -5884,11 +5884,11 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       }
     }
     if (devicePath.isEmpty) {
-      Log.warning("=> 在上述ACPI表中均未找到 LID (PNP0C0D) 设备!已终止操作!\n");
+      Log.warning("=> No LID (PNP0C0D) device was found in the ACPI tables above. Operation aborted!\n");
       return;
     }
     if (!foundMethodLID) {
-      Log.warning("=> 在上述ACPI表中均未找到 Method _LID!已终止操作!\n");
+      Log.warning("=> Method _LID was not found in the ACPI tables above. Operation aborted!\n");
       return;
     }
 
@@ -5898,7 +5898,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       startingNumber: -1,
     ).name;
     if (helperDevice != 'RAPD') {
-      Log("=> _SB.RAPD 已被占用，改用 _SB.$helperDevice。");
+      Log("=> _SB.RAPD is already in use. Using _SB.$helperDevice instead.");
     }
 
     final ssdtName = "SSDT-LID";
@@ -6006,7 +6006,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "LID", 0x00000000)
       Log("Checking $tableName…");
       if (devicePath.isEmpty) {
         /// 根据设备ID: PNP0C0C 查找 PWRB 设备
-        Log("正在查找 PWRB (PNP0C0C) 设备...");
+        Log("Searching for the PWRB (PNP0C0C) device...");
         final device = d.getDevicePathsWithHid(hid: "PNP0C0C", table: table);
         if (device.isNotEmpty && device[0].isNotEmpty) {
           devicePath = device[0].first;
@@ -6015,12 +6015,12 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "LID", 0x00000000)
           );
           return;
         } else {
-          Log("=> 未找到 PWRB (PNP0C0C) 设备!");
+          Log("=> PWRB (PNP0C0C) device not found!");
         }
       }
     }
     if (devicePath.isEmpty) {
-      Log.warning("=> 在上述ACPI表中均未找到 PWRB (PNP0C0C) 设备!仿冒一个即可！\n");
+      Log.warning("=> No PWRB (PNP0C0C) device was found in the ACPI tables above. Emulating one is sufficient!\n");
       _ssdtPWRBPrebuilt();
     }
   }
@@ -6053,30 +6053,30 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "LID", 0x00000000)
       Log("Checking $tableName…");
       if (devicePath.isEmpty) {
         /// 根据设备ID: PNP0C0E 查找 SLPB 设备
-        Log("正在查找 SLPB (PNP0C0E) 设备...");
+        Log("Searching for the SLPB (PNP0C0E) device...");
         final device = d.getDevicePathsWithHid(hid: "PNP0C0E", table: table);
         if (device.isNotEmpty &&
             device[0].isNotEmpty &&
             device[0].first.isNotEmpty) {
           devicePath = device[0].first;
-          Log.warning("=> 无需仿冒SLPB设备,已在 $devicePath 找到 PNP0C0E 设备!");
+          Log.warning("=> SLPB emulation is not required. A PNP0C0E device was found at $devicePath!");
           // 开始检查 PNP0C0E 设备是否存在 _STA 方法
           final staMethod = d.getMethodPaths(obj: "$devicePath._STA");
           if (staMethod.isNotEmpty) {
-            Log.warning("=> PNP0C0E 设备 $devicePath 存在 _STA 方法!");
+            Log.warning("=> PNP0C0E device $devicePath has an _STA method!");
             hasStaMethod = true;
           } else {
-            Log.warning("=> PNP0C0E 设备 $devicePath 不存在 _STA 方法!");
+            Log.warning("=> PNP0C0E device $devicePath does not have an _STA method!");
           }
           break;
         } else {
-          Log("=> 未找到 SLPB (PNP0C0E) 设备!");
+          Log("=> SLPB (PNP0C0E) device not found!");
         }
       }
     }
 
     if (devicePath.isEmpty) {
-      Log("=> 在上述ACPI表中均未找到 SLPB (PNP0C0E) 设备!仿冒一个即可！\n");
+      Log("=> No SLPB (PNP0C0E) device was found in the ACPI tables above. Emulating one is sufficient!\n");
       _ssdtSLPBPrebuilt();
     } else {
       String ssdtName = "SSDT-SLPB";
@@ -6175,7 +6175,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SLPB", 0x00000000)
       var table = d.acpiTables[tableName];
       Log("Checking $tableName…");
       if (devicePath.isEmpty) {
-        Log("正在查找 PNP0C01 设备...");
+        Log("Searching for the PNP0C01 device...");
         final device = d.getDevicePathsWithHid(hid: "PNP0C01", table: table);
         if (device.isNotEmpty &&
             device[0].isNotEmpty &&
@@ -6186,13 +6186,13 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SLPB", 0x00000000)
           );
           return;
         } else {
-          Log("=> 未找到 PNP0C01 设备!");
+          Log("=> PNP0C01 device not found!");
         }
       }
     }
 
     if (devicePath.isEmpty) {
-      Log("=> 在上述所有ACPI表中均未找到 PNP0C01 设备!\n");
+      Log("=> No PNP0C01 device was found in any of the ACPI tables above!\n");
       _ssdtMEM2Prebuilt();
     }
   }
