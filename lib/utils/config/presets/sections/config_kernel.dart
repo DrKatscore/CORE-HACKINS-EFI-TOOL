@@ -117,7 +117,7 @@ class ConfigKernel {
       minKernel: '',
       maxKernel: '',
       function:
-          '修复Intel 3代之前老平台CPU电源管理导致的重启问题(表现为出现AppleIntelCPUPowerManagement内核崩溃日志,或卡开机Logo,或刚进入系统就重启等问题)');
+          'Fix restart issues caused by CPU power management on older Intel platforms before 3rd generation. Symptoms include AppleIntelCPUPowerManagement kernel panic logs, getting stuck at the boot logo, or restarting shortly after entering macOS.');
 
   static KernelKext AMDRyzenCPUPowerManagement = KernelKext(
       bundlePath: 'AMDRyzenCPUPowerManagement.kext',
@@ -363,7 +363,7 @@ class ConfigKernel {
     note: [
       'CPU TSC同步方案一,通常优先选择',
       '常用于多核心X79、X99、X299以及AMD等平台',
-      '用于修复操作卡顿、卡开机Logo、音视频同步异常、睡眠唤醒失败等问题',
+      'Fixes system lag, boot-logo hangs, audio/video synchronization issues and failed sleep/wake.',
     ],
   );
 
@@ -386,7 +386,7 @@ class ConfigKernel {
       minKernel: '',
       maxKernel: '',
       function:
-          '修复AMD Ryzen平台CPU多核心时钟同步问题(仅适用于AMD Ryzen系列,用于修复操作卡顿,卡开机Logo等问题,加入此驱动可能导致意外问题，谨慎选择)');
+          'Fixes multi-core clock synchronization issues on AMD Ryzen CPUs. For Ryzen systems experiencing lag or boot-logo hangs. This driver may cause unexpected issues; use with caution.');
 
   static KernelKext TSCAdjustReset = KernelKext(
     bundlePath: 'TSCAdjustReset.kext',
@@ -404,7 +404,7 @@ class ConfigKernel {
     maxKernel: '',
     note: [
       'CPU TSC同步方案三,通常用于较老Intel平台和较老macOS系统',
-      '适用于多核心X79、X99、X299等平台,用于修复操作卡顿、卡开机Logo等问题',
+      'For multi-core platforms such as X79, X99 and X299; fixes system lag and boot-logo hangs.',
     ],
   );
 
