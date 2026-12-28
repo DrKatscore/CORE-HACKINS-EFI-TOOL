@@ -11,13 +11,13 @@ class Util {
     final homeDir =
         Platform.environment['HOME'] ?? Platform.environment['USERPROFILE'];
     if (homeDir == null) {
-      throw UnsupportedError('无法获取主目录');
+      throw UnsupportedError('Unable to retrieve the home directory');
     }
     const desktopFolder = 'Desktop';
     if (Platform.isWindows || Platform.isMacOS || Platform.isLinux) {
       return path.join(homeDir, desktopFolder);
     }
-    throw UnsupportedError('不支持的操作系统: ${Platform.operatingSystem}');
+    throw UnsupportedError('Unsupported operating system: ${Platform.operatingSystem}');
   }
 
   Future<bool> _isDirectory(String filePath) async {
@@ -50,7 +50,7 @@ class Util {
     final source = Directory(sourceDir);
     final target = Directory(targetDir);
 
-    if (!await source.exists()) throw Exception('源目录不存在');
+    if (!await source.exists()) throw Exception('Source directory does not exist');
     if (!await target.exists()) await target.create(recursive: true);
 
     await for (final entity in source.list(recursive: true)) {
@@ -73,7 +73,7 @@ class Util {
   }) async {
     try {
       String baseDir = getDesktopDirectory();
-      if (baseDir.isEmpty) throw Exception('无法获取桌面目录');
+      if (baseDir.isEmpty) throw Exception('Unable to retrieve the Desktop directory');
 
       if (filePath == null || filePath.isEmpty) {
         return baseDir;
@@ -91,9 +91,9 @@ class Util {
 
       return targetPath;
     } on FileSystemException catch (e) {
-      onError?.call('文件系统错误: ${e.message}');
+      onError?.call('File system error: ${e.message}');
     } catch (e) {
-      onError?.call('处理路径错误: $e');
+      onError?.call('Error processing path: $e');
     }
     return '';
   }
