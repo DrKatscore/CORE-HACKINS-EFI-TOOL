@@ -32,7 +32,7 @@ class MarkdownPage extends StatelessWidget {
             return const Center(child: CircularProgressIndicator());
           } else if (snapshot.hasError) {
             return Center(
-              child: Text('加载失败：${snapshot.error}',
+              child: Text('Failed to load: ${snapshot.error}',
                   style: const TextStyle(color: Colors.red)),
             );
           } else {
