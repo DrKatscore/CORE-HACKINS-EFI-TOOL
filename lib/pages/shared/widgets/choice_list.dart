@@ -43,7 +43,7 @@ class ChoiceList<T> extends StatefulWidget {
     this.expandTitle,
   }) : assert(
           tips == null || tips.length == choices.length,
-          'tips 长度必须和 choices 一致',
+          'The tips list length must match the choices list',
         );
 
   @override
