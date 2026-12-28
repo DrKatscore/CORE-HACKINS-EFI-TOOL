@@ -43,7 +43,7 @@ class _RenameCPUNameWidgetState extends State<RenameCPUNameWidget> {
       child: Row(
         children: [
           const Text(
-            '输入CPU名称(不填则显示Win下CPU名称):',
+            'Enter a CPU name (leave blank to use the Windows CPU name):',
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
           ),
           const SizedBox(
@@ -56,7 +56,7 @@ class _RenameCPUNameWidgetState extends State<RenameCPUNameWidget> {
             ),
             child: TextBox(
               controller: _controller,
-              placeholder: '在此输入CPU名称',
+              placeholder: 'Enter CPU name here',
               onChanged: (value) {
                 cpuName = value;
                 setState(() {});
@@ -91,7 +91,7 @@ class _RenameCPUNameWidgetState extends State<RenameCPUNameWidget> {
           selectedChoices: [processorType.text.description],
           isMultipleSelection: false,
           allowToggle: true,
-          subTitle: "可选项-自定义CPU名称",
+          subTitle: "Optional — customize the CPU name",
           header: processorType != ProcessorType.none
               ? cpunameText()
               : const SizedBox.shrink(),
