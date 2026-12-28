@@ -33,7 +33,7 @@ class Battery extends StatelessWidget {
       showBundleNameTips: true,
       isMultipleSelection: false,
       allowToggle: true,
-      subTitle: '电池驱动',
+      subTitle: 'Battery Driver',
       labelBuilder: kextFunctionOrBundleLabel,
       onChanged: (List<KernelKext> value) {
         final picked = value.toList();
