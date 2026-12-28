@@ -67,7 +67,7 @@
                 },
                 "custom": [
                     "Older first-generation laptop BIOS versions may not include all recommended settings; usually, enabling AHCI for SATA is sufficient.",
-                    "注意Enable AHCI on the motherboard,没有可忽略,但是必须打免AHCI补丁(确保AppleIntelPIIXATA.kext已添加)",
+                    "Enable AHCI on the motherboard if available. If it is unavailable, apply the AHCI bypass patch and make sure AppleIntelPIIXATA.kext is added.",
                     "If BIOS has no AHCI option, set SATA Mode to Compatible."
                 ]
             }
@@ -140,7 +140,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -224,7 +224,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -256,10 +256,10 @@
         "last_supported": "macOS 11 BigSur",
         "oclp_supported": "macOS Tahoe 26",
         "note": [
-            "Ivy Bridge于2012年发布,22nm架构工艺,英特尔的第三代Core系列处理器,集成图形处理单元(iGPU),例如HD4000",
+            "Ivy Bridge launched in 2012 using a 22 nm process as Intel's 3rd-generation Core family, with integrated graphics such as HD 4000.",
             "“Native support” means macOS can be installed without graphics patches. “Patched support” means the CPU or GPU is not officially supported and requires third-party OCLP patches.",
-            "Ivy Bridge处理器中的集成图形处理单元(HD4000)在官方上最高免驱支持 macOS 11 Big Sur版本。截止目前,使用OCLP 2.0.1及以上版本可以补丁支持macOS Sequoia 15.x",
-            "Ivy Bridge主板开始全面支持UEFI"
+            "The HD 4000 integrated graphics in Ivy Bridge officially supports macOS 11 Big Sur without patches. OCLP 2.0.1 and later can patch it for macOS Sequoia 15.x.",
+            "Ivy Bridge motherboards introduced full UEFI support."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config-laptop.plist/ivy-bridge.html",
@@ -308,7 +308,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -331,9 +331,9 @@
         "last_supported": "macOS 12 Monterey",
         "oclp_supported": "macOS Tahoe 26",
         "note": [
-            "Haswell于2013年发布,22nm架构工艺,英特尔的第四代Core系列处理器,集成图形处理单元(iGPU),例如HD4400,HD4600",
+            "Haswell launched in 2013 using a 22 nm process as Intel's 4th-generation Core family, with integrated graphics such as HD 4400 and HD 4600.",
             "“Native support” means macOS can be installed without graphics patches. “Patched support” means the CPU or GPU is not officially supported and requires third-party OCLP patches.",
-            "Haswell处理器中的集成图形处理单元(HD4600)在官方上最高免驱支持 macOS 12 Monterey版本。截止目前,使用OCLP 2.0.1及以上版本可以补丁支持macOS Sequoia 15.x"
+            "The HD 4600 integrated graphics in Haswell officially supports macOS 12 Monterey without patches. OCLP 2.0.1 and later can patch it for macOS Sequoia 15.x."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config-laptop.plist/haswell.html",
@@ -361,7 +361,7 @@
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
                         "Intel SGX",
                         "Intel Platform Trust Technology",
-                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting..对于10.10及更早版本，您还需要启用AppleCpuPmCfgLock"
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting. For macOS 10.10 and earlier, also enable AppleCpuPmCfgLock."
                     ]
                 },
                 "enable": {
@@ -382,7 +382,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -408,9 +408,9 @@
         "last_supported": "macOS 12 Monterey",
         "oclp_supported": "macOS Tahoe 26",
         "note": [
-            "Broadwell于2014年发布,14nm架构工艺,英特尔的第五代Core系列处理器,集成图形处理单元(iGPU),例如HD5500等",
+            "Broadwell launched in 2014 using a 14 nm process as Intel's 5th-generation Core family, with integrated graphics such as HD 5500.",
             "“Native support” means macOS can be installed without graphics patches. “Patched support” means the CPU or GPU is not officially supported and requires third-party OCLP patches.",
-            "Broadwell处理器中的集成图形处理单元(HD5500)在官方上最高免驱支持 macOS 12 Monterey版本。截止目前,使用OCLP 2.0.1及以上版本可以补丁支持macOS Sequoia 15.x"
+            "The HD 5500 integrated graphics in Broadwell officially supports macOS 12 Monterey without patches. OCLP 2.0.1 and later can patch it for macOS Sequoia 15.x."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config-laptop.plist/haswell.html",
@@ -438,7 +438,7 @@
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
                         "Intel SGX",
                         "Intel Platform Trust Technology",
-                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting..对于10.10及更早版本，您还需要启用AppleCpuPmCfgLock"
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting. For macOS 10.10 and earlier, also enable AppleCpuPmCfgLock."
                     ]
                 },
                 "enable": {
@@ -459,7 +459,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -482,10 +482,10 @@
         ],
         "initial_support": "OS X 10.11, El Capitan",
         "last_supported": "macOS 12 Monterey",
-        "oclp_supported": "核显需仿冒HD620,HD630即可支持最新macOS Tahoe 26",
+        "oclp_supported": "Spoof the integrated GPU as HD 620 or HD 630 to support macOS Tahoe 26.",
         "note": [
-            "Skylake于2015年发布,14nm架构工艺,英特尔的第六代Core系列处理器,集成图形处理单元(iGPU),例如HD520,HD530等",
-            "Skylake处理器中的集成图形处理单元(HD520等)在官方上最高免驱支持macOS 12 Monterey版本。截止目前,核显需仿冒HD620,HD630即可支持macOS Tahoe 26"
+            "Skylake launched in 2015 using a 14 nm process as Intel's 6th-generation Core family, with integrated graphics such as HD 520 and HD 530.",
+            "Skylake integrated graphics (such as HD 520) officially supports macOS 12 Monterey without patches. Spoofing the GPU as HD 620 or HD 630 may enable macOS Tahoe 26."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config-laptop.plist/skylake.html",
@@ -534,7 +534,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -559,8 +559,8 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Kaby Lake于2016年发布,14nm架构工艺,英特尔的第七代Core系列处理器,集成图形处理单元(iGPU),例如HD620,HD630",
-            "Kaby Lake处理器中的集成图形处理单元(HD620)在官方上最高免驱支持macOS Tahoe 26版本。"
+            "Kaby Lake launched in 2016 using a 14 nm process as Intel's 7th-generation Core family, with integrated graphics such as HD 620 and HD 630.",
+            "The HD 620 integrated graphics in Kaby Lake officially supports macOS Tahoe 26 without patches.。"
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config-laptop.plist/kaby-lake.html",
@@ -609,7 +609,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -635,8 +635,8 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Coffee Lake于2017年发布,14nm架构工艺,英特尔的第八代Core系列处理器,集成图形处理单元(iGPU),例如HD630,UHD630",
-            "Coffee Lake处理器中的集成图形处理单元(HD630)在官方上最高免驱支持macOS Tahoe 26版本"
+            "Coffee Lake launched in 2017 using a 14 nm process as Intel's 8th-generation Core family, with integrated graphics such as HD 630 and UHD 630.",
+            "The HD 630 integrated graphics in Coffee Lake officially supports macOS Tahoe 26 without patches."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config-laptop.plist/coffee-lake.html",
@@ -685,7 +685,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -710,8 +710,8 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Coffee Lake Refresh于2018年发布,14nm架构工艺,英特尔的第九代Core系列处理器,集成图形处理单元(iGPU),例如UHD630",
-            "Coffee Lake Refresh处理器中的集成图形处理单元(HD630)在官方上最高免驱支持macOS Tahoe 26版本"
+            "Coffee Lake Refresh launched in 2018 using a 14 nm process as Intel's 9th-generation Core family, with integrated graphics such as UHD 630.",
+            "The integrated graphics in Coffee Lake Refresh officially supports macOS Tahoe 26 without patches."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config-laptop.plist/coffee-lake.html",
@@ -760,7 +760,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -786,7 +786,7 @@
         "oclp_supported": "",
         "note": [
             "Comet Lake于2019年发布,14nm架构工艺,英特尔的第十代Core系列处理器,集成图形处理单元(iGPU),例如UHD620,UHD630",
-            "Comet Lake处理器中的集成图形处理单元(UHD620,UHD630)在官方上最高免驱支持macOS Tahoe 26版本"
+            "The UHD 620 and UHD 630 integrated graphics in Comet Lake officially support macOS Tahoe 26 without patches."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config-laptop.plist/coffee-lake-plus.html",
@@ -835,7 +835,7 @@
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -856,8 +856,8 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Ice Lake于2019年发布,10nm架构工艺,英特尔的第十代Core系列处理器,集成图形处理单元(Iris Plus Graphics)",
-            "Ice Lake处理器中的集成图形处理单元(Iris Plus Graphics G4/G7)在官方上最高免驱支持macOS Tahoe 26版本"
+            "Ice Lake launched in 2019 using a 10 nm process as Intel's 10th-generation Core family, with Iris Plus Graphics.",
+            "Iris Plus Graphics G4/G7 in Ice Lake officially supports macOS Tahoe 26 without patches."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config-laptop.plist/icelake.html",
@@ -901,12 +901,12 @@
                     ],
                     "ch": [
                         "VT-x Virtualization",
-                        "Above 4G Decoding(2020年以后的BIOS说明：在启用Above4G时，一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项，请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
+                        "Above 4G Decoding (on BIOS versions from 2020 onward, some Z490 and newer motherboards may offer adjustable BAR support when enabled. If using this option, set Booter → Quirks → ResizeAppleGpuBars to 0).",
                         "Hyper-Threading",
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -927,8 +927,8 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Tiger Lake于2020年发布,10nm架构工艺,英特尔的第十一代Core系列处理器,集成图形处理单元(Iris® Xe Graphics)",
-            "Tiger Lake处理器中的集成图形处理单元(Iris® Xe Graphics)在任何macOS版本都无法驱动,因此必须搭载免驱独显(例如:RX6600M)才有意义"
+            "Tiger Lake launched in 2020 using a 10 nm process as Intel's 11th-generation Core family, with Iris Xe Graphics.",
+            "Tiger Lake integrated graphics are not supported by any macOS version; a compatible discrete GPU (for example, RX 6600M) is required."
         ],
         "config": {
             "refer": "",
@@ -972,12 +972,12 @@
                     ],
                     "ch": [
                         "VT-x Virtualization",
-                        "Above 4G Decoding(2020年以后的BIOS说明：在启用Above4G时，一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项，请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
+                        "Above 4G Decoding (on BIOS versions from 2020 onward, some Z490 and newer motherboards may offer adjustable BAR support when enabled. If using this option, set Booter → Quirks → ResizeAppleGpuBars to 0).",
                         "Hyper-Threading",
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -998,8 +998,8 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Alder Lake于2022年发布,7nm架构工艺,英特尔的第十二代Core系列处理器,集成图形处理单元(Iris® Xe Graphics)",
-            "Alder Lake处理器中的集成图形处理单元(Iris® Xe Graphics)在任何macOS版本都无法驱动,因此必须搭载免驱独显(例如:RX6600M)才有意义"
+            "Alder Lake launched in 2022 using a 7 nm process as Intel's 12th-generation Core family, with Iris Xe Graphics.",
+            "Alder Lake integrated graphics are not supported by any macOS version; a compatible discrete GPU (for example, RX 6600M) is required."
         ],
         "config": {
             "refer": "",
@@ -1043,12 +1043,12 @@
                     ],
                     "ch": [
                         "VT-x Virtualization",
-                        "Above 4G Decoding(2020年以后的BIOS说明：在启用Above4G时，一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项，请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
+                        "Above 4G Decoding (on BIOS versions from 2020 onward, some Z490 and newer motherboards may offer adjustable BAR support when enabled. If using this option, set Booter → Quirks → ResizeAppleGpuBars to 0).",
                         "Hyper-Threading",
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -1069,8 +1069,8 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Raptor Lake于2022年发布,7nm架构工艺,英特尔的第十三代Core系列处理器,集成图形处理单元(Iris® Xe Graphics)",
-            "Raptor Lake处理器中的集成图形处理单元(Iris® Xe Graphics)在任何macOS版本都无法驱动,因此必须搭载免驱独显(例如:RX6600M)才有意义"
+            "Raptor Lake launched in 2022 using a 7 nm process as Intel's 13th-generation Core family, with Iris Xe Graphics.",
+            "Raptor Lake integrated graphics are not supported by any macOS version; a compatible discrete GPU (for example, RX 6600M) is required."
         ],
         "config": {
             "refer": "",
@@ -1114,12 +1114,12 @@
                     ],
                     "ch": [
                         "VT-x Virtualization",
-                        "Above 4G Decoding(2020年以后的BIOS说明：在启用Above4G时，一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项，请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
+                        "Above 4G Decoding (on BIOS versions from 2020 onward, some Z490 and newer motherboards may offer adjustable BAR support when enabled. If using this option, set Booter → Quirks → ResizeAppleGpuBars to 0).",
                         "Hyper-Threading",
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
@@ -1140,8 +1140,8 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Raptor Lake于2022年发布,14nm架构工艺,英特尔的第十一代Core系列处理器,集成图形处理单元(Iris® Xe Graphics)",
-            "Raptor Lake处理器中的集成图形处理单元(Iris® Xe Graphics)在任何macOS版本都无法驱动,因此必须搭载免驱独显(例如:RX6600M)才有意义"
+            "Raptor Lake variant launched in 2022 using a 14 nm process as Intel's 11th-generation Core family, with Iris Xe Graphics.",
+            "Raptor Lake integrated graphics are not supported by any macOS version; a compatible discrete GPU (for example, RX 6600M) is required."
         ],
         "config": {
             "refer": "",
@@ -1185,12 +1185,12 @@
                     ],
                     "ch": [
                         "VT-x Virtualization",
-                        "Above 4G Decoding(2020年以后的BIOS说明：在启用Above4G时，一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项，请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
+                        "Above 4G Decoding (on BIOS versions from 2020 onward, some Z490 and newer motherboards may offer adjustable BAR support when enabled. If using this option, set Booter → Quirks → ResizeAppleGpuBars to 0).",
                         "Hyper-Threading",
                         "Execute Disable Bit",
                         "EHCI/XHCI Hand-off",
                         "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
-                        "DVMT 预分配（iGPU内存）：32MB或更高",
+                        "DVMT Pre-Allocated (iGPU Memory): 32 MB or higher",
                         "SATA Mode: AHCI"
                     ]
                 },
