@@ -138,7 +138,7 @@ class BatteryBodyTransformer {
       return BatteryBodyTransformResult(
         body: output,
         valid: false,
-        error: '方法同时服务 _BIF 与 _BIX，索引 9..19 的宽字段类型存在歧义。',
+        error: 'The method is shared by _BIF and _BIX, so the wide-field types at indices 9–19 are ambiguous.',
       );
     }
 
@@ -192,7 +192,7 @@ class BatteryBodyTransformer {
           return BatteryBodyTransformResult(
             body: output,
             valid: false,
-            error: '电池字符串槽位 $slot 引用了非字节对齐字段 $name。',
+            error: 'Battery string slot $slot references a field $name that is not byte-aligned.',
             logs: logs,
           );
         }
@@ -234,7 +234,7 @@ class BatteryBodyTransformer {
           return BatteryBodyTransformResult(
             body: output,
             valid: false,
-            error: 'Buffer $buffer 引用了非字节对齐字段 $name。',
+            error: 'Buffer $buffer references a field $name that is not byte-aligned.',
             logs: logs,
           );
         }
@@ -410,12 +410,12 @@ class BatteryBodyTransformer {
       final open = output.indexOf('(', start);
       final close = _matchingParen(output, open);
       if (close < 0) {
-        return (body: output, replaced: replaced, error: 'Store 表达式括号不完整。');
+        return (body: output, replaced: replaced, error: 'Store expression has unbalanced parentheses.');
       }
       final arguments = output.substring(open + 1, close);
       final comma = _topLevelComma(arguments);
       if (comma < 0) {
-        return (body: output, replaced: replaced, error: 'Store 表达式参数不完整。');
+        return (body: output, replaced: replaced, error: 'Store expression has incomplete arguments.');
       }
       final source = arguments.substring(0, comma).trim();
       final targetText = arguments.substring(comma + 1).trim();
@@ -506,7 +506,7 @@ class BatteryBodyTransformer {
         final start = from + match.start;
         final open = body.indexOf('(', start);
         final close = _matchingParen(body, open);
-        if (close < 0) return '${entry.key} 表达式括号不完整。';
+        if (close < 0) return '${entry.key} expression has unbalanced parentheses.';
         final args = _topLevelArguments(body.substring(open + 1, close));
         for (final index in entry.value) {
           if (index >= args.length) continue;
@@ -516,7 +516,7 @@ class BatteryBodyTransformer {
             if (hit != null &&
                 hit.start == 0 &&
                 hit.end == args[index].trim().length) {
-              return '字段 $name 被 ${entry.key} 用作写入目标，当前无法可靠自动转换。';
+              return 'Field $name is used as a write target by ${entry.key}; it cannot currently be converted safely.';
             }
           }
         }
@@ -530,7 +530,7 @@ class BatteryBodyTransformer {
         r'\b(?:RefOf|CondRefOf)\s*\(\s*' + reference + r'\s*\)',
         caseSensitive: false,
       ).hasMatch(body)) {
-        return '字段 $name 以对象引用方式使用，不能替换为 EC 读取表达式。';
+        return 'Field $name is used as an object reference and cannot be replaced with an EC read expression.';
       }
     }
     return '';
