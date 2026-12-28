@@ -38,7 +38,7 @@ class _UIScaleWidgetState extends State<UIScaleWidget> {
           selectedChoices: [uiScale.text.description],
           isMultipleSelection: false,
           allowToggle: false,
-          subTitle: "可选项-调整OpenCore 引导UI缩放比例",
+          subTitle: "Optional — adjust the OpenCore boot UI scale",
           onChanged: (List<String> value) {
             String? selectedValue = value.firstOrNull;
             uiScale = UIScale.values.firstWhere(
