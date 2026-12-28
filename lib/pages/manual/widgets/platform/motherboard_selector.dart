@@ -99,7 +99,7 @@ class _MotherboardSelectorWidgetState
     if (_entry == null || _checked.isEmpty) return;
     final selected = _checked.map((i) => _entry!.items[i]).toList();
     widget.onApply?.call(selected);
-    showToast('Applied ${selected.length} configuration items from $_selModel',
+    showToast('Applied ${selected.length} configuration items from ${_displayLabel(_selModel!)}',
         duration: const Duration(seconds: 3));
   }
 
@@ -133,7 +133,7 @@ class _MotherboardSelectorWidgetState
             const SizedBox(width: 10),
             Text(
               _selModel != null
-                  ? 'Selected: $_selModel'
+                  ? 'Selected: ${_displayLabel(_selModel!)}'
                   : '(Choose a motherboard model and select the settings to apply)',
               style: TextStyle(
                 fontSize: 13,
@@ -161,7 +161,7 @@ class _MotherboardSelectorWidgetState
                   items: _platforms
                       .map((p) => ComboBoxItem(
                           value: p.name,
-                          child: Text(p.name,
+                          child: Text(_displayLabel(p.name),
                               overflow: TextOverflow.ellipsis)))
                       .toList(),
                   onChanged: _onPlatformChanged,
@@ -173,7 +173,7 @@ class _MotherboardSelectorWidgetState
                   value: _selVendor,
                   items: vendorList
                       .map((v) => ComboBoxItem(
-                          value: v.name, child: Text(v.name)))
+                          value: v.name, child: Text(_displayLabel(v.name))))
                       .toList(),
                   onChanged: vendorList.isEmpty ? null : _onVendorChanged,
                 ),
@@ -185,7 +185,7 @@ class _MotherboardSelectorWidgetState
                   items: modelList
                       .map((m) => ComboBoxItem(
                           value: m,
-                          child: Text(m,
+                          child: Text(_displayLabel(m),
                               overflow: TextOverflow.ellipsis)))
                       .toList(),
                   onChanged: modelList.isEmpty ? null : _onModelChanged,
@@ -195,6 +195,55 @@ class _MotherboardSelectorWidgetState
         ],
       ),
     );
+  }
+
+  String _displayLabel(String value) {
+    const translations = <String, String>{
+      '华硕': 'ASUS',
+      '技嘉': 'GIGABYTE',
+      '华为': 'Huawei',
+      '荣耀': 'Honor',
+      '联想': 'Lenovo',
+      '微星': 'MSI',
+      '七彩虹': 'Colorful',
+      '昂达': 'Onda',
+      '精粤': 'JGINYUE',
+      '戴尔': 'Dell',
+      '惠普': 'HP',
+      '神州战神': 'Hasee Gaming',
+      '神州': 'Hasee',
+      '富士通': 'Fujitsu',
+      'Intel主板': 'Intel Motherboard',
+      '小新': 'Xiaoxin',
+      '启天': 'Qitian',
+      '天逸': 'Tianyi',
+      '支持安装macOS': 'Supports macOS ',
+      '及以下': ' and earlier',
+      '核显': 'Integrated Graphics',
+      '主板': 'Motherboard',
+      '笔记本': 'Laptop',
+      '一体机': 'All-in-One',
+      '通用': 'Generic',
+      '12代': '12th Gen',
+      '10代': '10th Gen',
+      '9代': '9th Gen',
+      '8代': '8th Gen',
+      '7代': '7th Gen',
+      '代U': ' Gen U',
+      '六核': '6-core',
+      '免驱网卡地址引起重启卡住解决':
+          'Fix boot hangs caused by the driver-free network adapter address',
+      '驱动声卡需要': 'Audio driver required',
+      '官方': 'Official',
+      '正式版': 'Stable Release',
+      '最新': 'Latest',
+      '～': '–',
+    };
+    var label = value;
+    for (final entry in translations.entries) {
+      label = label.replaceAll(entry.key, entry.value);
+    }
+    return label;
   }
 
   // ── ComboBox 封装 ───────────────────────────────────────────────────────
