@@ -27,17 +27,17 @@ class PlistParser {
         return PlistParseResult(
           status: PlistParseStatus.fileNotFound,
           data: {},
-          message: "文件不存在: $filePath",
+          message: "File not found: $filePath",
         );
       }
       final content = file.readAsStringSync();
       return _parsePlist(content);
     } catch (e) {
-      onError?.call("加载 $filePath 文件时出错: $e");
+      onError?.call("Error loading file $filePath: $e");
       return PlistParseResult(
         status: PlistParseStatus.parseError,
         data: {},
-        message: "加载 $filePath 文件时出错: $e",
+        message: "Error loading file $filePath: $e",
       );
     }
   }
@@ -77,7 +77,7 @@ class PlistParser {
       File(path).writeAsStringSync(xmlString);
       return true;
     } catch (e) {
-      onError?.call("写入文件失败! 失败原因: $e");
+      onError?.call("Failed to write file. Reason: $e");
       return false;
     }
   }
@@ -91,16 +91,16 @@ class PlistParser {
       final document = XmlDocument.parse(content);
       final dictElement = document.findAllElements('dict').firstOrNull;
       if (dictElement == null) {
-        throw ArgumentError('未找到根字典元素');
+        throw ArgumentError('Root dictionary element not found');
       }
       final data = _parseDict(dictElement);
       return PlistParseResult(status: PlistParseStatus.success, data: data);
     } catch (e) {
-      onError?.call('解析plist失败! 失败原因: $e');
+      onError?.call('Failed to parse plist. Reason: $e');
       return PlistParseResult(
         status: PlistParseStatus.parseError,
         data: {},
-        message: "解析文件内容时出错: $e",
+        message: "Error parsing file content: $e",
       );
     }
   }
