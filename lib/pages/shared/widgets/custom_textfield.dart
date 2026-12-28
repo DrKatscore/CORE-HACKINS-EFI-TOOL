@@ -137,7 +137,7 @@ class CustomTextField<T> extends StatefulWidget {
 
 class _CustomTextFieldState<T> extends State<CustomTextField<T>> {
   String? _effectiveErrorText;
-  final String defaultErrorText = '输入不合法';
+  final String defaultErrorText = 'Invalid input';
   late final VoidCallback _listener;
 
   @override
