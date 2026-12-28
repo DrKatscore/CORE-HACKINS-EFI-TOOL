@@ -9,61 +9,61 @@ enum Brand {
   ),
   asus(
     text: EnumText(
-      title: '华硕',
+      title: 'ASUS',
       description: 'ASUS',
     ),
   ),
   gigabyte(
     text: EnumText(
-      title: '技嘉',
+      title: 'GIGABYTE',
       description: 'GIGABYTE',
     ),
   ),
   asrock(
     text: EnumText(
-      title: '华擎',
+      title: 'ASRock',
       description: 'ASRock',
     ),
   ),
   msi(
     text: EnumText(
-      title: '微星',
+      title: 'MSI',
       description: 'MSI',
     ),
   ),
   dell(
     text: EnumText(
-      title: '戴尔',
+      title: 'Dell',
       description: 'Dell',
     ),
   ),
   lenovo(
     text: EnumText(
-      title: '联想',
+      title: 'Lenovo',
       description: 'Lenovo',
     ),
   ),
   vaio(
     text: EnumText(
-      title: '索尼',
+      title: 'Sony',
       description: 'VAIO',
     ),
   ),
   hp(
     text: EnumText(
-      title: '惠普',
+      title: 'HP',
       description: 'HP',
     ),
   ),
   chrome(
     text: EnumText(
-      title: '谷歌',
+      title: 'Google',
       description: 'Chromebook',
     ),
   ),
   microsoft(
     text: EnumText(
-      title: '微软',
+      title: 'Microsoft',
       description: 'Microsoft Surface',
     ),
   );
@@ -105,16 +105,16 @@ enum Brand {
         'Brand.chrome': Brand.chrome,
         'Brand.Microsoft': Brand.microsoft,
         'Microsoft': Brand.microsoft,
-        '华硕(ASUS)': Brand.asus,
-        '技嘉(GIGABYTE)': Brand.gigabyte,
-        '华擎(ASRock)': Brand.asrock,
-        '微星(MSI)': Brand.msi,
-        '戴尔(Dell)': Brand.dell,
-        '联想(Lenovo)': Brand.lenovo,
-        '索尼(VAIO)': Brand.vaio,
-        '惠普(HP)': Brand.hp,
-        '谷歌(Chromebook)': Brand.chrome,
-        '微软(Microsoft Surface)': Brand.microsoft,
+        'ASUS(ASUS)': Brand.asus,
+        'GIGABYTE(GIGABYTE)': Brand.gigabyte,
+        'ASRock(ASRock)': Brand.asrock,
+        'MSI(MSI)': Brand.msi,
+        'Dell(Dell)': Brand.dell,
+        'Lenovo(Lenovo)': Brand.lenovo,
+        'Sony(VAIO)': Brand.vaio,
+        'HP(HP)': Brand.hp,
+        'Google(Chromebook)': Brand.chrome,
+        'Microsoft(Microsoft Surface)': Brand.microsoft,
       },
     );
   }
