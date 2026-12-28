@@ -6,7 +6,7 @@ enum ProcessorType {
     value: 0,
     text: EnumText(
       title: 'Do not modify ProcessorType',
-      description: 'Keep the system's default CPU type display',
+      description: "Keep the system's default CPU type display",
     ),
   ),
   type1537(
