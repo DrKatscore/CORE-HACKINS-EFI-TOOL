@@ -67,7 +67,7 @@ class _AcpiSsdtWidgetState extends State<AcpiSsdtWidget> {
       selectedChoices: selectedPatchChoices,
       isMultipleSelection: true,
       allowToggle: true,
-      subTitle: 'ACPI - Patch补丁',
+      subTitle: 'ACPI - Patches',
       labelBuilder: (patch) => patch.note,
       onChanged: (value) {
         widget.onChanged.call(value.map((patch) => patch.copyWith()).toList());
@@ -82,7 +82,7 @@ class _AcpiSsdtWidgetState extends State<AcpiSsdtWidget> {
       selectedChoices: selectedSsdtChoices,
       isMultipleSelection: true,
       allowToggle: true,
-      subTitle: 'ACPI - SSDT补丁',
+      subTitle: 'ACPI - SSDT Patches',
       onChanged: (value) {
         final fixAcpiItems =
             ConfigAcpi.fixSSDTs.where((e) => value.contains(e.note)).toList();
