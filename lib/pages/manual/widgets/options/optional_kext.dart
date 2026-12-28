@@ -27,7 +27,7 @@ class _OptionalKextWidgetState extends State<OptionalKextWidget>
     super.initState();
     _categories = [
       _KextCategory(
-        name: '显卡',
+        name: 'Graphics',
         options: [
           KextGroup.single(ConfigKernel.WhateverGreen),
           KextGroup.single(ConfigKernel.FakePCIID),
@@ -38,7 +38,7 @@ class _OptionalKextWidgetState extends State<OptionalKextWidget>
         ],
       ),
       _KextCategory(
-        name: '电源管理',
+        name: 'Power Management',
         options: [
           KextGroup.single(ConfigKernel.AMDRyzenCPUPowerManagement),
           KextGroup.single(ConfigKernel.NullCPUPowerManagement),
@@ -46,14 +46,14 @@ class _OptionalKextWidgetState extends State<OptionalKextWidget>
         ],
       ),
       _KextCategory(
-        name: '睡眠',
+        name: 'Sleep',
         options: [
           KextGroup.single(ConfigKernel.HibernationFixup),
           KextGroup.single(ConfigKernel.RTCMemoryFixup),
         ],
       ),
       _KextCategory(
-        name: '磁盘',
+        name: 'Storage',
         options: [
           KextGroup.single(ConfigKernel.NVMeFix),
           KextGroup.single(ConfigKernel.Innie),
@@ -62,7 +62,7 @@ class _OptionalKextWidgetState extends State<OptionalKextWidget>
         ],
       ),
       _KextCategory(
-        name: 'CPU相关',
+        name: 'CPU',
         options: [
           ConfigKextGroups.cpuFriend,
           KextGroup.single(ConfigKernel.CpuTopologyRebuild),
@@ -72,7 +72,7 @@ class _OptionalKextWidgetState extends State<OptionalKextWidget>
         ],
       ),
       _KextCategory(
-        name: 'AMD平台',
+        name: 'AMD Platform',
         options: [
           KextGroup.single(ConfigKernel.SMCAMDProcessor),
           KextGroup.single(ConfigKernel.AmdTscSync),
@@ -81,7 +81,7 @@ class _OptionalKextWidgetState extends State<OptionalKextWidget>
         ],
       ),
       _KextCategory(
-        name: 'USB相关',
+        name: 'USB',
         options: [
           KextGroup.single(ConfigKernel.XHCIUnsupported),
           KextGroup.single(ConfigKernel.GenericUSBXHCI),
@@ -92,14 +92,14 @@ class _OptionalKextWidgetState extends State<OptionalKextWidget>
         ],
       ),
       _KextCategory(
-        name: 'SD卡',
+        name: 'SD Card',
         options: [
           ConfigKextGroups.realtekCardReader,
           KextGroup.single(ConfigKernel.EmeraldSDHC),
         ],
       ),
       _KextCategory(
-        name: '其他',
+        name: 'Other',
         options: [
           KextGroup.single(ConfigKernel.AMFIPass),
           KextGroup.single(ConfigKernel.BlueToolFixup),
@@ -145,8 +145,8 @@ class _OptionalKextWidgetState extends State<OptionalKextWidget>
   Widget build(BuildContext context) {
     return Consumer<ConfigOptionProvider>(builder: (context, provider, child) {
       return CategorizedChoiceListCard<KextGroup>(
-        title: "可选Kexts驱动:",
-        subTitle: "(可选驱动,非必要不添加)",
+        title: "Optional Kext Drivers:",
+        subTitle: "(Optional drivers — do not add unless needed)",
         controller: _tabController,
         categories: _categories
             .map((category) => _buildChoiceListCategory(category, provider))
