@@ -186,8 +186,8 @@ class _IgpuConnectorCustomizationState
           padding: const EdgeInsets.fromLTRB(10, 8, 10, 0),
           child: Text(
             _template.supported
-                ? '当前Framebuffer: ${_template.framebufferId}。按WhateverGreen官方表生成 framebuffer-conX-alldata。'
-                : '当前Framebuffer不支持结构化推荐值; 已有原始值可删除后重新选择受支持的核显基础配置。',
+                ? 'Current framebuffer: ${_template.framebufferId}. Generates framebuffer-conX-alldata using the official WhateverGreen reference.'
+                : 'This framebuffer does not support structured recommendations. Delete any existing raw values, then select a supported integrated GPU base configuration.',
             style: const TextStyle(fontSize: 12),
           ),
         ),
@@ -199,7 +199,7 @@ class _IgpuConnectorCustomizationState
           child: Align(
             alignment: Alignment.centerLeft,
             child: IconButton(
-              tooltip: '添加接口定制',
+              tooltip: 'Add Connector Configuration',
               onPressed: !_template.supported ||
                       _values.length >= _template.connectorIndexes.length
                   ? null
@@ -232,7 +232,7 @@ class _IgpuConnectorCustomizationState
             spacing: 12,
             children: [
               _buildDropdown<int>(
-                label: '接口',
+                label: 'Connector',
                 value: value.connectorIndex,
                 items: _availableConnectorIndexes(itemIndex),
                 itemLabel: (item) => 'con$item',
@@ -248,7 +248,7 @@ class _IgpuConnectorCustomizationState
                 },
               ),
               _buildDropdown<String>(
-                label: '索引号',
+                label: 'Index',
                 value: value.indexHex,
                 items: _template.portIndexes,
                 itemLabel: (item) => item,
@@ -258,7 +258,7 @@ class _IgpuConnectorCustomizationState
                 ),
               ),
               _buildDropdown<String>(
-                label: '总线ID',
+                label: 'Bus ID',
                 value: value.busIdHex,
                 items: _availableBusIds(itemIndex, value.busIdHex),
                 itemLabel: (item) => item,
@@ -268,18 +268,18 @@ class _IgpuConnectorCustomizationState
                 ),
               ),
               _buildDropdown<IntelConnectorType>(
-                label: '接口类型',
+                label: 'Connector Type',
                 value: value.type,
                 items: IntelConnectorType.values,
                 itemLabel: (item) =>
-                    item.recommended ? item.label : '${item.label}(老接口)',
+                    item.recommended ? item.label : '${item.label} (Legacy)',
                 onChanged: (type) => _updateValue(
                   itemIndex,
                   value.copyWith(type: type),
                 ),
               ),
               IconButton(
-                tooltip: '删除 con${value.connectorIndex} 定制',
+                tooltip: 'Delete con${value.connectorIndex} configuration',
                 onPressed: () => _removeConnector(itemIndex),
                 icon: const Icon(Icons.delete_outline),
               ),
@@ -302,7 +302,7 @@ class _IgpuConnectorCustomizationState
         spacing: 12,
         children: [
           const Text(
-            '原始值不可解析',
+            'Raw value could not be parsed',
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
           ),
           Text(
@@ -310,11 +310,11 @@ class _IgpuConnectorCustomizationState
             style: const TextStyle(fontSize: 12),
           ),
           const Text(
-            '请删除后重新添加结构化接口定制',
+            'Delete this entry and add a structured connector configuration again',
             style: TextStyle(fontSize: 12),
           ),
           IconButton(
-            tooltip: '删除不可解析接口定制',
+            tooltip: 'Delete unparsed connector configuration',
             onPressed: () => _removeConnector(itemIndex),
             icon: const Icon(Icons.delete_outline),
           ),
