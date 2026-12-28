@@ -32,9 +32,9 @@ class ConfigKernel {
       url: "https://github.com/acidanthera/VirtualSMC",
       function: 'An essential macOS kernel extension that provides extensibility and compatibility, allowing developers to create additional kernel extensions.',
       note: [
-        "在真正的苹果硬件上,SMC负责管理硬件传感器、风扇控制、电源管理、温度传感器、电池状态等系统管理功能。VirtualSMC在非苹果硬件上提供了这些功能,以确保macOS可以在这些系统上正常运行",
-        "通常与其他内核扩展一起使用,例如 Lilu.kext、WhateverGreen等,以在非苹果硬件上创建一个接近真实Mac的环境",
-        "缺少该驱动,不能正常运行macOS"
+        "On genuine Apple hardware, the SMC manages hardware sensors, fan control, power management, temperature sensors and battery status. VirtualSMC provides these functions on non-Apple hardware so macOS can run correctly.",
+        "Usually used with other kernel extensions such as Lilu.kext and WhateverGreen to create an environment similar to a real Mac on non-Apple hardware.",
+        "macOS cannot run correctly without this driver."
       ]);
   static KernelKext WhateverGreen = KernelKext(
       bundlePath: 'WhateverGreen.kext',
@@ -708,7 +708,7 @@ class ConfigKernel {
     minKernel: '17.0.0',
     maxKernel: '',
     note: [
-      '修复Intel 3代及之后更新平台USB3.0问题(300系列芯片组需要(H370,B360,H310,Z390【10.14及以上系统不需要】,X79,X99,ASRock英特尔主板需要【B460/Z490+除外】)'
+      'Fixes USB 3.0 issues on Intel 3rd-generation and newer platforms. Required for some 300-series chipsets (H370, B360, H310 and Z390; not needed on macOS 10.14 and later), X79, X99 and ASRock Intel motherboards (except B460/Z490 and newer).'
     ],
   );
 
@@ -718,7 +718,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '17.0.0',
     maxKernel: '',
-    note: ['修复AMD FM1、FM2、AM3等老平台EHCI USB2.0兼容性问题'],
+    note: ['Fixes EHCI USB 2.0 compatibility issues on older AMD platforms such as FM1, FM2 and AM3.'],
   );
 
   static KernelKext DummyUSBXHCIPCI = KernelKext(
@@ -727,7 +727,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '17.0.0',
     maxKernel: '',
-    note: ['修复AMD FM1、FM2、AM3等老平台XHCI USB3.0兼容性问题'],
+    note: ['Fixes XHCI USB 3.0 compatibility issues on older AMD platforms such as FM1, FM2 and AM3.'],
   );
 
   static KernelKext AppleIntelCPUPowerManagement = KernelKext(
@@ -752,7 +752,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['Realtek系列SD卡读卡器驱动(搭配RealtekCardReaderFriend使用)'],
+    note: ['Realtek SD card reader driver (used with RealtekCardReaderFriend)'],
   );
 
   static KernelKext RealtekCardReaderFriend = KernelKext(
@@ -761,7 +761,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['RealtekCardReader配套驱动,用于完善Realtek读卡器兼容性'],
+    note: ['Companion driver for RealtekCardReader to improve Realtek card reader compatibility'],
   );
 
   static KernelKext EmeraldSDHC = KernelKext(
@@ -770,7 +770,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['SDHC储存卡设备驱动,支持eMMC和MMC储存卡'],
+    note: ['SDHC storage card driver; supports eMMC and MMC cards'],
   );
 
   static KernelKext RealtekRTL8100 = KernelKext(
@@ -783,9 +783,9 @@ class ConfigKernel {
       function:
           "810X,8100,8101E,8102E,8103E,8401E,8105E,8402,8106E,8106EUS,8107E,8136,8139",
       note: [
-        "百兆有线网卡驱动",
-        "支持RTL8101E、RTL8102E、RTL8103E、RTL8401E、RTL8105E、RTL8402、RTL8106E、 RTL8106EUS、RTL8107E、RTL8139网卡",
-        "通常用于传统老平台"
+        "Fast Ethernet driver",
+        "Supports RTL8101E, RTL8102E, RTL8103E, RTL8401E, RTL8105E, RTL8402, RTL8106E, RTL8106EUS, RTL8107E and RTL8139 network adapters.",
+        "Usually for legacy platforms."
       ]);
 
   static KernelKext AppleIntelE1000e = KernelKext(
@@ -798,9 +798,9 @@ class ConfigKernel {
       function:
           "82540,82541,82542,82543,82545,82546,82547,82578,82579,82574L,82571,82572,82573,82574,82583,I217-V",
       note: [
-        "千兆网卡驱动",
-        "支持Intel 82540 ~ 82547,82578 ~ 82579,82574L,82571 ~ 82574,82583,I217-V等网卡",
-        "通常用于传统老平台"
+        "Gigabit Ethernet driver",
+        "Supports Intel 82540–82547, 82578–82579, 82574L, 82571–82574, 82583 and I217-V network adapters.",
+        "Usually for legacy platforms."
       ]);
 
   static KernelKext BCM5722D = KernelKext(
@@ -813,9 +813,9 @@ class ConfigKernel {
       function:
           "BCM5722,BCM5754,BCM5754M,BCM5755,BCM5755M,BCM57788,BCM5787,BCM5787M,BCM5906,BCM5906M",
       note: [
-        "千兆有线网卡驱动",
-        "支持BCM5722,BCM5754,BCM5754M,BCM5755,BCM5755M,BCM57788,BCM5787,BCM5787M,BCM5906,BCM5906M等网卡",
-        "通常用于传统老平台"
+        "Gigabit Ethernet driver",
+        "Supports BCM5722, BCM5754, BCM5754M, BCM5755, BCM5755M, BCM57788, BCM5787, BCM5787M, BCM5906 and BCM5906M network adapters.",
+        "Usually for legacy platforms."
       ]);
 
   static KernelKext AtherosL1cEthernet = KernelKext(
@@ -826,7 +826,7 @@ class ConfigKernel {
       minKernel: '',
       maxKernel: '',
       function: "AR8131,AR8132,AR8151,AR8152",
-      note: ["千兆有线网卡驱动", "支持AR8131, AR8132, AR8151, AR8152等网卡", "通常用于传统老平台"]);
+      note: ["Gigabit Ethernet driver", "Supports AR8131, AR8132, AR8151 and AR8152 network adapters.", "Usually for legacy platforms."]);
 
   static KernelKext RealtekRTL8111 = KernelKext(
       name: 'RealtekRTL8111',
@@ -837,9 +837,9 @@ class ConfigKernel {
       maxKernel: '',
       function: "8111,8168,2500,2600,E2500,E2600",
       note: [
-        "千兆有线网卡驱动",
-        "支持Realtek RTL8111 / 8168 B / C / D / E / F / G / H,支持⻢甲卡Killer E2500及以上网卡",
-        "RealtekRTL8111新版本驱动可能仅支持10.13.x及以上系统"
+        "Gigabit Ethernet driver",
+        "Supports Realtek RTL8111/8168 B/C/D/E/F/G/H and Killer E2500 or newer network adapters.",
+        "Newer versions of the RealtekRTL8111 driver may support only macOS 10.13 and later."
       ]);
 
   static KernelKext AtherosE2200Ethernet = KernelKext(
@@ -850,7 +850,7 @@ class ConfigKernel {
       minKernel: '',
       maxKernel: '',
       function: "AR816X,AR817X,E220X,E2400",
-      note: ["千兆有线网卡驱动", "支持AR816x ,AR817x,Killer E220x,Killer E2400等网卡"]);
+      note: ["Gigabit Ethernet driver", "Supports AR816x, AR817x, Killer E220x and Killer E2400 network adapters."]);
 
   static KernelKext AppleIGC = KernelKext(
       name: 'AppleIGC',
@@ -861,9 +861,9 @@ class ConfigKernel {
       maxKernel: '',
       function: "I225,I226",
       note: [
-        "千兆(支持2.5G)有线网卡驱动",
-        "支持所有符合IGC的设备(i225、i226,i226-V等有线网卡),部分设备的PCI ID可能不在IOPCIMatch列表，自行添加测试",
-        "相比AppleEthernetE1000驱动程序具有更好的性能及稳定性(i226-V在Monterey系统使用AppleEthernetE1000可能会引起内核恐慌)"
+        "Gigabit Ethernet driver (supports 2.5G)",
+        "Supports IGC-compatible devices such as I225, I226 and I226-V network adapters. Some device PCI IDs may be missing from the IOPCIMatch list; add and test them manually.",
+        "Offers better performance and stability than AppleEthernetE1000. Using AppleEthernetE1000 with I226-V on Monterey may cause a kernel panic."
       ]);
 
   static KernelKext AppleIGB = KernelKext(
@@ -875,10 +875,10 @@ class ConfigKernel {
       maxKernel: '',
       function: "82575,82576,82580,DH89XXCC,I350,I354,I210,I211",
       note: [
-        "千兆(支持2.5G)有线网卡驱动",
-        "支持Intel 82575, 82576, 82580, dh89xxcc,i350,i354,i210和 i211网卡",
-        "可能存在不稳定性问题,建议保持在Big Sur版本,并使用SmallTree",
-        "通常适用于macOS Monterey 12及以上系统"
+        "Gigabit Ethernet driver (supports 2.5G)",
+        "Supports Intel 82575, 82576, 82580, DH89xxCC, I350, I354, I210 and I211 network adapters.",
+        "May be unstable. It is recommended to stay on Big Sur and use SmallTree.",
+        "Usually for macOS Monterey 12 and later."
       ]);
 
   static KernelKext IntelMausi = KernelKext(
@@ -890,14 +890,14 @@ class ConfigKernel {
       maxKernel: '',
       function: "82578,82579,I217,I218,I219",
       note: [
-        "千兆有线网卡驱动",
-        "支持Intel 5 Series: 82578LM、82578LC、82578DM、82578DC",
-        "支持Intel 6 and 7 Series: 82579LM、82579V",
-        "支持Intel 8 and 9 Series: I217LM、I217V、I218LM、I218V、I218LM2、I218V2、I218LM3",
-        "支持Intel 100 Series: I219V、I219LM、I219V2、I219LM2、I219LM3",
-        "支持Intel 200 Series: I219LM、I219V",
-        "支持Intel 300 Series: I219LM、I219V",
-        "该驱动由acidanthera维护.OS X 10.6 ~ 10.8 使用IntelSnowMausi"
+        "Gigabit Ethernet driver",
+        "Supports Intel 5 Series: 82578LM, 82578LC, 82578DM and 82578DC.",
+        "Supports Intel 6 and 7 Series: 82579LM and 82579V.",
+        "Supports Intel 8 and 9 Series: I217LM, I217V, I218LM, I218V, I218LM2, I218V2 and I218LM3.",
+        "Supports Intel 100 Series: I219V, I219LM, I219V2, I219LM2 and I219LM3.",
+        "Supports Intel 200 Series: I219LM and I219V.",
+        "Supports Intel 300 Series: I219LM and I219V.",
+        "Maintained by Acidanthera. Use IntelSnowMausi on OS X 10.6–10.8."
       ]);
 
   static KernelKext IntelMausiEthernet = KernelKext(
@@ -910,14 +910,14 @@ class ConfigKernel {
       function:
           "82578LM,82578LC,82578DM,82578DC,82579LM,82579V,I217LM,I217V,I218LM,I218V,I218LM2,I218V2,I218LM3,I219V,I219LM,I219V2,I219LM2,I219LM2",
       note: [
-        "千兆有线网卡驱动",
-        "支持Intel 5 Series: 82578LM、82578LC、82578DM、82578DC",
-        "支持Intel 6 and 7 Series: 82579LM、82579V",
-        "支持Intel 8 and 9 Series: I217LM、I217V、I218LM、I218V、I218LM2、I218V2、I218LM3",
-        "支持Intel 100 Series: I219V、I219LM、I219V2、I219LM2、I219LM3",
-        "支持Intel 200 Series: I219LM、I219V",
-        "支持Intel 300 Series: I219LM、I219V",
-        "该驱动由Laura Müller提供.OS X 10.6 ~ 10.8 使用IntelSnowMausi"
+        "Gigabit Ethernet driver",
+        "Supports Intel 5 Series: 82578LM, 82578LC, 82578DM and 82578DC.",
+        "Supports Intel 6 and 7 Series: 82579LM and 82579V.",
+        "Supports Intel 8 and 9 Series: I217LM, I217V, I218LM, I218V, I218LM2, I218V2 and I218LM3.",
+        "Supports Intel 100 Series: I219V, I219LM, I219V2, I219LM2 and I219LM3.",
+        "Supports Intel 200 Series: I219LM and I219V.",
+        "Supports Intel 300 Series: I219LM and I219V.",
+        "Provided by Laura Müller. Use IntelSnowMausi on OS X 10.6–10.8."
       ]);
 
   static KernelKext LucyRTL8125Ethernet = KernelKext(
@@ -928,7 +928,7 @@ class ConfigKernel {
       minKernel: '',
       maxKernel: '',
       function: "8125",
-      note: ["千兆(支持2.5G)有线网卡驱动", "RTL8125旧驱动,支持Realtek RTL8125系列以太网卡"]);
+      note: ["Gigabit Ethernet driver (supports 2.5G)", "Legacy RTL8125 driver; supports Realtek RTL8125 series Ethernet adapters."]);
 
   static KernelKext RTL812xLucy = KernelKext(
       name: 'RTL812xLucy',
@@ -939,9 +939,9 @@ class ConfigKernel {
       maxKernel: '',
       function: "8125,8126",
       note: [
-        "千兆(支持2.5G,5G)有线网卡驱动",
-        "RTL812x新驱动,支持Realtek RTL8125,RTL8126系列以太网卡",
-        "支持型号:RTL8125A, RTL8125B, RTL8125BP, RTL8125CP, RTL8126A"
+        "Gigabit Ethernet driver (supports 2.5G and 5G)",
+        "New RTL812x driver; supports Realtek RTL8125 and RTL8126 series Ethernet adapters.",
+        "Supported models: RTL8125A, RTL8125B, RTL8125BP, RTL8125CP and RTL8126A."
       ]);
 
   static KernelKext SmallTreeIntel82576 = KernelKext(
@@ -953,7 +953,7 @@ class ConfigKernel {
       maxKernel: '',
       function: "I211",
       note: [
-        "千兆(支持2.5G)有线网卡驱动",
+        "Gigabit Ethernet driver (supports 2.5G)",
         "支持Intel i211有线网卡,此型号常见于AMD主板",
         "通常适用于macOS Big Sur及以下版本,macOS Monterey可能存在不稳定情况",
         "兼容性:OS X 10.9-12（推荐版本v1.0.6）、macOS 10.13-14（推荐版本v1.2.5）、macOS 10.15+（推荐版本v1.3.0）"
