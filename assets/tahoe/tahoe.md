@@ -1,101 +1,96 @@
+## 1. OpenCore adjustments required for macOS Tahoe 26
 
-## 1.安装macOS Tahoe 26 ,需要对OpenCore做哪些调整?
+Follow these checks before installing:
 
-#### 请严格按照以下步骤检查
+1. Update OpenCore to version 1.0.7 or later. Keep essential kexts, including Lilu, up to date. The versions bundled with the current RapidEFI release are already current.
 
-1. 建议将OpenCore引导升级至1.0.7及更新版本，同时保证基本kexts(例如: Lilu等)同步更新最新版本 (当前Rapid工具内置已最新,可忽略)
+2. macOS Tahoe 26 changes USB port definitions. Use a USB driver that is compatible with Tahoe 26. Choose one of these options:
+   - The bundled `USBInjectAll.kext` version 1.0 supports Tahoe 26. When using the generic USB driver during installation and troubleshooting, do not replace this kext unnecessarily; doing so may cause USB boot problems.
+   - The bundled `USBToolBox.kext` version 1.2.0 supports Tahoe 26. You only need a customized `UTBMap.kext` created with USBToolBox. Do not replace `USBToolBox.kext` unnecessarily.
 
-2. 由于macOS Tahoe 26调整了USB接口定义，因此必须使用适配了最新macOS Tahoe 26的USB驱动,以下方案任选其一:
+3. If you use AMD Ryzen integrated graphics, consider disabling `NootedRed.kext` and `NootRX.kext` during installation. Enable the required driver after macOS has been installed successfully.
 
-   - Rapid工具内置USBInjectAll.kext 1.0版本，已适配macOS Tahoe 26,使用通用USB驱动安装调试阶段，请勿随意替换USBInjectAll.kext，以免卡USB
+---
 
-   - Rapid工具内置USBToolBox.kext 1.2.0版本，已适配macOS Tahoe 26,只需要使用USBToolBox工具定制UTBMap.kext这一个驱动即可，请勿随意替换USBToolBox.kext，以免卡USB
+## 2. Which platforms support macOS Tahoe 26?
 
-3. 对于AMD Ryzen核显用户,同样建议安装阶段禁用NootedRed.kext,待完成安装好系统后，再选择开启！同样建议安装阶段禁用NootRX.kext,待完成安装好系统后，再选择开启！
+### Intel platforms
 
+- 4th-generation Haswell and newer.
+- Most Pentium and Celeron CPUs do not support the AVX2 instruction set. Their graphics may require OCLP patches, which are not currently available for Tahoe 26.
+- Haswell integrated graphics cannot currently be patched with OCLP for Tahoe 26. Use a natively supported AMD GPU instead, such as an RX 460, RX 550 or newer.
 
-----------
+### AMD platforms
 
-## 2.macOS Tahoe 26 支持哪些平台?
+- Ryzen 1000–9000 series.
+- Ryzen integrated graphics: NootedRed supports Ryzen 1xxx (Athlon Silver/Gold) through Ryzen 5xxx and the 7x30 series.
+- Ryzen systems using a discrete GPU can use a natively supported AMD card such as an RX 460, RX 550 or newer.
 
-支持范围:
+**Important:** 3rd-generation and older platforms such as X79 lack AVX2. Their GPUs require patches, and OCLP does not currently support those patches. Graphics may therefore be unavailable on these platforms.
 
-1. Intel平台: 4代 Haswell及以上(绝大部分奔腾赛扬CPU不支持AVX2指令集,导致显卡需要OCLP补丁，无法支持macOS Tahoe 26)
-   
-   需要注意的是 4代 Haswell 因核显暂时无法OCLP补丁,必须加免驱A卡(RX 460,RX550及以上)
+---
 
-2. AMD 平台:  Ryzen 1000 - 9000系列 
-  
-   - Ryzen 核显用户: Ryzen 1xxx 系列（Athlon Silver/Gold）到 Ryzen 5xxx，以及 7x30系列，使用NootedRed.kext支持macOS Tahoe 26
+## 3. Which graphics cards support macOS Tahoe 26?
 
-   - Ryzen 独显用户: 搭配免驱A卡(RX460，RX550及以上),即可支持macOS Tahoe 26
+1. **Intel integrated graphics:** 6th-generation Skylake through 10th-generation. Skylake graphics may need to be spoofed as HD 630.
+2. **AMD discrete graphics:** RX 460, RX 550 and newer supported models.
+3. **AMD Ryzen integrated graphics:** Ryzen 1xxx (Athlon Silver/Gold) through Ryzen 5xxx and the 7x30 series, using NootedRed.
 
- 注意: 3代及以下(如:X79)由于缺少AVX2.0指令集,所有免驱显卡都需要打补丁(目前OCLP还不支持),因此在这些平台上显卡暂时无法驱动
+**NVIDIA graphics are not currently supported**, including Kepler and 10-series or newer cards. OCLP patches are not currently available for these cards on Tahoe 26.
 
-----------
+---
 
-## 3.macOS Tahoe 26 支持哪些显卡?
+## 4. Which Wi-Fi adapters support macOS Tahoe 26?
 
-1. Intel 核显 : 6代Skylake(核显仿冒HD630即可) - 10代
+### Intel Wi-Fi
 
-2. AMD 独显: RX 460,RX 550 及以上
+Choose only one of the following methods. Do not use both at the same time.
 
-3. AMD Ryzen 核显: Ryzen 1xxx 系列（Athlon Silver/Gold）到 Ryzen 5xxx，以及 7x30系列 (NootedRed.kext支持macOS Tahoe 26)
+- **Option 1:** Use the Intel `itlwm.kext` driver by zxystd with the HeliPort client. HeliPort is optional, but it makes configuring Wi-Fi credentials easier.
+- **Option 2:** Apply the Wi-Fi patch using the [modified OCLP-X 2.7.0 release](https://github.com/JeoJay127/OCLP-X/releases/tag/2.7.0), or a compatible newer release.
 
-注意:
-   
-   所有N卡都不支持 (开普勒，以及10系以类N卡暂时都无法OCLP) 
+### Broadcom Wi-Fi
 
-----------
+Use the [modified OCLP-X release](https://github.com/JeoJay127/OCLP-X/releases/tag/2.7.0) to apply the required Wi-Fi patch.
 
-## 4.macOS Tahoe 26 支持哪些WiFi?
+### USB Wi-Fi
 
-1. Intel WiFi (注意方案一，二不要同时使用,只能二选一!)
-   
-   #### 方案一. 使用Z大驱动 itlwm.kext + Heliport客户端(非必须，对于小白，相对方便,主要配置WiFi密码信息)
+Some USB Wi-Fi adapters may work with their matching macOS driver and client application. Compatibility depends on the exact adapter.
 
-   #### 方案二. 使用OCLP修改版（例如:[OCLP-X 2.7.0版本](https://github.com/JeoJay127/OCLP-X/releases/tag/2.7.0) ）打WiFi补丁
+---
 
-2. Brcm博通 WiFi
+## 5. Audio issues on macOS Tahoe 26
 
-   使用OCLP修改版（例如:[OCLP-X 2.7.0版本](https://github.com/JeoJay127/OCLP-X/releases/tag/2.7.0) ）打WiFi补丁
+### AppleALC.kext
 
-3. USB WiFi
+Starting with macOS Tahoe 26 Beta 2, Apple removed the system `AppleHDA.kext`. As a result, AppleALC-based audio may stop working.
 
- ----------
- 
- ## 5.macOS Tahoe 26 声卡问题
+Use the [modified OCLP-X release](https://github.com/JeoJay127/OCLP-X/releases/tag/2.7.0) to restore the required AppleHDA support. This may restore audio on hardware that worked with AppleALC on macOS Sequoia and earlier.
 
- 1. AppleALC.kext
+### VoodooHDA.kext
 
- 从macOS Tahoe 26 Beta2开始,由于苹果移除了AppleHDA.kext,导致所有使用AppleALC.kext驱动声卡失效。可以采取如下措施：
+VoodooHDA is a general-purpose audio driver. You can use Hackintool to install it as a system extension and then restart.
 
- 使用OCLP修改版（例如:[OCLP-X 2.7.0版本](https://github.com/JeoJay127/OCLP-X/releases/tag/2.7.0) ）打补丁,找回AppleHDA.kext,即可支持(原来macOS Sequoia以下本身能正常驱动的)
+However, VoodooHDA may cause electrical noise or loud audio pops during startup. It is generally not recommended. Consider it only when AppleALC does not support your audio device or is very difficult to configure.
 
- 2. VoodooHDA.kext
+### USB audio
 
-    该驱动称为万能声卡,可以使用Hackintool工具将此驱动打入系统内核扩展,重启即可驱动.
+USB audio devices are often plug-and-play. Consider a USB audio adapter if the onboard audio is difficult to configure or unsupported.
 
-    由于万能声卡可能存在电流杂音，开机爆音问题，一般不建议使用万能声卡！只有当AppleALC不支持或者很难驱动时，可以考虑万能声卡。
+---
 
- 3. USB 声卡
-    
-    USB声卡一般免驱，当驱动声卡比较繁琐或者不能驱动时，可以考虑USB声卡
+## 6. Sequoia works, but Tahoe 26 hangs during boot
 
- ----------
+If macOS Tahoe 26 hangs during startup:
 
-## 6.安装macOS Sequoia 15一切正常,升级或安装macOS Tahoe 26 卡代码
+1. First check Lilu (make sure it is up to date) and USB compatibility. Review the recommendations in Section 1.
+2. If you applied an OCLP Wi-Fi patch and your wired network adapter is from the RTL8125 series, the kernel block patch for `com.apple.driver.AppleEthernetRL` may be required. Recent RapidEFI builds add this automatically.
 
-   1.对于macOS Tahoe 26 卡代码，首先考虑是否是 Lilu.kext(注意保持最新版本) 和 USB 的问题，具体参考本指南第1条内容
+---
 
-   2.如果使用了OCLP 打过 WiFi补丁,而且刚好你使用的有线网卡是RTL8125系列网卡,需要添加kernel 阻止补丁 com.apple.driver.AppleEthernetRL (工具最新版本自动添加处理)
+## 7. macOS Tahoe 26 freezes during use
 
- ----------
+Possible causes include:
 
-## 7.macOS Tahoe 26 用着用着死机
-
-   有如下可能原因:
-
-   1. 有线网卡驱动问题。例如: AppleIGC.kext (低版本macOS 也可能存在),如果使用相对较新的kext驱动,主板BIOS需要开启VT-d
-      
-   2. macOS黑名单NVMe固态硬盘。 例如：三星，镁光,海力士等黑名单NVMe
+1. **Ethernet driver issues.** For example, `AppleIGC.kext` may cause problems, including on older macOS releases. If you use a newer kext, check whether VT-d needs to be enabled in your motherboard BIOS.
+2. **Blacklisted NVMe SSDs.** Some Samsung, Micron and SK hynix NVMe drives may have compatibility issues.
