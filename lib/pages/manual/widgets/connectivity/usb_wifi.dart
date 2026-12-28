@@ -14,13 +14,13 @@ class USBWiFi extends StatefulWidget {
 class _USBWiFiState extends State<USBWiFi> {
   late bool enableUSBWiFi = widget.enableUSBWiFi;
   final String usbWiFiText =
-      '添加USB WiFi所需Kexts驱动(注意除了勾选此驱动外,还需要在macOS系统安装配套Wireless USB Big Sur Adapter客户端程序,如果不生效,建议重启一次电脑)';
+      'Add the required USB Wi-Fi kexts. You must also install the matching Wireless USB Big Sur Adapter client in macOS. If it does not work, try restarting the computer.';
   final String tip = r'''
-  支持macOS版本:
-    •	Wireless USB Big Sur Adapter-V18版本支持macOS Catalina 10.15.x ~ macOS Tahoe 26.x (需要OCLP USB补丁)
-    •	Wireless USB Big Sur Adapter-V15版本支持OS X Mavericks 10.9 ~ macOS Catalina 10.15.x
-  支持的USB WiFi如下:
-    •	主要芯片为瑞昱Realtek 802.11n and 802.11ac USB Wi-Fi Adapter,更多具体型号可以参考作者说明
+  Supported macOS Versions:
+    •	Wireless USB Big Sur Adapter V18 supports macOS Catalina 10.15.x through macOS Tahoe 26.x (OCLP USB patches required).
+    •	Wireless USB Big Sur Adapter V15 supports OS X Mavericks 10.9 through macOS Catalina 10.15.x.
+  Supported USB Wi-Fi devices:
+    •	Primarily Realtek 802.11n and 802.11ac USB Wi-Fi adapters. Refer to the maintainer's documentation for specific models.
   ''';
 
   @override
@@ -38,7 +38,7 @@ class _USBWiFiState extends State<USBWiFi> {
                   LinkButtonItem(
                     url:
                         'https://github.com/chris1111/Wireless-USB-Big-Sur-Adapter',
-                    buttonText: '访问作者chris1111的仓库',
+                    buttonText: 'Visit chris1111's repository',
                     icon: FluentIcons.open_source,
                   ),
                 ],
