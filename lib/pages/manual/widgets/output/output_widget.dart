@@ -22,7 +22,7 @@ class _OutputWidgetState extends State<OutputWidget> {
   @override
   Widget build(BuildContext context) {
     return TitleCard(
-      title: "输出目录:",
+      title: "Output Folder:",
       content: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
         child: Row(
@@ -44,7 +44,7 @@ class _OutputWidgetState extends State<OutputWidget> {
               width: 80,
               radius: 17,
               child: const Text(
-                "选择",
+                "Browse",
                 style: TextStyle(color: Colors.white),
               ),
               onTap: () async {
