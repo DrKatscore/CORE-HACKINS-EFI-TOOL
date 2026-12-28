@@ -1,235 +1,203 @@
+# Wi-Fi support in macOS
 
+## Supported Wi-Fi families
 
-# macOS 支持哪些WiFi？
+The following families have macOS driver or patch support:
 
-### **支持的WiFi**：
+1. **Intel Wi-Fi** — see the [Intel Wi-Fi compatibility list](https://openintelwireless.github.io/itlwm/Compat.html).
+2. **Broadcom Wi-Fi** — see the [Broadcom supported chipsets list](https://dortania.github.io/Wireless-Buyers-Guide/unsupported.html#supported-chipsets).
+3. **Qualcomm Atheros Wi-Fi** — see the [Atheros supported chipsets list](https://dortania.github.io/Wireless-Buyers-Guide/unsupported.html#supported-chipsets).
 
- 1. 支持英特尔 Intel Wi-Fi 适配器，详见[Intel Wi-Fi网卡](https://openintelwireless.github.io/itlwm/Compat.html)
+## Unsupported adapters
 
- 2. 支持博通Broadcom Wi-Fi 适配器，详见[Broadcom Wi-Fi网卡](https://dortania.github.io/Wireless-Buyers-Guide/unsupported.html#supported-chipsets)
+The following devices are not supported by macOS as PCIe Wi-Fi adapters:
 
- 3. 支持高通Atheros Wi-Fi 适配器，详见[Atheros Wi-Fi网卡](https://dortania.github.io/Wireless-Buyers-Guide/unsupported.html#supported-chipsets)
+- Realtek PCIe Wi-Fi adapters (this does not include USB adapters).
+- TP-Link PCIe Wi-Fi adapters (this does not include USB adapters).
+- Some Broadcom chipsets, including BCM4312, BCM4313, BCM4356, BCM43142 and BCM43228.
+- Qualcomm Atheros AR5424.
 
+---
 
-### **不支持的WiFi（不仅限于此）**：
+## Notes for RapidEFI users
 
- 1. 所有macOS版本都不支持 Realtek Wi-Fi PCI类型适配器 (注意不包括USB类型适配器)
- 2. 所有macOS版本都不支持 TP-Link Wi-Fi PCI类型适配器(注意不包括USB类型适配器)
- 3. 如下博通无线网卡：BCM4312， BCM4313，BCM4356，BCM43142，BCM43228
- 4. 如下高通无线网卡：AR5424
- 5. ... 
+1. RapidEFI provides configuration choices for Intel, Broadcom and Atheros Wi-Fi. Select the matching adapter family and model; the tool applies the required kexts and patches automatically. Newer macOS versions may still require OCLP.
+2. Intel and Broadcom Wi-Fi selections also add the matching Bluetooth drivers automatically. Atheros Bluetooth drivers must be selected separately in the Bluetooth section.
+3. The sections below explain the driver approaches for reference.
 
-----------
-### **温馨提示**：
+---
 
- **1.RapidEFI工具WiFi板块：目前支持 Intel Wi-Fi , Broadcom Wi-Fi , Atheros Wi-Fi三种常见类型WiFi配置,根据WiFi型号直接勾选，自动应用相关Kext及Patch补丁，无需手动添加(高版本macOS最多需要OCLP补丁)！！！**
+# Intel Wi-Fi
 
- **2.对于Intel, Broadcom Wi-Fi，会自动添加蓝牙驱动，Atheros Wi-Fi不会自动添加蓝牙驱动,可以在蓝牙板块勾选添加**
+Thanks to [zxystd](https://github.com/zxystd) for the Intel wireless drivers. Download releases from [OpenIntelWireless / itlwm](https://github.com/OpenIntelWireless/itlwm/releases).
 
- **3.以下只是介绍WiFi简单驱动原理及过程，仅供参考！**
+There are two main driver methods. **Choose one method only; do not install both at the same time.**
 
-----------
+## Method 1: AirportItlwm
 
-# Intel 无线网卡（WiFi）
+Use [AirportItlwm](https://github.com/OpenIntelWireless/itlwm/releases). In RapidEFI, select the matching driver in the Wi-Fi section; the required kexts and patches are added automatically.
 
+1. Remove all drivers and patches belonging to Method 2 before using this method.
+2. For macOS High Sierra 10.13 through Catalina 10.15, use the AirportItlwm build for your macOS version and add the Force patch shown below.
 
-## 如何使Intel WiFi 在macOS 工作？
+   Add the patch under **Kernel -> Force**:
 
-感谢[zxystd](https://github.com/zxystd) 大佬的贡献！需要Intel WiFi驱动,可以去他的仓库[AirportItlwm](https://github.com/OpenIntelWireless/itlwm/releases)下载。
+   ![IO80211 Force patch](images/io80211-force.png)
 
-### Intel WiFi驱动方法
+3. For macOS Big Sur 11 through Sonoma 14, use the AirportItlwm build that matches your macOS version.
+   - Sonoma 14.4 and later: use the Sonoma 14.4 driver.
+   - Sonoma 14.0–14.3: use the Sonoma 14.0 driver.
+4. For macOS Sequoia 15, a native Sequoia AirportItlwm build may not be available. The documented workaround uses the Ventura AirportItlwm driver, sometimes renamed `AirportItlwm_Sequoia.kext`, together with additional kexts and patches.
 
-注意：驱动方式一和驱动方式二只能选择其中一个,不能同时使用！！！
+For Sequoia, open your config and review these settings:
 
-#### 驱动方式一：使用[AirportItlwm](https://github.com/OpenIntelWireless/itlwm/releases)驱动 (RapidEFI工具WiFi板块直接勾选，自动应用相关Kext及补丁，无需手动添加！！！)
+- Disable SIP by setting `csr-active-config` under `NVRAM -> Add -> 7C436110-AB2A-4BBB-A880-FE41995C9F82` to `03080000` (or `FF0F0000` to disable it completely).
+- Disable AMFI with the `amfi=0x80` boot argument or AMFIPass.kext 1.4.1 or later. The original guide also lists `amfi_get_out_of_my_way=0x1` for fully disabling AMFI.
+- Set `Misc -> Security -> SecureBootModel` to `Disabled`.
+- Turn off FileVault in System Settings -> Privacy & Security -> FileVault.
+- Under `NVRAM -> Delete -> 7C436110-AB2A-4BBB-A880-FE41995C9F82`, add `boot-args` and `csr-active-config` to avoid a separate Reset NVRAM step.
+- Restart so the changes take effect.
 
-- 1.确保驱动方式二中所有相关驱动及补丁都已经删除干净。
+Use the kexts shown in the image and keep their load order:
 
-- 2.对于macOS High Serrira 10.13 ~ macOS Catalina 10.15系统,除了使用对应系统版本的AirportItlwm驱动外，还需要一个Force补丁。
+![Intel Wi-Fi Sequoia kexts](images/intel_wifi_sequoia.png)
 
-Kernel - Force中新增补丁：
+**Note:** `AirportItlwm_Sequoia.kext` may simply be the Ventura driver renamed for clarity. The required `IOSkywalkFamily.kext` and `IO80211FamilyLegacy.kext` are available from the [OCLP-X Wi-Fi payloads](https://github.com/JeoJay127/OCLP-X/tree/main/payloads/Kexts/Wifi).
 
-![io80211-force](images/io80211-force.png)
+Add the required block patch under **Kernel -> Block**:
 
-- 3.对于macOS Big Sur 11.0 ~ macOS Sonoma 14.x,使用对应系统版本的AirportItlwm驱动即可。
+![Intel Wi-Fi block patch](images/intel_wifi_block.png)
 
-  需要注意的是，如果你是macOS Sonoma 14.4以上的系统，需要使用macOS Sonoma 14.4的AirportItlwm驱动，如果是macOS Sonoma 14.0 ～ 14.3系统，需要使用macOS Sonoma 14.0的AirportItlwm驱动。
+Then install and run the [modified OpenCore Legacy Patcher](https://github.com/JeoJay127/OCLP-X/releases), select **Post-Install Root Patch -> Start Root Patching**, wait for completion and restart.
 
-- 4.对于macOS Sequoia 15系统,由于目前还没有对应系统的原生AirportItlwm驱动(后续可能会有)，目前做法是使用macOS Ventura系统对应的AirportItlwm驱动(所以有些时候，你会看到AirportItlwm_Sequoia.kext,其实很可能就是Ventura系统对应的AirportItlwm驱动改名而已，为了很好区分，以下内容也会采用这种做法)，但是需要添加一些驱动和补丁。
+![OCLP root patching](images/oclp-2.png)
 
-对于macOS Sequoia 15系统，建议按照以下步骤进行操作(打开你的config)：
+## Method 2: itlwm and HeliPort
 
-   - 禁用SIP(System Integrity Protection),  在 NVRAM-Add-7C436110-AB2A-4BBB-A880-FE41995C9F82 中设置csr-active-config为03080000(也可以使用FF0F0000彻底禁用)
-   - 禁用AMFI(Apple Mobile File Integrity), 在 NVRAM-Add-7C436110-AB2A-4BBB-A880-FE41995C9F82 中设置amfi=0x80或者使用v1.4.1版或更新版本的AMFIPass.kext。(如果不考虑安全原因，可以使用amfi_get_out_of_my_way=0x1来彻底禁用AMFI)
-   - SecureBootModel 设置为Disabled，具体操作：Misc -> Security ->SecureBootModel -> Disabled
-   - 关闭“文件保险箱”功能：系统设置 > 隐私与安全性 > 文件保险箱 > 关闭
-   - 添加NVRAM删除（主要是为了避免重启Reset NVRAM这一步操作），在 NVRAM-Delete-7C436110-AB2A-4BBB-A880-FE41995C9F82 中添加以下值：
+Use [itlwm](https://github.com/OpenIntelWireless/itlwm/releases) together with the [HeliPort client](https://github.com/OpenIntelWireless/HeliPort/releases).
 
-     boot-args
+1. Remove all drivers and patches belonging to Method 1.
+2. Add the itlwm kext and install the HeliPort client.
 
-     csr-active-config
+The unrestricted itlwm build listed by the original guide supports macOS High Sierra 10.13 through Tahoe 26.
 
-   - 重启一次电脑，确保以上操作生效。
+## Method 3: device-name spoofing
 
-需要的kext驱动(注意保持如下顺序)：
-![intel_wifi_sequoia](images/intel_wifi_sequoia.png)
+Some Broadcom adapters can be spoofed using an IOName property and then patched with the official OCLP release. This method is not covered in detail here.
 
-注：
-  1. AirportItlwm_Sequoia.kext 就是Ventura系统对应的AirportItlwm驱动改名而已！！！
-  2. 上述 IOSkywalkFamily.kext和IO80211FamilyLegacy.kext可以到仓库 [IOSkywalkFamily&IO80211FamilyLegacy](https://github.com/JeoJay127/OCLP-X/tree/main/payloads/Kexts/Wifi)获取
+## Intel Bluetooth on Ventura and later
 
+- Complete USB mapping first.
+- Add the two NVRAM entries shown below under `NVRAM -> Add -> 7C436110-AB2A-4BBB-A880-FE41995C9F82`.
 
-Kernel - Block 中新增补丁：
-![intel_wifi_block](images/intel_wifi_block.png)
+![Intel Bluetooth NVRAM settings](images/intel_bluetooth_nvram1.png)
 
-下载此修改版本OpenCore Legacy Patcher,安装运行它，点击Post-Install Root Patch -> Start Root Patching，完成后重启即可。
+Alternative settings may be required for adapters such as Intel AX200 and AX201:
 
-  ![oclp-2](images/oclp-2.png)
+![Alternative Intel Bluetooth NVRAM settings](images/intel_bluetooth_nvram2.png)
 
+Use the kexts shown below:
 
-#### 驱动方式二：使用[HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases) + [Itlwm](https://github.com/OpenIntelWireless/itlwm/releases) 驱动
+![Intel Bluetooth kexts](images/intel_bluetooth.png)
 
-- 1.确保驱动方式一中所有相关驱动及补丁都已经删除干净。
+Downloads:
+- [BlueToolFixup.kext](https://github.com/acidanthera/BrcmPatchRAM/releases)
+- [IntelBTPatcher.kext](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/releases)
+- [IntelBluetoothFirmware.kext](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/releases)
 
-- 2.添加Itlwm驱动，然后安装HeliPort客户端。
+---
 
- 注：对于intel无线网卡，可以使用HeliPort + Itlwm无限制版本(支持macOS High Serrira 10.13 ~ macOS Tahoe 26)
+# Broadcom Wi-Fi
 
-#### 驱动方式三
+## 1. Native-support BCM94360 family
 
-- 仅使用IOName仿冒Brcm博通无线网卡，使用官方原版OCLP打补丁即可。这里不做详细介绍
+Apple AirPort and many Fenvi BCM94360-series cards work without additional Wi-Fi drivers up to macOS Ventura 13.x. Newer macOS versions require OCLP patches.
 
-## macOS Ventura 及更新版本的 Intel 蓝牙驱动
+Chipsets covered by this family include:
 
-•	建议定制好USB
+```
+BCM943602CDP
+BCM943602CD
+BCM94360CD
+BCM94331CD
+BCM94360CS2
+BCM943602CS
+BCM94360CSAX
+BCM94360CS
+BCM94352Z
+BCM94350ZAE
+```
 
-•	NVRAM 设置：在 NVRAM-Add-7C436110-AB2A-4BBB-A880-FE41995C9F82 中，新增以下两个条目：
+Example cards:
 
-![intel_bluetooth_nvram1](images/intel_bluetooth_nvram1.png)
+- **BCM94360CD (ABGN+AC):** Fenvi FV-T919 (Bluetooth 4.0), Fenvi AC1900, TP-Link Archer T9E, TP-Link Archer T8E, RNX-AC1900PCE, ASUS PCE-AC66 and ASUS PCE-AC68.
+- **BCM94360CS2 (ABGN+AC):** Fenvi FV-HB1200 (Bluetooth 4.0), AWD Wireless LAN Card.
+- **BCM94352 (ABGN+AC):** TP-Link Archer T6, Rosewill RNX-AC1300PCE and ASUS PCE-AC56.
 
- 备用(例如：Intel AX201，AX200无线网卡)：
+For macOS Sonoma 14 through Sequoia 15, the documented setup requires disabling SIP and AMFI, adding `IOSkywalkFamily` and `IO80211FamilyLegacy`, applying the required block patch and running OCLP.
 
-![intel_bluetooth_nvram2](images/intel_bluetooth_nvram2.png)
+Required kexts:
 
-需要的kext驱动：
+![Broadcom kexts](images/broadcom-kexts.png)
 
-![intel_bluetooth](images/intel_bluetooth.png)
+Required block patch:
 
-可以从以下仓库下载以上最新kext驱动：
+![Broadcom block patch](images/broadcom-block.png)
 
-[BlueToolFixup.kext](https://github.com/acidanthera/BrcmPatchRAM/releases)
+## 2. Other Broadcom adapters
 
-[IntelBTPatcher.kext](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/releases)
+Broadcom adapters outside the Apple AirPort and Fenvi native-support group generally require `AirportBrcmFixup.kext`.
 
-[IntelBluetoothFirmware.kext](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/releases)
+- **Monterey 12 through Sequoia 15:** add the kexts in the required order and apply the block patch shown below.
 
-----------
+  ![Broadcom kexts for Monterey and later](images/brcm-kexts.png)
 
-# Broadcom WiFi（博通无线网卡）
+  ![Broadcom block patch](images/broadcom-block.png)
 
+- **Mojave 10.14 through Catalina 10.15:** use the kexts shown below, in the required order. A Force patch may also be needed.
 
-## 如何使Broadcom WiFi 在macOS工作？
+  ![Broadcom kexts for Catalina](images/brcm-kexts-catalina.png)
 
+  ![IO80211 Force patch](images/io80211-force.png)
 
-1. 原生免驱BCM94360系列(Apple AirPort系列，奋威系列（Fenvi cards），蓝牙免驱)，无需额外驱动，最高免驱支持macOS Ventura 13.x 系统，更高macOS版本需要OCLP打补丁！
+## 3. Legacy Broadcom adapters
 
-当前支持的芯片组：
+Older BCM4331 and BCM43224 adapters require the [corecaptureElCap and IO80211ElCap drivers](https://github.com/JeoJay127/OCLP-X/tree/main/payloads/Kexts/Wifi), followed by OCLP patching.
 
-    BCM943602CDP
-    BCM943602CD
-    BCM94360CD
-    BCM94331CD
-    BCM94360CS2
-    BCM943602CS
-    BCM94360CSAX
-    BCM94360CS
-    BCM94352Z
-    BCM94350ZAE
-      
-    BCM94360CD (ABGN+AC):
-    
-      Fenvi FV T919 (Bluetooth 4.0)
-      Fenvi AC1900 (无蓝牙, EOL)
-      TP-LINK Archer T9E AC1900 (无蓝牙)
-      TP-LINK Archer T8E (无蓝牙)
-      RNX-AC1900PCE (无蓝牙)
-      ASUS PCE-AC66 (无蓝牙)
-      ASUS PCE-AC68 (无蓝牙)
-    
-    BCM94360CS2 (ABGN+AC):
-    
-      Fenvi FV-HB1200 (Bluetooth 4.0)
-      AWD Wireless LAN Card (无蓝牙)
-    
-    BCM94352 (ABGN+AC):
-    
-      TP-LINK Archer T6 (无蓝牙)
-      Rosewill RNX-AC1300PCE (无蓝牙)
-      ASUS PCE-AC56 (无蓝牙)
+Keep the kext load order and select the IO80211ElCap sub-driver that matches your adapter:
 
-   macOS Sonoma 14.x ~ macOS Sequoia 15.x ： 禁用SIP，AMFI，需要额外驱动IOSkywalkFamily 和 IO80211FamilyLegacy及Block补丁，使用OCLP打补丁重启即可。具体操作可以参考以下截图：
+![Legacy Broadcom kexts](images/monterey-atheros-kexts.png)
 
-    所需Kexts列表
+---
 
-   ![broadcom-kexts](images/broadcom-kexts.png)
+# Qualcomm Atheros Wi-Fi
 
-    所需Block补丁
+The following device IDs and model families are listed in the original guide:
 
-   ![broadcom-block](images/broadcom-block.png)
-
-
-2.除了上述1中Apple AirPort 和 Fenvi 卡外，其他Broadcom无线网卡都需要额外AirportBrcmFixup驱动
-
-   macOS Monterey 12.x ~ macOS Sequoia 15.x系统，所需Kexts列表(注意保持kext顺序). 需要下面Block补丁
-
-   ![broadcom-kexts](images/brcm-kexts.png)
-   ![broadcom-block](images/broadcom-block.png)
-
-   macOS mojave 10.14.x ~ macOS catalina 10.15.x系统，所需Kexts列表(注意保持kext顺序).可能需要下面Force补丁
-
-  ![broadcom-kexts](images/brcm-kexts-catalina.png)
-  ![io80211-force](images/io80211-force.png)
-
-
-
-3.对于那种传统的Broadcom 4331，43224无线网卡，需要额外[corecaptureElCap&IO80211ElCap](https://github.com/JeoJay127/OCLP-X/tree/main/payloads/Kexts/Wifi)驱动，然后OCLP 打补丁即可。
-
-  參考截图：注意保持kext顺序，根据网卡具体型号勾选下面IO80211ElCap中子驱动
-  ![oclp-1](images/monterey-atheros-kexts.png) 
-
-----------
-
-# Atheros WiFi（高通无线网卡）
-
-高通无线网卡型号：
-
-| 设备ID | 型号 |
-|------|------|
+| Device ID | Model |
+|---|---|
 | 002A | AR928X |
 | 002B | AR9285 |
 | 002E | AR9287 |
 | 001C | AR242x / AR542x |
-| 0023 | AR5416 - never used by Apple |
+| 0023 | AR5416 (not used by Apple) |
 | 0024 | AR5418 |
-| 0030 | AR93xx/AR9380 |
+| 0030 | AR93xx / AR9380 |
 | 0032 | AR9485 |
 | 0033 | AR958x |
 | 0034 | AR9462 |
 | 0036 | AR9565 |
 | 0037 | AR9485 |
 
+**Notes:**
 
+1. These are older Atheros adapters. Their speed and user experience may be limited, so they are generally not recommended for new builds.
+2. The RapidEFI Atheros driver configuration in the original guide supports up to macOS Sequoia 15.x. Monterey 12 through Sequoia 15 also require OCLP patches.
 
-注：
-   1. 以上这些过时Atheros无线网卡，速度都比较慢，体验也很差，所以一般不建议使用。
+For Monterey 12 and later, use the [corecaptureElCap and IO80211ElCap drivers](https://github.com/JeoJay127/OCLP-X/tree/main/payloads/Kexts/Wifi). Keep the kext load order:
 
-   2. 使用RapidEFI工具配置的Atheros无线网卡驱动，最高支持 macOS Sequoia 15.x 系统 (对于macOS Monterey 12.x ~ macOS Sequoia 15.x 系统,需要额外使用OCLP打补丁方可正常使用！！！)
+![Atheros kexts](images/monterey-atheros-kexts.png)
 
-  macOS Monterey 12.x 及以上所需Kext驱动(注意保持kext顺序)： 点击获取驱动[corecaptureElCap&IO80211ElCap驱动](https://github.com/JeoJay127/OCLP-X/tree/main/payloads/Kexts/Wifi)
+Example: Qualcomm Atheros AR9380 on Sequoia 15:
 
-
-  ![oclp-1](images/monterey-atheros-kexts.png) 
-
-  macOS Sequoia 15 高通AR9380无线网卡:
-
-  ![oclp-2](images/sequoia-ar9380.png)
+![Sequoia AR9380](images/sequoia-ar9380.png)
