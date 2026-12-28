@@ -72,13 +72,13 @@ class UpdateDialog extends StatelessWidget {
             children: [
               Center(
                 child: Text(
-                  '${_ctx.repoConfig.repo}发现新版本',
+                  'A new version of ${_ctx.repoConfig.repo} is available',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
               const SizedBox(height: 6),
-              Text('版本号：${release.tag}'),
-              Text('发布时间：${release.publishedAt}'),
+              Text('Version: ${release.tag}'),
+              Text('Published: ${release.publishedAt}'),
               const Divider(height: 18, thickness: 0.2),
               Expanded(
                   child: MarkdownViewer(
@@ -96,12 +96,12 @@ class UpdateDialog extends StatelessWidget {
                     items: [
                       LinkButtonItem(
                         url: _ctx.repoConfig.releasesUrl,
-                        buttonText: '访问 GitHub',
+                        buttonText: 'Visit GitHub',
                       ),
                       if (asset != null)
                         LinkButtonItem(
                           url: asset.downloadUrl,
-                          buttonText: '立即下载',
+                          buttonText: 'Download Now',
                         ),
                     ],
                   ),
@@ -111,7 +111,7 @@ class UpdateDialog extends StatelessWidget {
                     radius: 6,
                     backgroundColor: Colors.grey.withValues(alpha: 0.1),
                     onTap: () => Navigator.of(context).pop(),
-                    child: const Text('关闭'),
+                    child: const Text('Close'),
                   ),
                 ],
               ),
