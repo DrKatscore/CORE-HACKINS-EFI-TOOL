@@ -18,7 +18,7 @@ import 'model/allinfo.dart';
 Map<String, dynamic> _decodeAndNormalizeHardwareInfo(String report) {
   final decoded = jsonDecode(report);
   if (decoded is! Map<String, dynamic>) {
-    throw const FormatException('硬件信息缓存不是 JSON 对象');
+    throw const FormatException('Hardware information cache is not a JSON object');
   }
   final rawInfo = Map<String, dynamic>.from(decoded);
   HardwareInfo._normalizeSysInfo(rawInfo);
@@ -101,7 +101,7 @@ class HardwareInfo {
   static Future<bool> loadCachedInfo(String taskId) async {
     if (_allHardwareInfo != null && _rawInfo != null) {
       _hardwareCache[taskId] = _allHardwareInfo!;
-      _sendProgressMessage('硬件信息已从缓存加载');
+      _sendProgressMessage('Hardware information loaded from cache');
       return true;
     }
 
@@ -132,14 +132,14 @@ class HardwareInfo {
         loadAnalysis: false,
         normalized: true,
       );
-      _sendProgressMessage('硬件信息已从本地缓存加载');
+      _sendProgressMessage('Hardware information loaded from local cache');
       return true;
     }();
 
     try {
       return await _cacheLoadFuture!;
     } catch (e) {
-      _sendProgressMessage('本地硬件信息缓存读取失败: $e');
+      _sendProgressMessage('Failed to read the local hardware information cache: $e');
       return false;
     } finally {
       _cacheLoadFuture = null;
@@ -151,7 +151,7 @@ class HardwareInfo {
     Map<String, dynamic> rawInfo,
   ) async {
     await _loadRawInfo(taskId, rawInfo, persist: false);
-    _sendProgressMessage('硬件信息已从导入文件加载');
+    _sendProgressMessage('Hardware information loaded from imported file');
   }
 
   static Future<void> _loadRawInfo(
@@ -213,9 +213,9 @@ class HardwareInfo {
     required List<WindowsSystemInfoType> requiredValues,
     bool simple = true,
   }) async {
-    _sendProgressMessage('初始化硬件信息');
+    _sendProgressMessage('Initializing hardware information');
     if (!Platform.isWindows) {
-      _sendProgressMessage('不支持当前系统，仅支持 Windows');
+      _sendProgressMessage('This system is not supported. Only Windows is supported.');
       throw UnsupportedError('Only support Windows!');
     }
 
@@ -223,12 +223,12 @@ class HardwareInfo {
 
     if (_allHardwareInfo != null) {
       _hardwareCache[taskId] = _allHardwareInfo!;
-      _sendProgressMessage('硬件信息已从缓存加载');
+      _sendProgressMessage('Hardware information loaded from cache');
       return;
     }
 
     if (_initCompleter != null && _initCompleter?.isCompleted == false) {
-      _sendProgressMessage('正在查询硬件信息');
+      _sendProgressMessage('Querying hardware information');
       await _initCompleter!.future;
       if (_allHardwareInfo != null) {
         _hardwareCache[taskId] = _allHardwareInfo!;
@@ -240,12 +240,12 @@ class HardwareInfo {
     _initCompleter = completer;
 
     try {
-      _sendProgressMessage('正在查询硬件信息');
+      _sendProgressMessage('Querying hardware information');
       await _getHardwareInfo();
       _hardwareCache[taskId] = _allHardwareInfo!;
-      _sendProgressMessage('硬件信息查询完成');
+      _sendProgressMessage('Hardware information query completed');
     } catch (e) {
-      _sendProgressMessage('获取硬件信息失败: $e');
+      _sendProgressMessage('Failed to retrieve hardware information: $e');
       if (!completer.isCompleted) {
         completer.complete();
       }
@@ -277,15 +277,15 @@ class HardwareInfo {
 
     final output = _decodeProcessOutput(result.stdout).trim();
     if (output.isEmpty) {
-      throw const FormatException('sysInfo.exe 未返回硬件信息');
+      throw const FormatException('sysInfo.exe did not return hardware information');
     }
 
     final decoded = jsonDecode(output);
     if (decoded is! Map<String, dynamic>) {
-      throw const FormatException('sysInfo.exe 返回内容不是 JSON 对象');
+      throw const FormatException('sysInfo.exe returned data that is not a JSON object');
     }
     await _loadRawInfo('all', decoded, persist: true);
-    _sendProgressMessage('sysInfo.exe 查询完成');
+    _sendProgressMessage('sysInfo.exe query completed');
   }
 
   static String _decodeProcessOutput(Object? output) {
