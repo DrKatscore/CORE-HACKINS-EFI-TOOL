@@ -135,7 +135,7 @@ class ConfigRuleEngine {
         .removeWhere((item) => missingPaths.contains(item.path));
 
     for (final path in missingPaths) {
-      Log('静态 ACPI 资源不存在，已跳过: assets/acpi/$path');
+      Log('Static ACPI resource not found. Skipped: assets/acpi/$path');
     }
   }
 
@@ -153,7 +153,7 @@ class ConfigRuleEngine {
       final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
       return manifest.listAssets().toSet();
     } catch (error) {
-      Log('读取资源清单失败，跳过静态 ACPI 缺失检查: $error');
+      Log('Failed to read the resource manifest. Skipping the static ACPI missing-resource check: $error');
       return null;
     }
   }
