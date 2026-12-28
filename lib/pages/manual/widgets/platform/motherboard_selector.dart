@@ -5,7 +5,7 @@ import 'package:rapidefi/pages/shared/widgets/expander_card.dart';
 import 'package:rapidefi/utils/config/models/motherboard/mbconf_model.dart';
 import 'package:rapidefi/utils/config/support/mbconf_service.dart';
 
-/// 主板型号选择 + 可勾选条目应用 Widget
+/// Motherboard Model选择 + 可勾选条目应用 Widget
 /// 外观与 SMBIOS、核显等区块保持一致（ExpanderCard + ComboBox）
 class MotherboardSelectorWidget extends StatefulWidget {
   final Function(List<MbConfSelectableItem> selected)? onApply;
@@ -99,7 +99,7 @@ class _MotherboardSelectorWidgetState
     if (_entry == null || _checked.isEmpty) return;
     final selected = _checked.map((i) => _entry!.items[i]).toList();
     widget.onApply?.call(selected);
-    showToast('已从 $_selModel 应用 ${selected.length} 项配置',
+    showToast('Applied ${selected.length} configuration items from $_selModel',
         duration: const Duration(seconds: 3));
   }
 
@@ -116,7 +116,7 @@ class _MotherboardSelectorWidgetState
 
     return ExpanderCard(
       // "详细信息" 区域：条目勾选列表（仅在选中主板后显示）
-      header: const Text('选择应用的配置项'),
+      header: const Text('Select configuration items to apply'),
       expander: (_entry != null || _entryLoading)
           ? _buildExpanderContent()
           : null,
@@ -126,15 +126,15 @@ class _MotherboardSelectorWidgetState
           // ── 标题行 ──────────────────────────────────────────
           Row(children: [
             const Text(
-              '主板型号配置:',
+              'Motherboard Model:',
               style:
                   TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(width: 10),
             Text(
               _selModel != null
-                  ? '已选：$_selModel'
-                  : '(选择主板型号，勾选要应用的配置)',
+                  ? 'Selected: $_selModel'
+                  : '(Choose a motherboard model and select the settings to apply)',
               style: TextStyle(
                 fontSize: 13,
                 color: _selModel != null
@@ -153,9 +153,9 @@ class _MotherboardSelectorWidgetState
               runSpacing: 8,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                // 平台代数
+                // Platform Generation
                 _buildComboBox<String>(
-                  label: '平台代数',
+                  label: 'Platform Generation',
                   width: 300,
                   value: _selPlatform,
                   items: _platforms
@@ -166,9 +166,9 @@ class _MotherboardSelectorWidgetState
                       .toList(),
                   onChanged: _onPlatformChanged,
                 ),
-                // 品牌
+                // Brand
                 _buildComboBox<String>(
-                  label: '品牌',
+                  label: 'Brand',
                   width: 150,
                   value: _selVendor,
                   items: vendorList
@@ -177,9 +177,9 @@ class _MotherboardSelectorWidgetState
                       .toList(),
                   onChanged: vendorList.isEmpty ? null : _onVendorChanged,
                 ),
-                // 主板型号
+                // Motherboard Model
                 _buildComboBox<String>(
-                  label: '主板型号',
+                  label: 'Motherboard Model',
                   width: 320,
                   value: _selModel,
                   items: modelList
@@ -222,7 +222,7 @@ class _MotherboardSelectorWidgetState
           child: ComboBox<T>(
             isExpanded: true,
             value: value,
-            placeholder: const Text('请选择'),
+            placeholder: const Text('Please select'),
             items: items,
             onChanged: onChanged,
           ),
@@ -280,12 +280,12 @@ class _MotherboardSelectorWidgetState
             value: allSel ? true : noneSel ? false : null,
             onChanged: (v) => _toggleAll(v == true),
           ),
-          const Text('全选 / 全不选',
+          const Text('Select All / Select None',
               style:
                   TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
           const SizedBox(width: 8),
           Text(
-            '(${_checked.length}/$total 已选)',
+            '(${_checked.length}/$total selected)',
             style: TextStyle(
               fontSize: 12,
               color: FluentTheme.of(context).resources.textFillColorSecondary,
@@ -393,12 +393,12 @@ class _MotherboardSelectorWidgetState
     return Row(mainAxisAlignment: MainAxisAlignment.end, children: [
       Button(
         onPressed: () => _toggleAll(false),
-        child: const Text('清除全选'),
+        child: const Text('Clear Selection'),
       ),
       const SizedBox(width: 8),
       FilledButton(
         onPressed: _checked.isNotEmpty ? _apply : null,
-        child: Text('应用选中 (${_checked.length} 项)'),
+        child: Text('Apply Selected (${_checked.length})'),
       ),
     ]);
   }
