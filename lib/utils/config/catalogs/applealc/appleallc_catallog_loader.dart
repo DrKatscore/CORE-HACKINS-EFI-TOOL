@@ -24,7 +24,7 @@ class AppleALCCodecCatalogLoader {
 
     if (json is! Map<String, dynamic>) {
       throw const FormatException(
-        'alc_codec.json 格式错误：根节点必须是 Map<String, dynamic>',
+        'Invalid alc_codec.json format: the root node must be a Map<String, dynamic>',
       );
     }
 
