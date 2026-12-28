@@ -1,317 +1,176 @@
-## 注意事项
+## Important notes before GPU root patching
 
-1. 从 macOS Sequoia 15.x 系统开始，所有基于3802的GPU都需要下载[MetallibSupportPkg](https://github.com/dortania/MetallibSupportPkg/releases)。只要连接到互联网(国内用户自行做好科学上网)，OCLP将自动处理此问题。
-2. 截止2026年5月,对于macOS Tahoe 26系统,所有显卡补丁都不支持(早在2025年6月份的时候,OCLP官方团队已经晒出开普勒N卡，HD4000等显卡驱动成功截图，但是官方并未放出OCLP补丁程序)！
+1. Starting with macOS Sequoia 15.x, GPUs based on the 3802 framework may require [MetallibSupportPkg](https://github.com/dortania/MetallibSupportPkg/releases). When the Mac is connected to the internet, OCLP can handle this dependency automatically.
+2. The original guide, last reviewed in May 2026, reported that OCLP did not yet provide GPU patches for macOS Tahoe 26. Check the latest OCLP release notes before attempting a Tahoe 26 root patch.
+3. If downloads fail because of network restrictions, download the matching package in advance from the official release page.
 
-  基于 3802 的 GPU：
+### GPUs based on 3802
 
-  ✅ NVIDIA
+**NVIDIA**
+- Kepler (GeForce GTX 600–700 series)
 
-    •	Kepler（GTX 600 - 700 系列）
+**Intel**
+- Ivy Bridge (HD 4000 series)
+- Haswell (Iris / HD 4000–5000 series)
 
-  ✅ Intel
+### AMD legacy GCN GPUs with Metal support
 
-    •	Ivy Bridge（HD 4000 系列）
+Starting with macOS Ventura 13.x, root patching for older AMD GCN GPUs with Metal support may require Apple's [Kernel Debug Kit (KDK)](https://developer.apple.com/download/all/?q=Kernel%20Debug%20Kit).
 
-    •	Haswell（Iris / HD 4000-5000 系列）
+If the system cannot connect to the internet, download the KDK that most closely matches the installed macOS version and install it before running root patching.
 
-  注意：在国内，由于网络墙的问题，可能会导致下载失败。如果遇到这种情况，你可以手动提前下载好对应系统版本号的[MetallibSupportPkg](https://github.com/dortania/MetallibSupportPkg/releases)安装(该链接也需要科学上网获取)
+Examples include:
+- AMD FirePro D300 / D500 / D700 (Mac Pro 6,1)
+- AMD Radeon R9 M290 / M295X (iMac 2014–2015)
+- AMD Radeon R9 M380 / M390 / M395 / M395X (iMac 2015)
+- AMD Radeon R9 M370X (MacBook Pro 2015)
 
+Make sure the KDK matches the Mac model and macOS version. An incompatible KDK may cause root patching to fail.
 
-2. 从 macOS Ventura 13.x 开始，使用 AMD 旧款 GCN GPU（支持 Metal）的Mac设备在进行 Root Patching 时，需要联网下载Apple的[Kernel Debug Kit](https://developer.apple.com/download/all/?q=Kernel%20Debug%20Kit)（简称KDK） 以启动 Root Patching。
+---
 
-  如果你的系统无法连接到互联网，你可以手动从 Apple 官网下载相应的 KDK：
+# GPUs requiring patches by macOS version
 
-  请下载与你安装的 macOS 版本最接近的 [Kernel Debug Kit](https://developer.apple.com/download/all/?q=Kernel%20Debug%20Kit) 并安装到运行 Ventura 的设备上。
+The GPU families below are no longer supported natively by the listed macOS releases. They may require an OCLP Root Volume Patch.
 
+## macOS Sequoia 15 (2024)
 
-  ✅ AMD 旧款 GCN GPU（支持 Metal）
+**NVIDIA**
+- Tesla (GeForce 8000–300 series)
+- Kepler (GeForce 600–800 series)
 
-    •	AMD FirePro D300 / D500 / D700（Mac Pro 6,1）
+**AMD**
+- TeraScale (Radeon 2000–6000 series)
+- GCN 1–3 (Radeon HD 7000 through R9 series)
+- Polaris (RX 400 / RX 500 series) when the CPU does not support AVX2
+- AMD Navi (RX 5000–6000 series) when the CPU does not support AVX2
 
-    •	AMD Radeon R9 M290 / M295X（iMac 2014-2015）
+**Intel**
+- Iron Lake (1st-generation Core graphics; Arrandale mobile CPUs only)
+- Sandy Bridge (HD 3000 series)
+- Ivy Bridge (HD 4000 series)
+- Haswell (HD 4400, HD 4600 and Iris 5000 series)
+- Broadwell (HD 6000 series)
+- Skylake (HD 500 series)
 
-    •	AMD Radeon R9 M380 / M390 / M395 / M395X（iMac 2015）
+## macOS Sonoma 14 (2023)
 
-    •	AMD Radeon R9 M370X（MacBook Pro 2015）
+**NVIDIA:** Tesla (8000–300 series), Kepler (600–800 series).
 
+**AMD:** TeraScale (2000–6000 series), GCN 1–3 (7000–R9 series), Polaris (RX 400 / RX 500 when the CPU lacks AVX2), and AMD Navi (RX 5000–6000 when the CPU lacks AVX2).
 
-  注意：请确保你下载的是与你的 Mac 型号和 macOS 版本相匹配的 [Kernel Debug Kit](https://developer.apple.com/download/all/?q=Kernel%20Debug%20Kit)（没有匹配的，考虑相近的）。如果你下载的是错误版本的 KDK，可能会导致 Root Patching 失败。
+**Intel:** Iron Lake (Arrandale mobile only), Sandy Bridge (HD 3000), Ivy Bridge (HD 4000), Haswell (HD 4400 / HD 4600 / Iris 5000), Broadwell (HD 6000) and Skylake (HD 500).
 
-----------
+## macOS Ventura 13 (2022)
 
-# 不同 macOS 版本下需要修补的 GPU
+**NVIDIA:** Tesla (8000–300 series), Kepler (600–800 series).
 
-## 以下条目表示 不再被 macOS 原生支持 的 GPU，即需要使用 OpenCore Legacy Patcher（OCLP） 进行 Root Volume Patch 才能运行：
+**AMD:** TeraScale (2000–6000 series), GCN 1–3 (7000–R9 series), Polaris (RX 400 / RX 500 when the CPU lacks AVX2), and AMD Navi (RX 5000–6000 when the CPU lacks AVX2).
 
+**Intel:** Iron Lake (Arrandale mobile only), Sandy Bridge (HD 3000), Ivy Bridge (HD 4000), Haswell (HD 4400 / HD 4600 / Iris 5000), Broadwell (HD 6000) and Skylake (HD 500).
 
-### macOS Sequoia（macOS 15， 2024年发布）
+## macOS Monterey 12 (2021)
 
+**NVIDIA:** Tesla (8000–300 series), Kepler (600–800 series).
 
-  ✅ NVIDIA
-   
-    •	Tesla 系列（8000 - 300 系列）
+**AMD:** TeraScale (2000–6000 series).
 
-    •	Kepler 系列（600 - 800 系列）
+**Intel:** Iron Lake (Arrandale mobile only), Sandy Bridge (HD 3000) and Ivy Bridge (HD 4000).
 
-  ✅ AMD
+## macOS Big Sur 11 (2020)
 
-    •	TeraScale 系列（2000 - 6000 系列）
+**NVIDIA:** Tesla (8000–300 series).
 
-    •	GCN 1-3 代（7000 - R9 系列）
+**AMD:** TeraScale (2000–6000 series).
 
-    •	Polaris（RX 400 / RX 500 系列，如果 CPU 不支持 AVX2）
+**Intel:** Iron Lake (Arrandale mobile only) and Sandy Bridge (HD 3000).
 
-    •	AMD Navi（RX 5000 - 6000 系列），如果 CPU 不支持 AVX2）
+---
 
-  ✅ Intel
+## Summary
 
-    •	Iron Lake（第一代酷睿 GPU ,仅移动端Arrandale处理器）
+1. Big Sur and later do not natively support NVIDIA Tesla or AMD TeraScale GPUs; OCLP patches are required.
+2. Monterey and later dropped native support for Intel Ivy Bridge (HD 4000) and older GPUs; OCLP patches are required.
+3. Ventura, Sonoma and Sequoia also dropped support for NVIDIA Kepler (GTX 600–700) and AMD GCN 1–3 (HD 7000–R9); OCLP patches are required.
+4. AMD Navi (RX 5000–6000) may not work on 2008–2012 Mac Pro systems running Ventura or later when the CPU lacks AVX2. The original guide recommends temporarily disabling AMD GPU acceleration with `-amd_no_dgpu_accel`, applying OCLP patches, removing the boot argument and restarting.
+5. Polaris (RX 400 / RX 500) may need the same temporary AMD acceleration workaround on CPUs without AVX2, followed by OCLP patching.
 
-    •	Sandy Bridge（HD 3000 系列）
+---
 
-    •	Ivy Bridge（HD 4000 系列）
+## OCLP patching procedure
 
-    •	Haswell（HD 4400、HD 4600、Iris 5000 系列）
+![OCLP step 1](images/oclp-1.png)
 
-    •	Broadwell（HD 6000 系列）
+![OCLP step 2](images/oclp-2.png)
 
-    •	Skylake（HD 500 系列）
+### 1. Temporarily disable SIP and AMFI
 
+In `NVRAM -> Add -> 7C436110-AB2A-4BBB-A880-FE41995C9F82`:
 
-### macOS Sonoma（macOS 14， 2023年发布）
+- Set `csr-active-config` to `03080000` (or `FF0F0000` to disable SIP completely).
+- Disable AMFI with the boot argument `amfi=0x80`, or use AMFIPass.kext version 1.4.1 or later. The original guide also mentions `amfi_get_out_of_my_way=0x1` for completely disabling AMFI.
+- Set `Misc -> Security -> SecureBootModel` to `Disabled`.
+- Turn off FileVault in System Settings -> Privacy & Security -> FileVault.
+- To avoid a separate Reset NVRAM step, add `boot-args` and `csr-active-config` under `NVRAM -> Delete -> 7C436110-AB2A-4BBB-A880-FE41995C9F82`.
+- Restart once so the changes take effect.
 
-  ✅ NVIDIA
+### 2. Download OCLP
 
-    •	Tesla 系列（8000 - 300 系列）
+Download [OpenCore-Patcher.pkg](https://github.com/JeoJay127/OCLP-X/releases). Depending on your network, you may need an alternative connection to reach the release.
 
-    •	Kepler 系列（600 - 800 系列）
+### 3. Download required support packages
 
-  ✅ AMD
+Follow the requirements above:
+- For macOS versions earlier than Sequoia 15.x, MetallibSupportPkg is not required by this guide.
+- Download the matching Kernel Debug Kit if required:
+  - [Apple Kernel Debug Kit](https://developer.apple.com/download/all/?q=Kernel%20Debug%20Kit) (Apple account sign-in may be required).
+  - [Dortania KDK Support Packages](https://github.com/dortania/KdkSupportPkg/releases).
 
-    •	TeraScale 系列（2000 - 6000 系列）
+### 4. Install OCLP
 
-    •	GCN 1-3 代（7000 - R9 系列）
+Install [OpenCore-Patcher.pkg](https://github.com/JeoJay127/OCLP-X/releases). If macOS blocks the package, allow the installation in System Settings -> Privacy & Security. The original guide also documents this Terminal command:
 
-    •	Polaris（RX 400 / RX 500 系列，如果 CPU 不支持 AVX2）
+```bash
+sudo spctl --master-disable
+```
 
-    •	AMD Navi（RX 5000 - 6000 系列），如果 CPU 不支持 AVX2）
+### 5. Apply the root patches
 
-  ✅ Intel
+Open OpenCore Patcher, select **Post-Install Root Patch**, then **Start Root Patching**. Wait for the process to finish and restart.
 
-    •	Iron Lake（第一代酷睿 GPU ,仅移动端Arrandale处理器）
+---
 
-    •	Sandy Bridge（HD 3000 系列）
+## Common OCLP issues
 
-    •	Ivy Bridge（HD 4000 系列）
+### 1. macOS says OpenCore-Patcher.pkg is damaged or cannot be verified
 
-    •	Haswell（HD 4400、HD 4600、Iris 5000 系列）
+This may appear as “OpenCore-Patcher.pkg is damaged” or a warning that Apple cannot verify the package.
 
-    •	Broadwell（HD 6000 系列）
+Try:
+1. Allow the installation in System Settings -> Privacy & Security.
+2. Alternatively, use the Terminal command shown in Step 4.
 
-    •	Skylake（HD 500 系列）
+### 2. Start Root Patching is greyed out
 
-### macOS Ventura（macOS 13， 2022年发布）
+Check that:
+- SIP and AMFI are disabled as required.
+- Your GPU or Wi-Fi device is included in the OCLP support list.
+- The spoofed `device-id` for a GPU or `IOName` for Wi-Fi is correct.
 
-  ✅ NVIDIA
+### 3. OCLP reports that an internet connection is required
 
-    •	Tesla 系列（8000 - 300 系列）
+You may need a working internet connection or to download the matching [Kernel Debug Kit](https://developer.apple.com/download/all/?q=Kernel%20Debug%20Kit) and, where required, [MetallibSupportPkg](https://github.com/dortania/MetallibSupportPkg/releases) in advance. Install the downloaded packages, then run OCLP again.
 
-    •	Kepler 系列（600 - 800 系列）
+### 4. The system cannot boot after root patching
 
-  ✅ AMD
+Check the AMFI and kernel-block configuration, along with the required kexts and patches. If the system will not boot normally, try the `-x` safe-mode boot argument. If safe mode also fails, start macOS Recovery and use Terminal to remove the OCLP patches and restore the pre-patch state.
 
-    •	TeraScale 系列（2000 - 6000 系列）
+See the official [OCLP troubleshooting guide](https://dortania.github.io/OpenCore-Legacy-Patcher/TROUBLESHOOTING.html#stuck-on-boot-after-root-patching).
 
-    •	GCN 1-3 代（7000 - R9 系列）
+### 5. Older AMD TeraScale GPUs have no QE/CI acceleration after patching on Mojave or Catalina
 
-    •	Polaris（RX 400 / RX 500 系列，如果 CPU 不支持 AVX2）
+For older cards such as the HD 5770, the original guide recommends using the OCLP 0.4.3 TUI (Terminal) version if the graphical interface crashes because graphics acceleration is unavailable. In its Settings, enable **Allow Accel on 10.14/15**, then apply the patches.
 
-    •	AMD Navi（RX 5000 - 6000 系列），如果 CPU 不支持 AVX2）
+### 6. More information
 
-  ✅ Intel
-
-    •	Iron Lake（第一代酷睿 GPU ,仅移动端Arrandale处理器）
-
-    •	Sandy Bridge（HD 3000 系列）
-
-    •	Ivy Bridge（HD 4000 系列）
-
-    •	Haswell（HD 4400、HD 4600、Iris 5000 系列）
-
-    •	Broadwell（HD 6000 系列）
-
-    •	Skylake（HD 500 系列）
-
-### macOS Monterey（macOS 12， 2021年发布）
-
-  ✅ NVIDIA
-
-    •	Tesla 系列（8000 - 300 系列）
-
-    •	Kepler 系列（600 - 800 系列）
-
-  ✅ AMD
-
-    •	TeraScale 系列（2000 - 6000 系列）
-
-
-  ✅ Intel
-
-    •	Iron Lake（第一代酷睿 GPU ,仅移动端Arrandale处理器）
-
-    •	Sandy Bridge（HD 3000 系列）
-
-    •	Ivy Bridge（HD 4000 系列）
-
-
-### macOS Big Sur（macOS 11， 2020年发布）
-
-  ✅ NVIDIA
-
-    •	Tesla 系列（8000 - 300 系列）
-
-  ✅ AMD
-
-    •	TeraScale 系列（2000 - 6000 系列）
-
-
-  ✅ Intel
-
-    •	Iron Lake（第一代酷睿 GPU ,仅移动端Arrandale处理器）
-
-    •	Sandy Bridge（HD 3000 系列）
-    
-
-## 总结
-
-	1.	所有 macOS 版本（Big Sur 及更新）原生都不支持 NVIDIA Tesla 系列 & AMD TeraScale 系列 GPU, 需要OCLP补丁。
-
-	2.	macOS Monterey 及更高版本(这里只谈正式版)官方放弃对 Intel Ivy Bridge（HD 4000）及更早 GPU 的原生支持, 需要OCLP补丁。
-
-	3.	macOS Ventura / Sonoma / Sequoia 进一步移除对 NVIDIA Kepler（GTX 600-700）及 AMD GCN 1-3（HD 7000 - R9）系列的支持，需要OCLP补丁。
-
-	4.	AMD Navi（RX 5000 - 6000 系列）在 2008 - 2012 Mac Pro 上无法使用 Ventura 及更新版本，因为 缺少 AVX2 指令集支持，需要禁用AMD显卡加速(添加启动参数-amd_no_dgpu_accel,OCLP打完补丁后去掉该参数重启电脑)，然后OCLP补丁。
-
-	5.	RX 400 / RX 500（Polaris）系列在 CPU 不支持 AVX2 的情况下，Ventura 及更新版本，需要禁用AMD显卡加速(添加启动参数-amd_no_dgpu_accel,OCLP打完补丁后去掉该参数重启电脑)，也需要OCLP补丁。
-
-----------
-
-## OCLP 补丁步骤
-
-  ![oclp-1](images/oclp-1.png) 
-  
-  ![oclp-2](images/oclp-2.png)
-
-
-  1. 禁用SIP及AMFI
-  
-      • 禁用SIP(System Integrity Protection),  在 NVRAM-Add-7C436110-AB2A-4BBB-A880-FE41995C9F82 中设置csr-active-config为03080000(也可以使用FF0F0000彻底禁用)
-
-      • 禁用AMFI(Apple Mobile File Integrity), 在 NVRAM-Add-7C436110-AB2A-4BBB-A880-FE41995C9F82 中设置amfi=0x80或者使用v1.4.1版或更新版本的AMFIPass.kext。
-      (如果不考虑安全原因，可以使用amfi_get_out_of_my_way=0x1来彻底禁用AMFI)
-
-      • SecureBootModel 设置为Disabled，具体操作：Misc -> Security ->SecureBootModel -> Disabled
-
-      • 关闭“文件保险箱”功能：系统设置 > 隐私与安全性 > 文件保险箱 > 关闭
-
-      • 添加NVRAM删除（主要是为了避免重启Reset NVRAM这一步操作），在 NVRAM-Delete-7C436110-AB2A-4BBB-A880-FE41995C9F82 中添加以下值：
-
-        boot-args
-
-        csr-active-config
-
-      • 重启一次电脑，确保以上操作生效。
-  
-
-  2. 下载 [OpenCore-Patcher.pkg](https://github.com/JeoJay127/OCLP-X/releases),注意国内网络问题，你可能需要科学上网！
-
-
-  3. 参考上述 【注意事项】 中的说明：
-     
-      - 1.下载安装对应系统版本的,如果是 Sequoia 15.x 以下系统，无需下载 [MetallibSupportPkg](https://github.com/dortania/MetallibSupportPkg/releases)
-
-      - 2.下载安装对应系统版本的 Kernel Debug Kit 。
-         
-         Apple官方[Kernel Debug Kit](https://developer.apple.com/download/all/?q=Kernel%20Debug%20Kit),需要登陆你的Apple账号
-
-         Dortania仓库[Kernel Debug Kit](https://github.com/dortania/KdkSupportPkg/releases)
-
-
-  4.	安装 [OpenCore-Patcher.pkg](https://github.com/JeoJay127/OCLP-X/releases)，注意在系统设置中【安全与隐私】- 【安全性】允许安装任何来源的软件！
-       
-      或者一劳永逸做法,打开终端输入： sudo spctl --master-disable
-
-  5.	打开 OpenCore-Patcher
-
-     依次点击运行 Post-Install Root Patch -> Start Root Patching,等待完成后重启即可。
-
-      
-----------
-
-## OCLP常见问题
-
-  1. 启动后出现“OpenCore-Patcher.pkg”已损坏，无法打开。您应该将它移到废纸篓。
-     或者出现：Apple无法验证“OpenCore-Patcher.pkg”是否包含可能危害Mac安全或泄露隐私的恶意软件
-   
-     解决方法：
-     
-       1) 在系统设置中【安全与隐私】- 【安全性】允许安装任何来源的软件
-
-       2) 或者一劳永逸做法,打开终端输入： sudo spctl --master-disable
-
-
-  2. 点击运行 Post-Install Root Patch 后，“Start Root Patching”为灰色，不能点击
-
-     解决方法： 
-
-      1) 确认SIP，AMFI已禁用，显卡，WiFi等硬件在OCLP支持列表
-
-      2) 如果是显卡，则排查device-id是否正确仿冒，如果是WiFi排查IOName是否正确仿冒
-
-
-3. 依次点击运行 Post-Install Root Patch -> Start Root Patching 后，提示没有网络，需要连接到互联网。
-
-    解决方法：
-
-      1) 你可能需要科学上网，或者下载好对应系统版本的 [Kernel Debug Kit](https://developer.apple.com/download/all/?q=Kernel%20Debug%20Kit)，甚至可能需要 [MetallibSupportPkg](https://github.com/dortania/MetallibSupportPkg/releases)。你可以参考上述 【注意事项】 中的说明
-
-      2) 步骤1下载好后，将其安装之后，重新运行OCLP。
-
-4. 打完OCLP补丁之后无法进入系统
-
-   解决方法：
-
-    1) 检查AMFI，kernel阻止补丁，Kext等是否正确配置, 完善这些配置后，重启电脑，再次尝试
-
-    2) 当务之急，你可能无法正常进入系统。可以添加启动参数-x，尝试以安全模式进入Mac。如果安全模式无法进入，请进入Mac Recovery恢复模式，然后使用终端命令行卸载OCLP补丁，恢复补丁前状态，这样不用重装系统。访问OCLP官方文档 [如何卸载OCLP补丁](https://dortania.github.io/OpenCore-Legacy-Patcher/TROUBLESHOOTING.html#stuck-on-boot-after-root-patching)
-
-5. 对于AMD TeraScale老A卡(比如：HD5770) 在macOS Mojave 10.14 及 macOS Catalina 10.15 系统打完补丁后，没有QE/CI硬件加速，底部Dock栏非半透明
-
-   解决方法：
-   
-    1) 建议使用OCLP 0.4.3 TUI版本(Terminal终端,以防在没有驱动显卡情况下，图形UI渲染失败，导致OCLP闪退)
-   
-    2) 打开OCLP 0.4.3 TUI版本后，先点击settings 进入，勾选 “Allow Accle on 10.14/15”,再返回打补丁
-
-  
-6. 更多关于OCLP话题，可以访问[OCLP官方指南](https://dortania.github.io/OpenCore-Legacy-Patcher/START.html)
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
+See the [official OCLP guide](https://dortania.github.io/OpenCore-Legacy-Patcher/START.html).
