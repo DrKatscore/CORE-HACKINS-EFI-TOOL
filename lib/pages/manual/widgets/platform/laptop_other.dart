@@ -29,7 +29,7 @@ class _LaptopOtherState extends State<LaptopOther> {
       showBundleNameTips: true,
       isMultipleSelection: true,
       allowToggle: true,
-      subTitle: '其他修复(除非必要,否则不建议勾选)',
+      subTitle: 'Other Fixes (not recommended unless necessary)',
       labelBuilder: kextFunctionOrBundleLabel,
       onChanged: (List<KernelKext> value) {
         final picked = value.toList();
