@@ -32,24 +32,16 @@ class PickerLocalizations {
     return languages.contains(locale.languageCode.toLowerCase());
   }
 
-  /// 当前内置支持的语言。
-  /// 默认只支持英文和中文，后续可以继续追加。
-  static List<String> get languages => List.unmodifiable(_localizedValues.keys);
+  /// This application ships with English only.
+  static List<String> get languages => const ['en'];
 
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('zh'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
   static final Map<String, Map<String, String>> _localizedValues =
       <String, Map<String, String>>{
     'en': <String, String>{
       'cancelText': 'Cancel',
       'confirmText': 'Confirm',
-    },
-    'zh': <String, String>{
-      'cancelText': '取消',
-      'confirmText': '确定',
     },
   };
 
