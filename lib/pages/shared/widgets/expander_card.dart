@@ -58,7 +58,7 @@ class _ExpanderCardState extends State<ExpanderCard> {
               key: expanderKey,
               initiallyExpanded: widget.initiallyExpanded,
               onStateChanged: (_) {},
-              header: widget.header ?? const Text('详细信息'),
+              header: widget.header ?? const Text('Details'),
               headerShape: (open) {
                 return const RoundedRectangleBorder(
                   borderRadius: BorderRadius.vertical(
