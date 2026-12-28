@@ -12,10 +12,10 @@
         "last_supported": "macOS 12 Monterey",
         "oclp_supported": "macOS Tahoe 26",
         "note": [
-            "Nehalem首次发布于2008年,45nm工艺;Westmere首次于2010年发布，32nm工艺,是Nehalem架构的改进版本",
-            "Nehalem架构的处理器涵盖了多个型号,包括桌面(LGA1156)、服务器和工作站（LGA1366）",
+            "Nehalem launched in 2008 using a 45 nm process; Westmere followed in 2010 using 32 nm and refined the Nehalem architecture.",
+            "Nehalem processors include desktop models (LGA1156) as well as server and workstation models (LGA1366).",
             "Apple在macOS Ventua 13.x中移除了USB1.1驱动,初始安装时建议使用免驱PCI转USB3.0拓展卡或者USB3.0拓展卡完成安装,安装之后再使用oclp打USB1.1补丁",
-            "绝大多数X58主板不支持UEFI,需要模拟UEFI"
+            "Most X58 motherboards do not support UEFI and require UEFI emulation."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config-HEDT/nehalem.html",
@@ -34,16 +34,16 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
-                        "VT-d（如果将DisableIoMapper设置为YES，则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭，启用此选项时通常会出现GPU错误/停顿，如gIO）",
-                        "雷电端口（仅用于初始安装，因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭，如果找不到此选项，然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock，您的黑苹果可能无法启动）"
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -57,17 +57,17 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
-                        "SATA模式：AHCI"
+                        "VT-x Virtualization",
+                        "Above 4G Decoding",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -85,9 +85,9 @@
         "last_supported": "macOS 12 Monterey",
         "oclp_supported": "macOS Tahoe 26",
         "note": [
-            "Ivy Bridge-E处理器于2013年推出，22纳米制程技术",
-            "主要应用于高性能计算领域，包括工作站和高端桌面系统",
-            "缺少AVX2指令集,原生不支持macOS Ventura及以上系统"
+            "Ivy Bridge-E processors launched in 2013 using a 22 nm process.",
+            "Primarily used in high-performance computing, workstations and high-end desktop systems.",
+            "Lacks the AVX2 instruction set and does not natively support macOS Ventura or later."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config-HEDT/ivy-bridge-e.html",
@@ -106,16 +106,16 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
-                        "VT-d（如果将DisableIoMapper设置为YES，则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭，启用此选项时通常会出现GPU错误/停顿，如gIO）",
-                        "雷电端口（仅用于初始安装，因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭，如果找不到此选项，然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock，您的黑苹果可能无法启动）"
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -129,17 +129,17 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
-                        "SATA模式：AHCI"
+                        "VT-x Virtualization",
+                        "Above 4G Decoding",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -157,9 +157,9 @@
         "last_supported": "macOS 12 Monterey",
         "oclp_supported": "macOS Tahoe 26",
         "note": [
-            "Ivy Bridge-E处理器于2013年推出，22纳米制程技术",
-            "主要应用于高性能计算领域，包括工作站和高端桌面系统",
-            "缺少AVX2指令集,原生不支持macOS Ventura及以上系统"
+            "Ivy Bridge-E processors launched in 2013 using a 22 nm process.",
+            "Primarily used in high-performance computing, workstations and high-end desktop systems.",
+            "Lacks the AVX2 instruction set and does not natively support macOS Ventura or later."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config-HEDT/ivy-bridge-e.html",
@@ -178,16 +178,16 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
-                        "VT-d（如果将DisableIoMapper设置为YES，则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭，启用此选项时通常会出现GPU错误/停顿，如gIO）",
-                        "雷电端口（仅用于初始安装，因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭，如果找不到此选项，然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock，您的黑苹果可能无法启动）"
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -201,17 +201,17 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
-                        "SATA模式：AHCI"
+                        "VT-x Virtualization",
+                        "Above 4G Decoding",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -231,7 +231,7 @@
         "note": [
             "Haswell-E处理器于2014年推出，22纳米制程技术",
             "增加了AVX2指令集,原生支持macOS Ventura及以上系统",
-            "主要应用于高性能计算领域，包括工作站和高端桌面系统"
+            "Primarily used in high-performance computing, workstations and high-end desktop systems."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config-HEDT/haswell-e.html",
@@ -250,16 +250,16 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
-                        "VT-d（如果将DisableIoMapper设置为YES，则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭，启用此选项时通常会出现GPU错误/停顿，如gIO）",
-                        "雷电端口（仅用于初始安装，因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭，如果找不到此选项，然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock，您的黑苹果可能无法启动）"
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -273,17 +273,17 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码(内存映射 I/O 高基址。确保”MMIOH Base“设置为12 TB或更低以解决可能出现的问题)",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
-                        "SATA模式：AHCI"
+                        "VT-x Virtualization",
+                        "Above 4G Decoding(内存映射 I/O 高基址。确保”MMIOH Base“设置为12 TB或更低以解决可能出现的问题)",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -302,7 +302,7 @@
         "oclp_supported": "",
         "note": [
             "Broadwell-E处理器于2016年推出，14纳米制程技术",
-            "主要应用于高性能计算领域，包括工作站和高端桌面系统"
+            "Primarily used in high-performance computing, workstations and high-end desktop systems."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config-HEDT/broadwell-e.html",
@@ -321,16 +321,16 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
-                        "VT-d（如果将DisableIoMapper设置为YES，则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭，启用此选项时通常会出现GPU错误/停顿，如gIO）",
-                        "雷电端口（仅用于初始安装，因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭，如果找不到此选项，然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock，您的黑苹果可能无法启动）"
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -344,17 +344,17 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码(内存映射 I/O 高基址。确保”MMIOH Base“设置为12 TB或更低以解决可能出现的问题)",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
-                        "SATA模式：AHCI"
+                        "VT-x Virtualization",
+                        "Above 4G Decoding(内存映射 I/O 高基址。确保”MMIOH Base“设置为12 TB或更低以解决可能出现的问题)",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -373,7 +373,7 @@
         "oclp_supported": "",
         "note": [
             "Skylake-X/W处理器于2017年推出，14纳米制程技术",
-            "主要应用于高性能计算领域，包括工作站和高端桌面系统"
+            "Primarily used in high-performance computing, workstations and high-end desktop systems."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config-HEDT/skylake-x.html",
@@ -392,16 +392,16 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
-                        "VT-d（如果将DisableIoMapper设置为YES，则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭，启用此选项时通常会出现GPU错误/停顿，如gIO）",
-                        "雷电端口（仅用于初始安装，因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭，如果找不到此选项，然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock，您的黑苹果可能无法启动）"
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -415,17 +415,17 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码(内存映射 I/O 高基址。确保”MMIOH Base“设置为12 TB或更低以解决可能出现的问题)",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
-                        "SATA模式：AHCI"
+                        "VT-x Virtualization",
+                        "Above 4G Decoding(内存映射 I/O 高基址。确保”MMIOH Base“设置为12 TB或更低以解决可能出现的问题)",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -444,7 +444,7 @@
         "oclp_supported": "",
         "note": [
             "Cascade Lake-X/W处理器于2019年推出，14纳米制程技术",
-            "主要应用于高性能计算领域，包括工作站和高端桌面系统"
+            "Primarily used in high-performance computing, workstations and high-end desktop systems."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config-HEDT/skylake-x.html",
@@ -464,17 +464,17 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
                         "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
-                        "VT-d（如果将DisableIoMapper设置为YES，则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭，启用此选项时通常会出现GPU错误/停顿，如gIO）",
-                        "雷电端口（仅用于初始安装，因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭，如果找不到此选项，然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock，您的黑苹果可能无法启动）"
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleXcpmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -488,17 +488,17 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码(内存映射 I/O 高基址。确保”MMIOH Base“设置为12 TB或更低以解决可能出现的问题)",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
-                        "SATA模式：AHCI"
+                        "VT-x Virtualization",
+                        "Above 4G Decoding(内存映射 I/O 高基址。确保”MMIOH Base“设置为12 TB或更低以解决可能出现的问题)",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
