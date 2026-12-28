@@ -8646,7 +8646,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
     if (renameMap.isNotEmpty) {
       Log("=> Battery dependency methods: ${renameMap.keys.join(', ')}");
     } else {
-      Log("=> Battery dependency methods are empty!无需热补丁,已终止操作!");
+      Log("=> Battery dependency methods are empty! No hotpatch is required. Operation aborted!");
       return;
     }
     // 打印补丁
