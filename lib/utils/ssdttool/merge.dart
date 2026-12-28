@@ -459,12 +459,12 @@ class PatchMerge {
       Log('=> No Drop entries found; skipping...');
       return;
     }
-    Log('=> 正在检查目标 Drop 补丁（共 ${drops.length} 个）...');
+    Log('=> Checking ${drops.length} target Drop entry/entries...');
     List<dynamic> dRem = [];
     List<dynamic> dBroken = dOrig.where((x) => x is! Map).toList();
     for (var d in drops) {
       if (plistType == PlistType.openCore) {
-        Log('=> 正在检查 ${d['Comment']}...');
+        Log('=> Checking ${d['Comment']}...');
         if (checkNormalize(d, normalizeHeaders, checkType: 'Dropped table')) {
           errorsFound = true;
         }
@@ -477,7 +477,7 @@ class PatchMerge {
             )
             .toList();
         if (existing.isNotEmpty) {
-          Log('=> 已找到 ${existing.length} 个相同 Drop 补丁，标记为替换...');
+          Log('=> Found ${existing.length} matching Drop entry/entries; marked for replacement...');
           dRem.addAll(existing);
         }
       } else {
@@ -485,7 +485,7 @@ class PatchMerge {
           d['Signature'] ?? '',
           d['TableId'] ?? '',
         ].where((x) => x.isNotEmpty).join(' - ');
-        Log('=> 正在检查 $name...');
+        Log('=> Checking $name...');
         List<dynamic> existing = dOrig
             .where(
               (x) =>
@@ -495,25 +495,25 @@ class PatchMerge {
             )
             .toList();
         if (existing.isNotEmpty) {
-          Log('=> 已找到 ${existing.length} 个相同 Drop 补丁，标记为替换...');
+          Log('=> Found ${existing.length} matching Drop entry/entries; marked for replacement...');
           dRem.addAll(existing);
         }
       }
     }
     if (dRem.isNotEmpty) {
-      Log('=> 正在移除 ${dRem.length} 个重复 Drop 补丁...');
+      Log('=> Removing ${dRem.length} duplicate Drop entry/entries...');
       for (var r in dRem) {
         dOrig.remove(r);
       }
     } else {
-      Log('=> 未找到重复 Drop 补丁！');
+      Log('=> No duplicate Drop entries found!');
     }
-    Log('=> 正在添加 ${drops.length} 个 Drop 补丁...');
+    Log('=> Adding ${drops.length} Drop entry/entries...');
     dOrig.addAll(drops);
     if (dBroken.isNotEmpty) {
       errorsFound = true;
       Log.error(
-        '\n注意: ${dBroken.length} 个格式错误的 Drop 补丁,请修复 ${path.basename(configPath!)}！',
+        '\nWarning: Found ${dBroken.length} malformed Drop entry/entries. Please fix ${path.basename(configPath!)}!',
       );
     }
   }
@@ -525,13 +525,13 @@ class PatchMerge {
   ) {
     Log('');
     if (quirks.isEmpty) {
-      Log('=> 未找到需要更新的 Quirks 配置！跳过...');
+      Log('=> No Quirks settings need updating; skipping...');
       return;
     }
-    Log('=> 正在检查目标 Quirks 配置...');
+    Log('=> Checking target Quirks settings...');
     for (var q in quirks.entries) {
       if (q.value is bool) {
-        Log('=> 更新 ${q.key} 为 ${q.value}');
+        Log('=> Updating ${q.key} to ${q.value}');
         quirksOrig[q.key] = quirks[q.key];
       }
     }
@@ -556,10 +556,10 @@ class PatchMerge {
   }
 
   void backupConfig(String configPath) {
-    Log('正在备份当前config配置文件...');
+    Log('Backing up the current config file...');
     String backupPath = _generateBackupFileName(configPath);
     File(configPath).copySync(backupPath);
-    Log('已成功备份文件到: $backupPath');
+    Log('Successfully backed up the file to: $backupPath');
   }
 
   String resolveOutputPath() {
@@ -570,7 +570,7 @@ class PatchMerge {
   }
 
   Future<void> copyAmlFiles(PlistType plistType, String configPath) async {
-    Log('准备复制 SSDT 文件...');
+    Log('Preparing to copy SSDT files...');
 
     String acpiPath = path.join(path.dirname(configPath), 'ACPI');
     if (plistType == PlistType.clover) {
@@ -583,18 +583,18 @@ class PatchMerge {
       if (results != null && Directory(results).existsSync()) {
         Directory(results).listSync().forEach((element) {
           if (element.path.endsWith('.aml')) {
-            Log('正在拷贝 " ${path.basename(element.path)} " 到 $acpiPath 目录...');
+            Log('Copying " ${path.basename(element.path)} " to the $acpiPath folder...');
             File(
               element.path,
             ).copySync(path.join(acpiPath, path.basename(element.path)));
           }
         });
       } else {
-        Log('未找到目录: $results');
+        Log('Directory not found: $results');
       }
     } else {
-      Log('未找到目录: $acpiPath');
-      Log('请手动将 $results 目录下所有 .aml 文件,拷贝到 $acpiPath 目录下！');
+      Log('Directory not found: $acpiPath');
+      Log('Manually copy all .aml files from $results to $acpiPath.');
     }
   }
 
@@ -606,10 +606,10 @@ class PatchMerge {
     );
 
     if (success) {
-      Log('保存配置成功！');
-      Log('合并已完成!\n');
+      Log('Configuration saved successfully!');
+      Log('Merge completed!\n');
     } else {
-      Log.error('合并失败!\n');
+      Log.error('Merge failed!\n');
     }
 
     return success;
@@ -617,16 +617,16 @@ class PatchMerge {
 
   void logWarningsAndErrors(bool success, bool errorsFound) {
     if (errorsFound) {
-      Log.error('注意: 合并过程中发现潜在错误,请检查并修复！');
+      Log.error('Warning: Potential errors were found during the merge. Please review and fix them.');
     } else {
       if (!overwrite) {
         final outputDir = path.dirname(resolveOutputPath());
         final efiDir = path.dirname(configPath!);
         final acpiDir = path.join(path.dirname(configPath!), 'ACPI');
-        Log.warning('注意: 当前配置未设置为覆盖目标EFI模式!');
-        Log.warning('你需要手动进行以下操作:');
-        Log.warning('1. 你需要手动将 $outputDir 目录下 config.plist 文件替换到 $efiDir 目录下！');
-        Log.warning('2. 你需要手动将 $outputDir 目录下所有 .aml 文件,拷贝到 $acpiDir 目录下！');
+        Log.warning('Warning: The current configuration is not set to overwrite the target EFI mode.');
+        Log.warning('You must complete the following steps manually:');
+        Log.warning('1. Manually replace the config.plist file in $outputDir with the file in $efiDir.');
+        Log.warning('2. Manually copy all .aml files from $outputDir to $acpiDir.');
       }
     }
   }
@@ -645,7 +645,7 @@ class PatchMerge {
     }
 
     final String outputPath = resolveOutputPath();
-    Log('正在保存配置到路径: $outputPath...');
+    Log('Saving configuration to: $outputPath...');
     final bool success = savePlist(outputPath, configData);
     logWarningsAndErrors(success, errorsFound);
   }
