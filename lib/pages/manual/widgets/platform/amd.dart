@@ -78,7 +78,7 @@ class _AMDWidgetState extends State<AMDWidget> {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         const Text(
-          'AMD核心数:',
+          'AMD Core Count:',
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
         const SizedBox(
@@ -119,7 +119,7 @@ class _AMDWidgetState extends State<AMDWidget> {
               ),
               if (showRyzenGPU)
                 ChoiceChipTile(
-                    label: "7000~9000系CPU",
+                    label: "Ryzen 7000–9000 Series CPUs",
                     selected: usePrecastMMIO,
                     onChanged: (bo) {
                       usePrecastMMIO = bo;
@@ -131,7 +131,7 @@ class _AMDWidgetState extends State<AMDWidget> {
               ),
               if (showRyzenGPU)
                 ChoiceChipTile(
-                    label: "使用AMD核显输出显示",
+                    label: "Use AMD integrated graphics for display output",
                     selected: useRyzenGPU,
                     onChanged: (bo) {
                       useRyzenGPU = bo;
