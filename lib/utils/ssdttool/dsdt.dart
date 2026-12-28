@@ -92,7 +92,7 @@ class DSDT {
     // 检查表是否存在
     final file = File(filePath);
     if (!file.existsSync()) {
-      Log('表不存在: $filePath');
+      Log('Table does not exist: $filePath');
       return null;
     }
     if (data != null) {
@@ -100,7 +100,7 @@ class DSDT {
       if (data.length >= 4) {
         return String.fromCharCodes(data.sublist(0, 4));
       } else {
-        Log('传入数据长度不足 4 字节: $filePath');
+        Log('Input data is shorter than 4 bytes: $filePath');
         return null;
       }
     }
@@ -112,7 +112,7 @@ class DSDT {
       // 读取前4个字节
       final bytes = openedFile.readSync(4);
       if (bytes.length < 4) {
-        Log('文件内容不足 4 字节: $filePath');
+        Log('File content is shorter than 4 bytes: $filePath');
         return null;
       }
 
@@ -120,7 +120,7 @@ class DSDT {
       return String.fromCharCodes(bytes);
     } catch (e) {
       // 捕获任何异常并返回 null
-      Log.error('读取签名发生错误: $e, 文件路径: $filePath');
+      Log.error('Error reading the signature: $e. File path: $filePath');
       return null;
     } finally {
       // 确保文件关闭
@@ -425,7 +425,7 @@ class DSDT {
             .where((item) {
               final name = path.basename(item.path);
               if (excludeSet.contains(name.toLowerCase())) {
-                progress("跳过: $name ,先前已经正确反编译!");
+                progress("Skipped: $name was already disassembled successfully.");
                 return false;
               }
               return tableIsValid(tablePath, tableName: name);
@@ -435,17 +435,17 @@ class DSDT {
       } else if (File(tablePath).existsSync()) {
         final name = path.basename(tablePath);
         if (excludeSet.contains(name.toLowerCase())) {
-          Log.warning("目标文件在排除列表中: $name");
+          Log.warning("Target file is in the exclusion list: $name");
         } else if (tableIsValid(tablePath, checkSignature: false)) {
           validFiles = [tablePath];
         }
       } else {
-        Log.warning("无效路径: $tablePath");
+        Log.warning("Invalid path: $tablePath");
         throw FileSystemException("无效路径", tablePath);
       }
 
       if (validFiles.isEmpty && exclude.isEmpty) {
-        Log.warning("在$tablePath 没有找到有效的.aml 或.dat 文件!");
+        Log.warning("No valid .aml or .dat files found in $tablePath!");
         return ({}, failed);
       }
 
@@ -455,9 +455,9 @@ class DSDT {
       if (!temp.existsSync()) {
         // 创建目录
         temp.createSync(recursive: true);
-        debugPrint('临时目录已创建于：${temp.path}');
+        debugPrint('Temporary directory created at: ${temp.path}');
       } else {
-        debugPrint('临时目录已存在于：${temp.path}');
+        debugPrint('Temporary directory already exists at: ${temp.path}');
       }
 
       for (var file in validFiles) {
@@ -467,7 +467,7 @@ class DSDT {
       for (final externalTable in externalTables) {
         final externalFile = File(externalTable);
         if (!externalFile.existsSync()) {
-          Log.warning("外部 ACPI 表不存在，已跳过: $externalTable");
+          Log.warning("External ACPI table not found. Skipped: $externalTable");
           continue;
         }
         final externalName = path.basename(externalTable);
@@ -509,7 +509,7 @@ class DSDT {
       }
 
       if (targetFiles.isEmpty && exclude.isEmpty) {
-        throw FileSystemException("没有找到有效的 .aml 或 .dat 文件", tablePath);
+        throw FileSystemException("No valid .aml or .dat files found", tablePath);
       }
 
       /// 切换到临时目录,减少目录太深的问题
@@ -531,16 +531,16 @@ class DSDT {
       if (dsdtOrSsdt.isNotEmpty) {
         if (externalFileNames.isNotEmpty) {
           progress(
-            '正在使用 ${externalFileNames.join(', ')} 作为外部命名空间联合反编译 '
+            'Using ${externalFileNames.join(', ')} as an external namespace for combined disassembly'
             '${dsdtOrSsdt.map(path.basename).join(', ')} ...',
           );
         } else if (dsdtOrSsdt.length == 1) {
-          progress('正在反编译 ${dsdtOrSsdt.first} 文件...');
+          progress('Disassembling ${dsdtOrSsdt.first}...');
         } else {
           if (excludeSet.contains('dsdt.aml')) {
-            progress('正在批量反编译 SSDT.aml 文件...');
+            progress('Disassembling SSDT.aml files in batch...');
           } else {
-            progress('正在批量反编译 DSDT.aml 和 SSDT.aml 文件...');
+            progress('Disassembling DSDT.aml and SSDT.aml files in batch...');
           }
         }
         List<String> failedTemp = [];
@@ -572,7 +572,7 @@ class DSDT {
             );
             if (output.existsSync()) output.deleteSync();
             if (logProgress) {
-              Log.warning('=> ${path.basename(table)} 与外部 ACPI 表联合反编译失败！');
+              Log.warning('=> Combined disassembly of ${path.basename(table)} with the external ACPI tables failed!');
             }
           }
         } else if (result.isNotEmpty && result.last != '0') {
@@ -588,21 +588,21 @@ class DSDT {
                 temp.path,
                 targetFiles[path.basename(e)]!['disassembledName'],
               )) {
-                Log.warning('=> ${path.basename(e)} 反编译失败！');
+                Log.warning('=> Failed to disassemble ${path.basename(e)}!');
               } else {
-                progress('=> ${path.basename(e)} 反编译成功！');
+                progress('=> Successfully disassembled ${path.basename(e)}!');
               }
             }
             progress('');
           } else {
             for (var e in dsdtOrSsdt) {
-              progress('=> ${path.basename(e)} 反编译成功！');
+              progress('=> Successfully disassembled ${path.basename(e)}!');
             }
             progress('');
           }
         } else {
           for (var e in dsdtOrSsdt) {
-            progress('=> ${path.basename(e)} 反编译成功！');
+            progress('=> Successfully disassembled ${path.basename(e)}!');
           }
         }
 
@@ -621,16 +621,16 @@ class DSDT {
           if (externalFileNames.isNotEmpty) {
             failed.addAll(failedTemp);
           } else {
-            progress('正在单独反编译失败的.aml 文件...');
+            progress('Retrying disassembly of the .aml files that failed...');
             for (var e in failedTemp) {
               args = [acpiTool.iasl, "-dl", "-l", e];
               final res = await r.run([
                 {"args": args},
               ]);
               if (res.isNotEmpty && res.last == '0') {
-                progress('=> $e 反编译成功！');
+                progress('=> Successfully disassembled $e!');
               } else {
-                Log.error('=> $e 反编译失败！');
+                Log.error('=> Failed to disassemble $e!');
               }
               if (!exists(
                 temp.path,
@@ -646,7 +646,7 @@ class DSDT {
 
       // 反编译其他.aml文件 (例如 DMAR, APIC)
       if (otherTables.isNotEmpty) {
-        progress('正在反编译其他.aml文件...');
+        progress('Disassembling the remaining .aml files...');
         List<String> args = [acpiTool.iasl, "-dl", "-l", ...otherTables];
         final res = await r.run([
           {"args": args},
@@ -654,7 +654,7 @@ class DSDT {
 
         if (res.last == '0') {
           for (var e in otherTables) {
-            progress('=>  ${path.basename(e)} 反编译成功！');
+            progress('=> Successfully disassembled ${path.basename(e)}!');
           }
         }
         // 获取反编译名称失败的列表
@@ -671,7 +671,7 @@ class DSDT {
       if (logProgress &&
           failed.length == targetFiles.length &&
           exclude.isEmpty) {
-        Log.error("反编译失败: ${failed.toList()}");
+        Log.error("Disassembly failed: ${failed.toList()}");
       }
 
       List<String> toRemove = [];
@@ -797,9 +797,9 @@ class DSDT {
       return (targetFiles, failed);
     } catch (e) {
       if (e.toString().contains('Failed to decode data using encoding')) {
-        Log.warning('注意：路径或文件名尽量不要包含中文或特殊字符,否则可能带来意外问题！');
+        Log.warning('Note: Avoid Chinese characters or special characters in paths and file names, as they may cause unexpected issues.');
       } else {
-        Log.error('发生错误 : ${e.toString()}');
+        Log.error('An error occurred: ${e.toString()}');
       }
 
       return ({}, failed);
@@ -947,10 +947,10 @@ class DSDT {
     }
     final exePath = await _getDumpToolPath(useLocaliAsl: useLocaliAsl);
     if (exePath == null || !File(exePath).existsSync()) {
-      return fail(AcpiDumpFailureType.toolMissing, "ACPI 导出工具未准备就绪");
+      return fail(AcpiDumpFailureType.toolMissing, "ACPI export tools are not ready");
     }
 
-    Log("正在导出 ACPI 表...");
+    Log("Exporting ACPI tables...");
     String outputPath = await util.checkPath(
       filePath: filePath,
       onError: (error) => Log.error(error),
@@ -959,7 +959,7 @@ class DSDT {
     if (!(Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
       return fail(
         AcpiDumpFailureType.unsupportedPlatform,
-        "当前平台不支持导出 ACPI 表",
+        "The current platform does not support ACPI table export",
         warning: false,
       );
     }
@@ -997,13 +997,13 @@ class DSDT {
 
     String? sudoPassword;
     if (Platform.isLinux && onRequestSudoPassword != null) {
-      Log("等待输入 sudo 密码授权...");
+      Log("Waiting for sudo password authorization...");
       sudoPassword = await onRequestSudoPassword();
       if (sudoPassword == null) {
-        return fail(AcpiDumpFailureType.authorizationCancelled, "已取消管理员授权");
+        return fail(AcpiDumpFailureType.authorizationCancelled, "Administrator authorization was cancelled");
       }
       if (sudoPassword.trim().isEmpty) {
-        return fail(AcpiDumpFailureType.passwordRequired, "未输入管理员密码");
+        return fail(AcpiDumpFailureType.passwordRequired, "No administrator password was entered");
       }
     }
     final result = await runDump(sudoPassword: sudoPassword);
@@ -1013,13 +1013,13 @@ class DSDT {
       if (Platform.isLinux && isIncorrectSudoPassword(stderr)) {
         return fail(
           AcpiDumpFailureType.incorrectPassword,
-          "管理员密码不正确",
+          "The administrator password is incorrect",
           detail: stderr,
         );
       }
       return fail(
         AcpiDumpFailureType.processFailed,
-        "ACPI 表导出进程执行失败",
+        "The ACPI table export process failed",
         detail: stderr,
         warning: false,
       );
@@ -1033,14 +1033,14 @@ class DSDT {
     if (!hasTable) {
       return fail(
         AcpiDumpFailureType.emptyResult,
-        "当前平台提取 ACPI 表为空或不支持导出 ACPI 表",
+        "The ACPI table extraction result is empty or ACPI export is not supported on this platform",
       );
     }
 
     if (!Directory(
       outputPath,
     ).listSync().any((file) => file.path.toLowerCase().contains("dsdt."))) {
-      Log.warning("=> 未找到 DSDT，正在按签名导出…");
+      Log.warning("=> DSDT not found. Exporting by signature…");
       final dsdtResult = await Process.run(exePath, [
         '-b',
         '-n',
@@ -1049,14 +1049,14 @@ class DSDT {
       if (dsdtResult.exitCode != 0) {
         return fail(
           AcpiDumpFailureType.processFailed,
-          "DSDT 表导出失败",
+          "Failed to export the DSDT table",
           detail: dsdtResult.stderr.toString(),
           warning: false,
         );
       }
     }
 
-    Log("正在更新表名…");
+    Log("Updating table names…");
     for (var entity in Directory(outputPath).listSync()) {
       if (entity is File) {
         String newName = entity.uri.pathSegments.last
@@ -1067,13 +1067,13 @@ class DSDT {
           try {
             entity.renameSync(path.join(outputPath, newName));
           } catch (e) {
-            Log.error("=> 重命名失败: $e");
+            Log.error("=> Rename failed: $e");
           }
         }
       }
     }
 
-    Log("导出 ACPI 表成功!");
+    Log("ACPI tables exported successfully!");
     if (disassemble) {
       await loadTable(outputPath);
     }
@@ -1097,7 +1097,7 @@ class DSDT {
     // 如果未提供table，则获取 DSDT 或唯一表
     table ??= getDsdt();
     if (table == null) {
-      throw Exception("未提供有效 ACPI 表!");
+      throw Exception("No valid ACPI table provided!");
     }
 
     int startIndex = index;
@@ -1106,7 +1106,7 @@ class DSDT {
     int lastIndex = result.$2;
 
     if (lastIndex == -1) {
-      throw Exception("未找到从 $index 这个位置开始的十六进制数据!");
+      throw Exception("No hexadecimal data found starting at position $index!");
     }
     String firstLine = line;
 
@@ -1121,20 +1121,20 @@ class DSDT {
       String newLine = newResult.$1;
       lastIndex = newResult.$2;
       if (lastIndex == -1) {
-        throw Exception("未没找到要定位的十六进制数据!");
+        throw Exception("The hexadecimal data to locate was not found!");
       }
       line += newLine;
     }
 
     if (!line.contains(currentHex)) {
-      throw Exception("未在索引 $startIndex-$lastIndex 范围内找到 $currentHex !");
+      throw Exception("$currentHex was not found in the index range $startIndex-$lastIndex!");
     }
 
     String padl = "";
     String padr = "";
     List<String> parts = line.split(currentHex);
     if (instance >= parts.length - 1) {
-      throw Exception("实例 $instance 超出范围!");
+      throw Exception("Instance $instance is out of range!");
     }
 
     String linel = parts.sublist(0, instance + 1).join(currentHex);
@@ -1156,7 +1156,7 @@ class DSDT {
           liner = nextResult.$1;
           lastIndex = nextResult.$3;
           if (lastIndex == -1) {
-            throw Exception("未没找到要定位的十六进制数据!");
+            throw Exception("The hexadecimal data to locate was not found!");
           }
         }
         padr += liner.substring(0, 2);
@@ -1174,7 +1174,7 @@ class DSDT {
           startIndex = prevResult.$2;
           var endIndex = prevResult.$3;
           if (endIndex == -1) {
-            throw Exception("未没找到要定位的十六进制数据!");
+            throw Exception("The hexadecimal data to locate was not found!");
           }
         }
         padl = linel.substring(linel.length - 2) + padl;
@@ -1247,7 +1247,7 @@ class DSDT {
     }
     // 三个方向都无法获取唯一 Pad，则抛出异常
     if (leftPad == null && rightPad == null && midPad == null) {
-      throw Exception("未找到唯一的填充标识!");
+      throw Exception("A unique padding marker was not found!");
     }
 
     // 三个方向中至少有一个成功获取的 Pad
@@ -1273,7 +1273,7 @@ class DSDT {
   }) {
     table ??= getDsdt();
     if (table?["lines"] == null) {
-      Log("=> $table: 无效的 table 参数");
+      Log("=> $table: Invalid table parameter");
       return {};
     }
 
@@ -1343,7 +1343,7 @@ class DSDT {
 
         notifyMethods[methodInfo["name"] as String] = methodInfo;
       } catch (e) {
-        Log.warning("collectBatteryNotifyMethods: 解析 Method 失败: $e");
+        Log.warning("collectBatteryNotifyMethods: Failed to parse Method: $e");
       }
     }
 
