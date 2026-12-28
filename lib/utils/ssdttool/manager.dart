@@ -277,7 +277,7 @@ class ACPIToolManager {
     if (executor != null) {
       final dependencySsdtName = _sleepHookActionSsdtNames[action.name];
       try {
-        Log('------------------------------------------ 开始定制 ${action.name} ------------------------------------------');
+        Log('------------------------------------------ Starting customization: ${action.name} ------------------------------------------');
         final ctx = context ?? PatchContext();
         ssdt.outputFolder = outputFolder ?? resultFolder;
         if (dependencySsdtName != null) {
