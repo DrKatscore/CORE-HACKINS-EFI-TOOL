@@ -24,7 +24,7 @@ class _BootArgsState extends State<BootArgs> with TickerProviderStateMixin {
     super.initState();
     _categories = [
       _BootArgCategory(
-        name: '调试类型',
+        name: 'Debugging',
         options: [
           ConfigNvram.verbose,
           ConfigNvram.keepsyms1,
@@ -37,7 +37,7 @@ class _BootArgsState extends State<BootArgs> with TickerProviderStateMixin {
         ],
       ),
       _BootArgCategory(
-        name: 'AMFI/SIP相关',
+        name: 'AMFI / SIP',
         options: [
           ConfigNvram.amfi,
           ConfigNvram.amfi_get_out_of_my_way,
@@ -47,7 +47,7 @@ class _BootArgsState extends State<BootArgs> with TickerProviderStateMixin {
         ],
       ),
       _BootArgCategory(
-        name: '核显相关',
+        name: 'Integrated Graphics',
         options: [
           ConfigNvram.disablegfxfirmware,
           ConfigNvram.wegnoigpu,
@@ -64,7 +64,7 @@ class _BootArgsState extends State<BootArgs> with TickerProviderStateMixin {
         ],
       ),
       _BootArgCategory(
-        name: '独显相关',
+        name: 'Dedicated Graphics',
         options: [
           ConfigNvram.wegnoegpu,
           ConfigNvram.nv_disable,
@@ -78,7 +78,7 @@ class _BootArgsState extends State<BootArgs> with TickerProviderStateMixin {
         ],
       ),
       _BootArgCategory(
-        name: '黑屏修复',
+        name: 'Black Screen Fixes',
         options: [
           ConfigNvram.agdpmod_pikera,
           ConfigNvram.agdpmod_vit9696,
@@ -102,13 +102,13 @@ class _BootArgsState extends State<BootArgs> with TickerProviderStateMixin {
         ],
       ),
       _BootArgCategory(
-        name: '触摸板修复',
+        name: 'Touchpad Fixes',
         options: [
           ConfigNvram.i2c_force_polling,
         ],
       ),
       _BootArgCategory(
-        name: '其他',
+        name: 'Other',
         options: [
           ConfigNvram.ctrsmt,
           ConfigNvram.brcmfx_country_hk,
@@ -155,8 +155,8 @@ class _BootArgsState extends State<BootArgs> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     return Consumer<ConfigOptionProvider>(builder: (context, provider, child) {
       return CategorizedChoiceListCard<String>(
-        title: "引导参数:",
-        subTitle: "(默认开启-v代码模式,不需要可以去掉-v勾选)",
+        title: "Boot Arguments:",
+        subTitle: "(Verbose mode -v is enabled by default; uncheck it if not needed)",
         controller: _tabController,
         categories: _categories
             .map((category) => _buildChoiceListCategory(category, provider))
