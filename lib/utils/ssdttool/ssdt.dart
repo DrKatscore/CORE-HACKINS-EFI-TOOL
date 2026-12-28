@@ -1713,17 +1713,17 @@ class SSDT {
     if (!await ensureDSDT()) return;
     // 校验 devs
     if (devs == null || devs.isEmpty) {
-      Log.warning("未找到有效的设备,跳过 HPET 操作!");
+      Log.warning("No valid device found. Skipping HPET operations!");
       return;
     }
     // 校验 targetIrqs
     if (targetIrqs == null ||
         targetIrqs.isEmpty ||
         targetIrqs.values.every((list) => list.isEmpty)) {
-      Log.warning("未提供有效的 IRQs 或者 IRQs 为空! 已终止操作!");
+      Log.warning("No valid IRQs were provided or the IRQ list is empty. Operation aborted!");
       return;
     }
-    Log("正在定位 PNP0103 (HPET) 设备…");
+    Log("Locating the PNP0103 (HPET) device…");
     var hpets = d.getDevicePathsWithHid(hid: "PNP0103");
     bool hpetFake = hpets.isEmpty;
     List<Map<String, dynamic>> patches = [];
@@ -1739,7 +1739,7 @@ class SSDT {
     List hpet = [];
     if (hpets.isNotEmpty) {
       name = hpets[0][0];
-      Log("=> 定位于 $name");
+      Log("=> Located at $name");
       // 定位 _STA 方法
       sta = getStaVar(devHid: "PNP0103", devName: "HPET");
       if (sta['patches'] != null && sta['patches'].isNotEmpty) {
@@ -1747,7 +1747,7 @@ class SSDT {
         patches.addAll(sta['patches']);
       }
       // 定位 HPET 的 _CRS 方法/名称
-      Log("正在定位 HPET 的 _CRS 方法/名称…");
+      Log("Locating the HPET _CRS method/name…");
       hpet = d.getMethodPaths(obj: "$name._CRS");
       if (hpet.isEmpty) {
         hpet = d.getNamePaths(obj: "$name._CRS");
@@ -1759,21 +1759,21 @@ class SSDT {
           xcrsPaths = d.getNamePaths(obj: "$name.XCRS");
         }
         if (xcrsPaths.isEmpty) {
-          Log.warning("=> 无法定位 $name._CRS！已终止操作！");
+          Log.warning("=> Unable to locate $name._CRS. Operation aborted!");
         } else {
-          Log.warning("=> 无法定位 $name._CRS！");
-          Log.warning("=> _CRS似乎已经被命名为 XCRS！");
-          Log.warning("=> 请禁用DSDT中该设备的 _CRS 到 XCRS 的重命名，重启后再试!\n");
+          Log.warning("=> Unable to locate $name._CRS!");
+          Log.warning("=> _CRS appears to have already been renamed to XCRS!");
+          Log.warning("=> Disable the _CRS-to-XCRS rename for this device in the DSDT, restart, and try again!\n");
         }
         return;
       }
 
-      Log("=> 定位于 $name._CRS");
+      Log("=> Located at $name._CRS");
       var crsIndex = d.findNextHex(index: hpet[0][1]).$2;
-      Log("=> 在索引: $crsIndex 处找到");
-      Log("=> 类型: ${hpet[0].last}");
+      Log("=> Found at index: $crsIndex");
+      Log("=> Type: ${hpet[0].last}");
       // 在 HPET 的 _CRS 方法中查找 Memory32Fixed 部分
-      Log("=> 正在检查 Memory32Fixed…");
+      Log("=> Checking Memory32Fixed…");
 
       bool primed = false;
 
@@ -1787,7 +1787,7 @@ class SSDT {
             // 从行中提取内存访问类型
             memAccess = line.split("(")[1].split(",")[0];
           } catch (e) {
-            Log.warning("=> 无法确定内存访问类型！");
+            Log.warning("=> Unable to determine the memory access type!");
             break;
           }
           primed = true;
@@ -1809,7 +1809,7 @@ class SSDT {
               .replaceAll(r"One", "0x1");
         } catch (e) {
           // 无法将 Base 或 Length 转换为整数 - 可能使用了变量，回退到默认值
-          Log.warning("=> 无法将 Base 或 Length 转换为整数！");
+          Log.warning("=> Unable to convert Base or Length to an integer!");
           break;
         }
 
@@ -1831,13 +1831,13 @@ class SSDT {
           memLength != null &&
           memLength.isNotEmpty;
       if (gotMem) {
-        Log("=> 获取到 $memAccess $memBase => $memLength");
+        Log("=> Retrieved $memAccess $memBase => $memLength");
       } else {
         memAccess = "ReadWrite";
         memBase = "0xFED00000";
         memLength = "0x00000400";
-        Log.warning("=> 未找到！");
-        Log.warning("=> 使用默认值 $memBase => $memLength");
+        Log.warning("=> Not found!");
+        Log.warning("=> Using default values $memBase => $memLength");
       }
 
       /// 查找最短的唯一填充
@@ -1852,7 +1852,7 @@ class SSDT {
         "Replace": padl + xcrs + padr,
       });
     } else {
-      Log.warning("=> 未找到！");
+      Log.warning("=> Not found!");
       name = getLpcName(skipEc: true, skipCommonNames: true);
       if (name == null) {
         return;
@@ -1860,7 +1860,7 @@ class SSDT {
     }
 
     Log("");
-    Log("正在创建 IRQ 补丁…");
+    Log("Creating the IRQ patch…");
     if (sta != null &&
         sta.isNotEmpty &&
         sta['patches'] != null &&
@@ -1880,13 +1880,13 @@ class SSDT {
       Log("     Replace: $padl$xcrs$padr");
       Log("");
     }
-    Log("正在检查 IRQ…");
+    Log("Checking IRQs…");
     // 校验 targetIrqs
     if (targetIrqs.isEmpty) {
-      Log("IRQ 为空!跳过…\n");
+      Log("IRQ list is empty. Skipping…\n");
     }
     if (devs.isEmpty) {
-      Log.warning("=> 没有需要修补的内容！");
+      Log.warning("=> No items require patching!");
       Log("");
     }
 
@@ -1924,10 +1924,10 @@ class SSDT {
           // ];
           // Log("  $result"); // 输出结果数组
         } else {
-          Log("未找到匹配项。");
+          Log("No matching entries found.");
         }
         if (matches.isEmpty) {
-          Log.warning("缺少 $dev 的 IRQ 补丁结尾（${t['find']}）！已跳过…");
+          Log.warning("Missing IRQ patch terminator for $dev (${t['find']})! Skipped…");
           continue;
         }
 
@@ -2002,7 +2002,7 @@ class SSDT {
         }
       }
 
-      Log.warning("以下可能不是唯一的，默认已禁用！\n");
+      Log.warning("The following entries may not be unique and have been disabled by default!\n");
 
       for (int i = 0; i < genericSet.length; i++) {
         var x = genericSet[i];
@@ -2025,10 +2025,10 @@ class SSDT {
     }
     d.getDsdt()?["raw"] = savedDSDT;
     final String ssdtName = "SSDT-HPET";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     var ssdt = '';
     if (hpetFake) {
-      Log("正在创建一个仿冒 HPET 设备…");
+      Log("Creating an emulated HPET device…");
       ssdt =
           """
 DefinitionBlock ("", "SSDT", 2, "RAPID", "HPET", 0x00000000)
@@ -2519,21 +2519,21 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "HPET", 0x00000000)
   }) async {
     if (!await ensureDSDT()) return;
     if (uid == null) {
-      Log.warning("未提供有效的 UID，终止操作！");
+      Log.warning("No valid UID was provided. Operation aborted!");
       return;
     }
 
     final uidList = PNLFUIDs.map((item) => item['UID']).toList();
     if (!uidList.contains(uid)) {
-      Log.warning("$uid 是一个自定义的 UID，可能需要手动定制设置，或者可能根本不受支持!");
+      Log.warning("$uid is a custom UID and may require manual configuration, or it may not be supported at all!");
     }
 
     final String ssdtName = "SSDT-PNLF";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     for (var item in PNLFUIDs) {
       if (item['UID'] == uid) {
-        Log("=> 使用的UID: ${item['UID']}");
-        Log("=> 适用平台: ${item['Platform']}");
+        Log("=> UID in use: ${item['UID']}");
+        Log("=> Supported platform: ${item['Platform']}");
         break;
       }
     }
@@ -2543,7 +2543,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "HPET", 0x00000000)
     var manual = false;
     var detectionLevel = igpu.isEmpty ? 3 : 1;
     if (uid == 14) {
-      Log.warning("UID 14 平台建议提供正确的 iGPU 路径，并在需要时补充 iGPU 寄存器信息。");
+      Log.warning("For UID 14 platforms, provide the correct iGPU path and add iGPU register information if required.");
     }
     if (igpu.isEmpty) {
       igpu = _findPnlfIgpuByCommonName();
@@ -2554,7 +2554,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "HPET", 0x00000000)
     if (providedPath.isNotEmpty) {
       final normalized = _normalizeManualPnlfPath(providedPath);
       if (normalized.isEmpty) {
-        Log.warning("无效的 iGPU 路径：$providedPath");
+        Log.warning("Invalid iGPU path: $providedPath");
       } else {
         igpu = normalized;
         manual = true;
@@ -2563,17 +2563,17 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "HPET", 0x00000000)
       }
     }
     if (manual) {
-      Log("=> 使用手动指定的 iGPU 路径: $igpu");
+      Log("=> Using manually specified iGPU path: $igpu");
     } else if (detectionLevel == 1) {
-      Log("=> Level 1: 在 PCI Root 直属子设备中通过 _ADR = 0x00020000 定位 iGPU: $igpu");
+      Log("=> Level 1: Located iGPU among direct PCI Root children using _ADR = 0x00020000: $igpu");
     } else if (detectionLevel == 2) {
-      Log("=> Level 2: 在 PCI 命名空间中通过设备名称推断 iGPU: $igpu");
+      Log("=> Level 2: Inferred iGPU from the device name in the PCI namespace: $igpu");
     } else {
-      Log.warning("=> Level 3: 无法可靠定位 iGPU，将生成根级 PNLF 设备。");
+      Log.warning("=> Level 3: Unable to locate the iGPU reliably. A root-level PNLF device will be generated.");
     }
     final includeRegisters = getIgpu ?? false;
     if (includeRegisters && igpu.isEmpty) {
-      Log.warning("未定位到 iGPU，无法补充 PCI 配置及背光寄存器信息。");
+      Log.warning("Unable to locate the iGPU; PCI configuration and backlight register information cannot be added.");
     }
 
     List<Map<String, dynamic>> patches = [];
@@ -2581,12 +2581,12 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "HPET", 0x00000000)
     final tableNameList = d.acpiTables.keys.toList();
     final sortedTableNames = sortedNicely(tableNameList);
 
-    Log("正在检查 ACPI 表中是否存在原生 PNLF 设备…");
+    Log("Checking whether the ACPI tables contain a native PNLF device…");
     final nativePnlfDevices = _findNativePnlfDevices();
     if (nativePnlfDevices.isNotEmpty) {
       final nativePnlf = nativePnlfDevices.first;
-      Log("=> 已在 ${nativePnlf.tableName} 找到原生 PNLF 设备: ${nativePnlf.path[0]}");
-      Log("=> 需要将原生 PNLF 重命名为 XNLF, 正在生成重命名补丁…");
+      Log("=> Found a native PNLF device in ${nativePnlf.tableName}: ${nativePnlf.path[0]}");
+      Log("=> The native PNLF must be renamed to XNLF. Generating the rename patch…");
       patches.add({
         "Comment": "PNLF to XNLF rename - requires $ssdtName.aml",
         "Find": "504E4C46",
@@ -2613,7 +2613,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "HPET", 0x00000000)
           table["raw"] != null &&
           table["raw"].isNotEmpty &&
           util.containsSublist(table["raw"], nbcfOld)) {
-        Log("在 $tableName 中检测到 Name (NBCF, 0x00), 正在生成补丁…");
+        Log("Detected Name (NBCF, 0x00) in $tableName. Generating patch…");
         hasNbcfOld = true;
         patches.add({
           "Comment": "NBCF 0x00 to 0x01 for BrightnessKeys.kext",
@@ -2631,7 +2631,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "HPET", 0x00000000)
           table["raw"] != null &&
           table["raw"].isNotEmpty &&
           util.containsSublist(table["raw"], nbcfNew)) {
-        Log("在 $tableName 中检测到 Name (NBCF, Zero), 正在生成补丁…");
+        Log("Detected Name (NBCF, Zero) in $tableName. Generating patch…");
         hasNbcfNew = true;
         patches.add({
           "Comment": "NBCF Zero to One for BrightnessKeys.kext",
@@ -2687,10 +2687,10 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PNLF", 0x00000000)
     makePlist(acpi: acpi, patches: patches, replace: true);
     if (igpu.isNotEmpty) {
       if (guessed) {
-        Log.warning("注意: iGPU 路径被猜测为 $igpu\n    使用前请验证!");
+        Log.warning("Warning: The iGPU path was inferred as $igpu.\n    Verify it before use!");
       }
       if (manual) {
-        Log.warning("注意: iGPU 路径已手动设置为 $igpu  请在使用前务必确认该路径是否正确!");
+        Log.warning("Warning: The iGPU path was manually set to $igpu. Verify that the path is correct before use!");
       }
     }
 
@@ -2720,7 +2720,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PNLF", 0x00000000)
     bool injectUSBPower = false,
   }) async {
     if (!await ensureDSDT()) return;
-    Log("正在定位 PNP0C09（EC）设备…");
+    Log("Locating the PNP0C09 (EC) device…");
     bool rename = false;
     bool namedEc = false;
     List<String> ecToPatch = [];
@@ -2742,19 +2742,19 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PNLF", 0x00000000)
             .split(".")
             .sublist(0, ecList.first[0].split(".").length - 1)
             .join(".");
-        Log("=> 在 $tableName 找到 ${ecList.length} 个 PNP0C09（EC）设备");
-        Log("=> 校验中...");
+        Log("=> Found ${ecList.length} PNP0C09 (EC) device(s) in $tableName");
+        Log("=> Validating...");
 
         for (var deviceInfo in ecList) {
           String device = deviceInfo[0];
           String origDevice = device;
-          Log("=> 找到 $device");
+          Log("=> Found $device");
 
           if (device.split(".").last == "EC") {
             namedEc = true;
             if (!isLaptop) {
               // 仅在非笔记本上重命名
-              Log(" => PNP0C09（EC）设备命名为 EC，正在重命名");
+              Log(" => PNP0C09 (EC) device is named EC; renaming");
               device =
                   "${device.split(".").sublist(0, device.split(".").length - 1).join(".")}.EC0";
               rename = true;
@@ -2770,7 +2770,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PNLF", 0x00000000)
               .join("\n");
 
           if (["_HID", "_CRS", "_GPE"].every((key) => scope.contains(key))) {
-            Log("=> 有效的 PNP0C09（EC）设备");
+            Log("=> Valid PNP0C09 (EC) device");
             ecLocated = true;
 
             var sta = getStaVar(
@@ -2796,22 +2796,22 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PNLF", 0x00000000)
                   patches.add(patch);
                 }
               } else {
-                Log("=> _STA 已正确启用, 跳过重命名");
+                Log("=> _STA is already enabled correctly. Skipping rename.");
               }
             }
           } else {
-            Log("=> 无效的 PNP0C09（EC）设备");
+            Log("=> Invalid PNP0C09 (EC) device");
           }
         }
       }
     }
 
     if (!ecLocated) {
-      Log("=> 未找到有效的 PNP0C09（EC）设备, 只需仿冒一个EC设备即可");
+      Log("=> No valid PNP0C09 (EC) device found. Emulating an EC device is sufficient.");
     }
 
     if (isLaptop && namedEc && patches.isEmpty) {
-      Log.warning("=> 已找到命名的 EC 设备, 无需仿冒!\n");
+      Log.warning("=> A named EC device was found. Emulation is not required!\n");
       return;
     }
 
@@ -3007,7 +3007,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SsdtEC", 0x00001000)
     }
 
     final String ssdtName = "SSDT-USBX";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     final acpi = {
       "Comment": "Generic USBX device for USB power properties",
       "Enabled": true,
@@ -3180,7 +3180,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CpuPlug", 0x00003000)
             table: table,
           );
           if (uid.isEmpty) {
-            Log("=> 未找到！跳过…");
+            Log("=> Not found!跳过…");
             continue;
           }
 
@@ -3191,7 +3191,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CpuPlug", 0x00003000)
             Log("=> UID: $uid0");
             procList.add({"proc": proc[0], "uid": uid0});
           } catch (e) {
-            Log("=> 未找到！跳过…");
+            Log("=> Not found!跳过…");
           }
         }
 
@@ -3298,7 +3298,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CpuPlugA", 0x00003000)
       return;
     }
     final String ssdtName = "SSDT-PMC";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     String ssdt = """
 //
 // SSDT-PMC source from Acidanthera
@@ -5136,7 +5136,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
   Future<void> _ssdtUNCPrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-UNC";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     final ssdt = Prebuilt.ssdtUNC;
     writeSSDT(ssdtName, ssdt);
 
@@ -5180,7 +5180,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
   Future<void> _ssdtDTGPPrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-DTGP";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     final ssdt = Prebuilt.ssdtDTGP;
     writeSSDT(ssdtName, ssdt);
 
@@ -5296,7 +5296,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
   Future<void> _ssdtDMACPrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-DMAC";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     final ssdt = Prebuilt.ssdtDMAC;
     writeSSDT(ssdtName, ssdt);
 
@@ -5773,7 +5773,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       return;
     }
     final String ssdtName = "SSDT-S3-Disable";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     final ssdt =
         '''
     DefinitionBlock("", "SSDT", 2, "RAPID", "S3-OFF", 0x00000000)
@@ -5810,7 +5810,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
   Future<void> _ssdtS3DisablePrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-S3-Disable";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     final ssdt = Prebuilt.ssdtS3Disable;
     writeSSDT(ssdtName, ssdt);
     final acpi = {
@@ -6028,7 +6028,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "LID", 0x00000000)
   void _ssdtPWRBPrebuilt() {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-PWRB";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     final ssdt = Prebuilt.ssdtPWRB;
     writeSSDT(ssdtName, ssdt);
 
@@ -6134,7 +6134,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SLPB", 0x00000000)
   Future<void> _ssdtSLPBPrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-SLPB";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     final ssdt = Prebuilt.ssdtSLPB;
     writeSSDT(ssdtName, ssdt);
 
@@ -6152,7 +6152,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SLPB", 0x00000000)
   Future<void> _ssdtMEM2Prebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-MEM2";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     final ssdt = Prebuilt.ssdtMEM2;
     writeSSDT(ssdtName, ssdt);
 
@@ -6203,7 +6203,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SLPB", 0x00000000)
   Future<void> _ssdtFixShutdownPrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-FixShutdown";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     final ssdt = Prebuilt.ssdtFixShutdown;
     if (!await writeSSDT(ssdtName, ssdt)) return;
     final acpi = {
@@ -6255,7 +6255,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SLPB", 0x00000000)
 
     Log('');
     final String ssdtName = "SSDT-FixShutdown";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
 
     String ssdt = """
   /* Powers down the USB controller which is needed for proper shutdown.
@@ -6462,7 +6462,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PFSH", 0x00000000)
   Future<void> _ssdtGPRWPrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-GPRW";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     String ssdt = Prebuilt.ssdtGPRW;
     writeSSDT(ssdtName, ssdt);
     final acpi = {
@@ -6510,7 +6510,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PFSH", 0x00000000)
   Future<void> _ssdtUPRWPrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-UPRW";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     String ssdt = Prebuilt.ssdtUPRW;
     writeSSDT(ssdtName, ssdt);
     final acpi = {
@@ -6612,7 +6612,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "GPI0", 0x00000000)
   Future<void> _ssdtGPI0Prebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-GPI0";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     String ssdt = Prebuilt.ssdtGPI0;
     writeSSDT(ssdtName, ssdt);
     final acpi = {
@@ -6683,7 +6683,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "GPI0", 0x00000000)
             table: table,
           );
           if (uid.isEmpty) {
-            Log("=> 未找到！跳过…");
+            Log("=> Not found!跳过…");
             continue;
           }
 
@@ -6694,7 +6694,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "GPI0", 0x00000000)
             Log("=> UID: $uid0");
             procList.add({"proc": proc[0], "uid": uid0});
           } catch (e) {
-            Log("=> 未找到！跳过…");
+            Log("=> Not found!跳过…");
           }
         }
 
@@ -6766,7 +6766,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
   Future<void> _ssdtCPURPrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-CPUR";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     String ssdt = Prebuilt.ssdtCPUR;
     writeSSDT(ssdtName, ssdt);
     final acpi = {
@@ -6827,7 +6827,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
   Future<void> _ssdtPLUGPrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-PLUG";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     String ssdt = Prebuilt.ssdtPLUG;
     writeSSDT(ssdtName, ssdt);
     final acpi = {
@@ -6843,7 +6843,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
   Future<void> _ssdtPLUGALTPrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-PLUG-ALT";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     String ssdt = Prebuilt.ssdtPLUGALT;
     writeSSDT(ssdtName, ssdt);
     final acpi = {
@@ -6860,7 +6860,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
   Future<void> _ssdtAWACPrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-AWAC";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     String ssdt = Prebuilt.ssdtAWAC;
     writeSSDT(ssdtName, ssdt);
     final acpi = {
@@ -6875,7 +6875,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
   Future<void> _ssdtPMCPrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-PMC";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     String ssdt = Prebuilt.ssdtPMC;
     writeSSDT(ssdtName, ssdt);
     final acpi = {
@@ -6890,7 +6890,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
   Future<void> _ssdtPNLFPrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-PNLF";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     String ssdt = Prebuilt.ssdtPNLF;
     writeSSDT(ssdtName, ssdt);
     final acpi = {
@@ -6905,7 +6905,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
   Future<void> _ssdtIMEIPrebuilt({String? fakeid}) async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-IMEI";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     Log("正在收集仿冒device-id方案…");
     String ssdt = Prebuilt.ssdtIMEIFakeId;
     if (fakeid?.toUpperCase() == '3A1E') {
@@ -6936,7 +6936,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
   Future<void> _ssdtALS0Prebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-ALS0";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     String ssdt = Prebuilt.ssdtALS0;
     writeSSDT(ssdtName, ssdt);
     final acpi = {
@@ -6951,7 +6951,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
   Future<void> _ssdtXOSIPrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-XOSI";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     String ssdt = Prebuilt.ssdtXOSI;
     final patches = [
       {
@@ -6972,7 +6972,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
   Future<void> _ssdtRHUBPrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-RHUB";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     String ssdt = Prebuilt.ssdtRHUB;
     writeSSDT(ssdtName, ssdt);
     final acpi = {
@@ -6986,7 +6986,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
   Future<void> _ssdtRTC0RANGEPrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-RTC0-RANGE";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     String ssdt = Prebuilt.ssdtRTC0RANGE;
     writeSSDT(ssdtName, ssdt);
     final acpi = {
@@ -7001,7 +7001,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
   Future<void> ssdtRMNE() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-RMNE";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     String ssdt = Prebuilt.ssdtRMNE;
     writeSSDT(ssdtName, ssdt);
     final acpi = {
@@ -11273,7 +11273,7 @@ $elseBranch
   Future<void> _ssdtSBUSMCHCPrebuilt() async {
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-SBUS-MCHC";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     String ssdt = Prebuilt.ssdtSBUSMCHC;
     writeSSDT(ssdtName, ssdt);
     final acpi = {
@@ -11334,7 +11334,7 @@ $elseBranch
       "=> 在 $tableName 中根据地址: 0x${adr?.toRadixString(16).toUpperCase().padLeft(8, '0')} 找到 $busPath ",
     );
     final String ssdtName = "SSDT-SBUS-MCHC";
-    Log("正在创建预编译 $ssdtName.dsl...");
+    Log("Generating precompiled $ssdtName.dsl...");
     String ssdt = """/*
  * SMBus compatibility table.
  * Original from: https://github.com/acidanthera/OpenCorePkg/blob/master/Docs/AcpiSamples/Source/SSDT-SBUS-MCHC.dsl
