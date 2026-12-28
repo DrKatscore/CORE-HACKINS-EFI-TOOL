@@ -59,7 +59,7 @@ class HardwarePlatformResolver {
       }
     }
 
-    throw UnsupportedError('无法根据 CPU 信息识别平台类型');
+    throw UnsupportedError('Unable to identify the platform type from CPU information');
   }
 
   PlatformType _resolvePlatformType(HardwareConfigBuildContext context) {
@@ -100,7 +100,7 @@ class HardwarePlatformResolver {
       if (PlatformCodeRegistry.contains(cpuType, platformType, optionCode)) {
         return optionCode;
       }
-      throw UnsupportedError('当前 CPU/平台类型不支持指定的平台代号: $optionCode');
+      throw UnsupportedError('The selected platform code is not supported for this CPU/platform type: $optionCode');
     }
 
     final code = _platformCodeFromCpu(context, cpuType, platformType) ??
@@ -111,7 +111,7 @@ class HardwarePlatformResolver {
       return code;
     }
 
-    throw UnsupportedError('无法根据 CPU、主板、核显确定平台代号');
+    throw UnsupportedError('Unable to determine the platform code from the CPU, motherboard and integrated graphics');
   }
 
   String? _platformCodeFromCpu(
