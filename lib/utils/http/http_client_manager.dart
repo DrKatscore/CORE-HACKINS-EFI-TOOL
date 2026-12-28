@@ -104,8 +104,8 @@ class HttpClientManager {
           .timeout(
             connectTimeout,
             onTimeout: () {
-              onError?.call('连接服务器超时');
-              throw TimeoutException('连接服务器超时');
+              onError?.call('Connection to server timed out');
+              throw TimeoutException('Connection to server timed out');
             },
           );
 
@@ -126,8 +126,8 @@ class HttpClientManager {
       final response = await request.close().timeout(
         responseTimeout,
         onTimeout: () {
-          onError?.call('读取响应超时');
-          throw TimeoutException('读取响应超时');
+          onError?.call('Response timed out');
+          throw TimeoutException('Response timed out');
         },
       );
 
