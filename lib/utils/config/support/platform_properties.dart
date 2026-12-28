@@ -1,6 +1,6 @@
 import 'package:rapidefi/utils/config/models/device_properties/device_property_item.dart';
 
-// 核显属性配置
+// Integrated graphics property configuration
 DevicePropertyItem _deviceProperty(
   String key,
   String dataType,
@@ -21,185 +21,185 @@ DevicePropertyItem get framebuffer_patch_enable => _deviceProperty(
       'framebuffer-patch-enable',
       'data',
       '01000000',
-      "启用核显帧缓冲（Framebuffer）补丁总开关",
+      "Enable the integrated graphics framebuffer patch",
     );
 DevicePropertyItem get framebuffer_unifiedmem_1536 => _deviceProperty(
       'framebuffer-unifiedmem',
       'data',
       '00000060',
-      "修改显存至1536M(1.5G显存,苹果官方默认值,适用于3代~10代英特尔核显平台)",
+      "Set graphics memory to 1536 MB (1.5 GB, Apple's default; for 3rd–10th generation Intel integrated graphics)",
     );
 DevicePropertyItem get framebuffer_unifiedmem_2048 => _deviceProperty(
       'framebuffer-unifiedmem',
       'data',
       '00000080',
-      "修改显存至2048M(2G显存,工具默认值,适用于3代~10代英特尔核显平台)",
+      "Set graphics memory to 2048 MB (2 GB, tool default; for 3rd–10th generation Intel integrated graphics)",
     );
 DevicePropertyItem get framebuffer_unifiedmem_3072 => _deviceProperty(
       'framebuffer-unifiedmem',
       'data',
       '000000C0',
-      "修改显存至3072M(3G显存,适用于3代~10代英特尔核显平台)",
+      "Set graphics memory to 3072 MB (3 GB; for 3rd–10th generation Intel integrated graphics)",
     );
 DevicePropertyItem get framebuffer_unifiedmem_4095 => _deviceProperty(
       'framebuffer-unifiedmem',
       'data',
       '0000F0FF',
-      "修改显存至4095M(4G显存,适用于3代~10代英特尔核显平台)",
+      "Set graphics memory to 4095 MB (4 GB; for 3rd–10th generation Intel integrated graphics)",
     );
 DevicePropertyItem get framebuffer_cursormem_1k => _deviceProperty(
       'framebuffer-cursormem',
       'data',
       '00009000',
-      "修复4代Haswell平台1080P高分屏花屏问题（比如高分屏花屏可能就是这个值不够大,这个补丁是Haswell核显专用补丁.建议1080P及以下屏幕使用此配置）",
+      "Fix display artifacts on 4th-generation Haswell systems at 1080p. This Haswell integrated-graphics patch is recommended for 1080p and lower-resolution displays.",
     );
 DevicePropertyItem get framebuffer_cursormem_2k4k => _deviceProperty(
       'framebuffer-cursormem',
       'data',
       '00000003',
-      "修复4代Haswell平台2K,4K等高分屏花屏问题（比如高分屏花屏可能就是这个值不够大,这个补丁是Haswell核显专用补丁.建议2K,4k屏幕使用此配置）",
+      "Fix display artifacts on 4th-generation Haswell systems at 2K/4K resolutions. This Haswell integrated-graphics patch is recommended for 2K and 4K displays.",
     );
 DevicePropertyItem get framebuffer_memorycount_2 => _deviceProperty(
       'framebuffer-memorycount',
       'data',
       '02000000',
-      "Ivy Bridge 高分屏候选补丁",
+      "Ivy Bridge high-resolution display patch (candidate)",
     );
 DevicePropertyItem get framebuffer_pipecount_2 => _deviceProperty(
       'framebuffer-pipecount',
       'data',
       '02000000',
-      "Ivy Bridge 高分屏候选补丁",
+      "Ivy Bridge high-resolution display patch (candidate)",
     );
 DevicePropertyItem get framebuffer_portcount_4 => _deviceProperty(
       'framebuffer-portcount',
       'data',
       '04000000',
-      "Ivy Bridge 高分屏候选补丁",
+      "Ivy Bridge high-resolution display patch (candidate)",
     );
 DevicePropertyItem get framebuffer_con0_enable => _deviceProperty(
       'framebuffer-con0-enable',
       'data',
       '01000000',
-      "启用 con0 接口补丁",
+      "Enable the con0 connector patch",
     );
 DevicePropertyItem get framebuffer_con1_enable => _deviceProperty(
       'framebuffer-con1-enable',
       'data',
       '01000000',
-      "启用 con1 接口补丁",
+      "Enable the con1 connector patch",
     );
 DevicePropertyItem get framebuffer_con2_enable => _deviceProperty(
       'framebuffer-con2-enable',
       'data',
       '01000000',
-      "启用 con2 接口补丁",
+      "Enable the con2 connector patch",
     );
 DevicePropertyItem get framebuffer_con3_enable => _deviceProperty(
       'framebuffer-con3-enable',
       'data',
       '01000000',
-      "启用 con3 接口补丁",
+      "Enable the con3 connector patch",
     );
 DevicePropertyItem get framebuffer_con1_alldata_ivy_high_res => _deviceProperty(
       'framebuffer-con1-alldata',
       'data',
       '020500000004000007040000030400000004000081000000040600000004000081000000',
-      "Ivy Bridge 高分屏候选接口补丁",
+      "Ivy Bridge high-resolution connector patch (candidate)",
     );
 DevicePropertyItem get framebuffer_aapl00_duallink => _deviceProperty(
       'AAPL00,DualLink',
       'data',
       '01000000',
-      "Sandy Bridge 笔记本高分屏(1600x900及以上分辨率)补丁",
+      "Sandy Bridge laptop high-resolution display patch (1600×900 and above)",
     );
 DevicePropertyItem get framebuffer_singlelink => _deviceProperty(
       'framebuffer-singlelink',
       'data',
       '01000000',
-      "Ironlake/Arrandale 笔记本可选补丁",
+      "Optional patch for Ironlake/Arrandale laptops",
     );
 DevicePropertyItem get framebuffer_enable_hdmi20 => _deviceProperty(
       'enable-hdmi20',
       'data',
       '01000000',
-      "修复HDMI 高分屏 60 fps方案 (在一些情况下,Intel 核显可能默认使用 HDMI 1.4 标准.启用该参数,强制启用 HDMI 2.0,以支持更高的分辨率和刷新率,比如支持4K@60HZ)",
+      "Fix HDMI high-resolution output at 60 fps. In some cases, Intel integrated graphics defaults to HDMI 1.4. This option forces HDMI 2.0 for higher resolutions and refresh rates, such as 4K at 60 Hz.",
     );
 DevicePropertyItem get framebuffer_hda_gfx => _deviceProperty(
       'hda-gfx',
       'string',
       'onboard-1',
-      "修复HDMI音频输出(通常只需要合适的alcid就行,这个参数某些时候可以修复HDMI音频正确输出问题)",
+      "Fix HDMI audio output. A suitable alcid is usually sufficient, but this option may help when HDMI audio does not work correctly.",
     );
 DevicePropertyItem get framebuffer_disable_hdmi_patches => _deviceProperty(
       'disable-hdmi-patches',
       'data',
       '01000000',
-      "禁用数字声音的DP到HDMI转换补丁(当DisplayPort接口通过转换器连接到HDMI接口时,确保HDMI连接的稳定性和可靠性)",
+      "Disable the digital-audio DP-to-HDMI conversion patch. Use when a DisplayPort connection is converted to HDMI and HDMI stability is affected.",
     );
 DevicePropertyItem get framebuffer_force_online => _deviceProperty(
       'force-online',
       'data',
       '01000000',
-      "在所有显示器上强制在线状态,对核显多屏输出有所帮助,某些时候可以避免睡眠唤醒后黑屏或开机需要插拔显示器线才能点亮屏幕等问题(Intel 6代及以上核显用于输出时默认启用)",
+      "Force all displays to remain online. May help multi-monitor integrated graphics output and prevent black screens after waking from sleep or requiring the display cable to be reconnected. Enabled by default for 6th-generation and newer Intel integrated graphics.",
     );
 DevicePropertyItem get framebuffer_rps_control => _deviceProperty(
       'rps-control',
       'data',
       '01000000',
-      "提升核显性能(例如:修复核显4K hevc编码,分辨率及fps达不到理想值问题)",
+      "Improve integrated graphics performance, for example, when 4K HEVC encoding, resolution or frame rate is below expectations.",
     );
 DevicePropertyItem get framebuffer_igfxfw => _deviceProperty(
       'igfxfw',
       'data',
       '02000000',
-      "启用核显完整固件加载,提高核显利用率,提升核显性能.添加此参数可能导致无法进系统，谨慎使用",
+      "Enable full integrated graphics firmware loading to improve GPU utilization and performance. This option may prevent the system from booting; use with caution.",
     );
 DevicePropertyItem get framebuffer_enable_hdmi_dividers_fix => _deviceProperty(
       'enable-hdmi-dividers-fix',
       'data',
       '01000000',
-      "修复第6代 Skylake 核显,第7代 Kaby Lake 核显以及第8代 Coffee Lake核显驱动在尝试点亮外接HDMI高分辨率显示器时造成的死循环问题(具体症状表现为插入 HDMI 线后,笔记本内屏变黑但有背光,系统无响应,并且外屏也无输出)",
+      "Fix a driver loop affecting 6th-generation Skylake, 7th-generation Kaby Lake and 8th-generation Coffee Lake integrated graphics when enabling an external high-resolution HDMI display. Symptoms include a black laptop screen with backlight, an unresponsive system and no external display output after connecting HDMI.",
     );
 DevicePropertyItem get framebuffer_enable_cdclk_frequency_fix =>
     _deviceProperty(
       'enable-cdclk-frequency-fix',
       'data',
       '01000000',
-      "修复10代 Ice Lake 平台上因 Core Display Clock (CDCLK) 频率过低而导致的内核崩溃问题",
+      "Fix kernel panics on 10th-generation Ice Lake systems caused by a Core Display Clock (CDCLK) frequency that is too low.",
     );
 DevicePropertyItem get framebuffer_enable_dvmt_calc_fix => _deviceProperty(
       'enable-dvmt-calc-fix',
       'data',
       '01000000',
-      "修复10代 Ice Lake 平台上因驱动错误地计算 DVMT 预分配内存大小而导致的内核崩溃问题",
+      "Fix kernel panics on 10th-generation Ice Lake systems caused by the driver incorrectly calculating pre-allocated DVMT memory.",
     );
 DevicePropertyItem get framebuffer_enable_backlight_smoother => _deviceProperty(
       'enable-backlight-smoother',
       'data',
       '01000000',
-      "调整亮度滑块(亮度滑块)设置,使其过度更平滑自然,以提升用户体验",
+      "Adjust brightness slider behavior for smoother, more natural transitions.",
     );
 DevicePropertyItem get framebuffer_enable_backlight_registers_alternative_fix =>
     _deviceProperty(
       'enable-backlight-registers-alternative-fix',
       'data',
       '01000000',
-      "修复在7代 Kaby Lake,8代, 9代Coffee Lake 平台上运行 macOS 13.4 或以上版本的笔记本开机持续3分钟暗屏问题",
+      "Fix a three-minute dim-screen issue at startup on 7th-generation Kaby Lake and 8th/9th-generation Coffee Lake laptops running macOS 13.4 or later.",
     );
 DevicePropertyItem get framebuffer_enable_backlight_registers_fix =>
     _deviceProperty(
       'enable-backlight-registers-fix',
       'data',
       '01000000',
-      "修复在7代 Kaby Lake,8代,9代 Coffee Lake平台上运行 macOS 13.3及以下版本版本的笔记本开机持续3分钟暗屏问题",
+      "Fix a three-minute dim-screen issue at startup on 7th-generation Kaby Lake and 8th/9th-generation Coffee Lake laptops running macOS 13.3 or earlier.",
     );
 DevicePropertyItem get framebuffer_enable_dbuf_early_optimizer =>
     _deviceProperty(
       'enable-dbuf-early-optimizer',
       'data',
       '01000000',
-      "修复10代 Ice Lake 平台上笔记本开机持续花屏7到15秒的问题",
+      "Fix 7–15 seconds of display artifacts during startup on 10th-generation Ice Lake laptops.",
     );
 DevicePropertyItem get framebuffer_enable_max_pixel_clock_override =>
     _deviceProperty(
@@ -212,20 +212,20 @@ DevicePropertyItem get framebuffer_aapl_GfxYTile => _deviceProperty(
       'AAPL,GfxYTile',
       'data',
       '01000000',
-      "用于修复核显毛刺效果或者闪屏问题(HD 530、HD P530 核显用于输出时默认启用)",
+      "Fix integrated graphics glitches or flickering. Enabled by default when HD 530 or HD P530 is used for display output.",
     );
 DevicePropertyItem get framebuffer_disable_external_gpu => _deviceProperty(
       'disable-external-gpu',
       'data',
       '01000000',
-      "禁用独显(通常双显卡笔记本独显无法驱动时,需要屏蔽独显)",
+      "Disable the discrete GPU (usually needed when the discrete GPU in a dual-GPU laptop is unsupported).",
     );
 DevicePropertyItem get framebuffer_enable_dpcd_max_link_rate_fix =>
     _deviceProperty(
       'enable-dpcd-max-link-rate-fix',
       'data',
       '01000000',
-      "修复笔记本(例如Dell XPS 15 9570 等高分屏笔记本)高分屏内屏返回错误的最大链路速率值的问题,导致在点亮内屏时直接崩溃的问题(高分屏笔记本建议勾选)",
+      "Fix incorrect maximum link-rate values reported by high-resolution laptop displays (e.g. Dell XPS 15 9570), which can cause a crash when enabling the internal display. Recommended for high-resolution laptops.",
     );
 DevicePropertyItem get framebuffer_aapl00_override_no_connect =>
     _deviceProperty(
@@ -312,13 +312,13 @@ List<DevicePropertyItem> get _enableHdmiCon0FixItems => [
         'framebuffer-con0-enable',
         'data',
         '01000000',
-        "启用con0 HDMI端口(需要搭配0号HDMI接口)",
+        "Enable the con0 HDMI port (requires HDMI connector 0).",
       ),
       _deviceProperty(
         'framebuffer-con0-type',
         'data',
         '00080000',
-        "0号HDMI接口,用于修复6~10代HDMI黑屏问题(需要启用con0 HDMI端口)",
+        "HDMI connector 0; fixes HDMI black-screen issues on 6th–10th generation systems (requires the con0 HDMI port).",
       ),
     ];
 
@@ -327,13 +327,13 @@ List<DevicePropertyItem> get _enableHdmiCon1FixItems => [
         'framebuffer-con1-enable',
         'data',
         '01000000',
-        "启用con1 HDMI端口(需要搭配1号HDMI接口)",
+        "Enable the con1 HDMI port (requires HDMI connector 1).",
       ),
       _deviceProperty(
         'framebuffer-con1-type',
         'data',
         '00080000',
-        "1号HDMI接口,用于修复6~10代HDMI黑屏问题(需要启用con1 HDMI端口)",
+        "HDMI connector 1; fixes HDMI black-screen issues on 6th–10th generation systems (requires the con1 HDMI port).",
       ),
     ];
 
@@ -342,13 +342,13 @@ List<DevicePropertyItem> get _enableHdmiCon2FixItems => [
         'framebuffer-con2-enable',
         'data',
         '01000000',
-        "启用con2 HDMI端口(需要搭配2号HDMI接口)",
+        "Enable the con2 HDMI port (requires HDMI connector 2).",
       ),
       _deviceProperty(
         'framebuffer-con2-type',
         'data',
         '00080000',
-        "2号HDMI接口,用于修复6~10代HDMI黑屏问题(需要启用con2 HDMI端口)",
+        "HDMI connector 2; fixes HDMI black-screen issues on 6th–10th generation systems (requires the con2 HDMI port).",
       ),
     ];
 
@@ -380,14 +380,14 @@ class IgpuDevicePropertyOption {
   int get hashCode => id.hashCode;
 }
 
-const igpuCategoryMemory = '显存/DVMT 参数';
-const igpuCategoryHaswell = '4代 Haswell 专用参数';
-const igpuCategoryIvyBridge = '3代 Ivy Bridge 高分屏候选补丁';
-const igpuCategorySandyBridge = '2代 Sandy Bridge 高分屏候选补丁';
-const igpuCategoryArrandale = '1代 Arrandale 笔记本候选补丁';
-const igpuCategoryHdmi = 'HDMI/接口修复';
-const igpuCategoryIceLake = '10代 Ice Lake 修复';
-const igpuCategoryCommon = '通用修复';
+const igpuCategoryMemory = 'Graphics Memory / DVMT';
+const igpuCategoryHaswell = '4th-Generation Haswell Options';
+const igpuCategoryIvyBridge = '3代 Ivy Bridge high-resolution display patch (candidate)';
+const igpuCategorySandyBridge = '2nd-Generation Sandy Bridge High-Resolution Patches';
+const igpuCategoryArrandale = '1st-Generation Arrandale Laptop Patches';
+const igpuCategoryHdmi = 'HDMI / Connector Fixes';
+const igpuCategoryIceLake = '10th-Generation Ice Lake Fixes';
+const igpuCategoryCommon = 'General Fixes';
 
 IgpuDevicePropertyOption _option({
   required String id,
@@ -424,7 +424,7 @@ List<IgpuDevicePropertyOption> selectableIGPUDevicePropertyOptions() {
     ),
     _option(
       id: 'stolenmem_30m',
-      title: '修改stolen memory至30M（适用于部分2.5K～3K高分屏设备.BIOS如果更改了DVMT参数,可以去掉此参数）',
+      title: 'Set stolen memory to 30 MB (for some 2.5K–3K high-resolution displays. If DVMT was changed in BIOS, this option can be omitted).',
       category: igpuCategoryMemory,
       exclusiveGroup: 'dvmt',
       items: [framebuffer_stolenmem_30m],
@@ -480,7 +480,7 @@ List<IgpuDevicePropertyOption> selectableIGPUDevicePropertyOptions() {
     ),
     _option(
       id: 'ivy_bridge_high_res',
-      title: 'Ivy Bridge 笔记本高分屏(1600x900及以上分辨率)补丁',
+      title: 'Ivy Bridge laptop high-resolution display patch (1600×900 and above)',
       category: igpuCategoryIvyBridge,
       items: [
         framebuffer_memorycount_2,
@@ -505,7 +505,7 @@ List<IgpuDevicePropertyOption> selectableIGPUDevicePropertyOptions() {
     ),
     _option(
       id: 'hdmi_con0_type',
-      title: '启用 con0 接口HDMI类型修正补丁,用于修复6~10代HDMI黑屏,紫屏,音频问题',
+      title: 'Enable the con0 HDMI connector-type fix for black screens, purple screens and audio issues on 6th–10th generation systems.',
       category: igpuCategoryHdmi,
       multiSelectGroup: 'hdmi_type_patch',
       mutexGroup: 'hdmi_connector_mode',
@@ -513,7 +513,7 @@ List<IgpuDevicePropertyOption> selectableIGPUDevicePropertyOptions() {
     ),
     _option(
       id: 'hdmi_con1_type',
-      title: '启用 con1 接口HDMI类型修正补丁,用于修复6~10代HDMI黑屏,紫屏,音频问题',
+      title: 'Enable the con1 HDMI connector-type fix for black screens, purple screens and audio issues on 6th–10th generation systems.',
       category: igpuCategoryHdmi,
       multiSelectGroup: 'hdmi_type_patch',
       mutexGroup: 'hdmi_connector_mode',
@@ -521,7 +521,7 @@ List<IgpuDevicePropertyOption> selectableIGPUDevicePropertyOptions() {
     ),
     _option(
       id: 'hdmi_con2_type',
-      title: '启用 con2 接口HDMI类型修正补丁,用于修复6~10代HDMI黑屏,紫屏,音频问题',
+      title: 'Enable the con2 HDMI connector-type fix for black screens, purple screens and audio issues on 6th–10th generation systems.',
       category: igpuCategoryHdmi,
       multiSelectGroup: 'hdmi_type_patch',
       mutexGroup: 'hdmi_connector_mode',
