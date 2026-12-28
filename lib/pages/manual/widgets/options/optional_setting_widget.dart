@@ -59,15 +59,15 @@ class _OptionalSettingWidgetState extends State<OptionalSettingWidget>
   void initState() {
     super.initState();
     tabName = [
-      "品牌",
-      "特殊主板",
-      "SIP设置",
-      "CPU改名",
-      "OpenCore引导UI缩放设置",
-      "ACPI配置",
-      "Booter配置",
-      "Kernel配置",
-      "UEFI配置"
+      "Brand",
+      "Special Motherboards",
+      "SIP Settings",
+      "CPU Name",
+      "OpenCore Boot UI Scaling",
+      "ACPI Configuration",
+      "Booter Configuration",
+      "Kernel Configuration",
+      "UEFI Configuration"
     ];
     _tabController = TabController(vsync: this, length: tabName.length);
   }
@@ -184,8 +184,8 @@ class _OptionalSettingWidgetState extends State<OptionalSettingWidget>
     final pages = _buildPages();
 
     return TabbedTitleCard(
-      title: "可选项设置:",
-      subTitle: "(通常保持默认即可,除非有特殊需求时才需要修改)",
+      title: "Optional Settings:",
+      subTitle: "(Keep the defaults unless you have a specific reason to change them)",
       initiallyExpanded: false,
       controller: _tabController,
       tabs: tabName.map((name) => Tab(text: name)).toList(),
