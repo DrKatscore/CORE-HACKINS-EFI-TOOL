@@ -3002,7 +3002,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SsdtEC", 0x00001000)
   Future<void> _ssdtUSBX({Map<String, String>? usbxProps}) async {
     if (!await ensureDSDT()) return;
     if (usbxProps == null || usbxProps.isEmpty) {
-      Log.warning("USBX属性补丁不能为空! 已终止操作!");
+      Log.warning("USBX property patches cannot be empty. Operation aborted!");
       return;
     }
 
@@ -3081,7 +3081,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SsdtUsbx", 0x00001000)
   /// SSDT-PLUG
   Future<void> _ssdtPLUG({bool alderlakeOrLater = false}) async {
     if (!await ensureDSDT()) return;
-    Log("正在确定 CPU 命名方案…");
+    Log("Determining the CPU naming method…");
     for (var tableName in sortedNicely(d.acpiTables.keys.toList())) {
       var ssdtName = "SSDT-PLUG";
       var table = d.acpiTables[tableName];
@@ -3092,7 +3092,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SsdtUsbx", 0x00001000)
         continue;
       }
 
-      Log("正在检查 $tableName…");
+      Log("Checking $tableName…");
 
       dynamic cpuName;
       try {
@@ -3102,7 +3102,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SsdtUsbx", 0x00001000)
       }
 
       if (cpuName != null && cpuName.isNotEmpty) {
-        Log("=> 已找到 Processor 处理器：$cpuName");
+        Log("=> Found Processor: $cpuName");
 
         Log("正在创建 $ssdtName.dsl...");
 
@@ -3157,22 +3157,22 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CpuPlug", 0x00003000)
       } else {
         // 如果没有找到处理器对象，继续检查 ACPI0007 设备
         ssdtName += "-ALT";
-        Log("=> 未找到任何 Processor 对象…");
+        Log("=> No Processor objects found…");
 
         var procs = d.getDevicePathsWithHid(hid: "ACPI0007", table: table);
         if (procs.isEmpty) {
-          Log("=> 未找到 ACPI0007 设备…");
+          Log("=> No ACPI0007 devices found…");
           continue;
         }
 
-        Log("=> 已找到 ${procs.length} 个 ACPI0007 设备");
+        Log("=> Found ${procs.length} ACPI0007 device(s)");
 
         var parent = procs[0][0].split(".")[0];
-        Log("=> 在 $parent 找到父设备，正在处理…");
+        Log("=> Found parent device $parent. Processing…");
 
         var procList = <Map<String, String>>[];
         for (var proc in procs) {
-          Log("=> 正在检查 ${proc[0].split('.').last}…");
+          Log("=> Checking ${proc[0].split('.').last}…");
 
           var uid = d.getPathOfType(
             objType: "Name",
@@ -3199,7 +3199,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CpuPlug", 0x00003000)
           continue;
         }
 
-        Log("正在处理 ${procList.length} 个有效的处理器设备…");
+        Log("Processing ${procList.length} valid processor device(s)…");
 
         var ssdt =
             """
@@ -3281,7 +3281,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CpuPlugA", 0x00003000)
       }
     }
 
-    Log.warning("未找到有效的处理器设备！");
+    Log.warning("No valid processor devices found!");
   }
 
   Future<void> ssdtPMC({bool prebuilt = false}) async =>
@@ -3294,7 +3294,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CpuPlugA", 0x00003000)
     /// 获取 LPC 设备名称
     String? lpcName = getLpcName();
     if (lpcName == null) {
-      Log("获取LPC Name失败...");
+      Log("Failed to retrieve the LPC name...");
       return;
     }
     final String ssdtName = "SSDT-PMC";
@@ -3365,12 +3365,12 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PMCR", 0x00001000)
 
     /// 确定是否需要仿冒 RTC
     if (!(rtcDict["valid"] as bool)) {
-      Log("=> 需要仿冒 RTC!");
+      Log("=> RTC emulation is required!");
       lpcName = getLpcName();
       if (lpcName == null) return;
     } else {
       /// 检查 RTC 是否有 _CRS 并验证其范围
-      Log("=> 正在检查 _CRS…");
+      Log("=> Checking _CRS…");
       var rtcCrs = d.getMethodPaths(obj: rtcDict["device"][0] + "._CRS");
       if (rtcCrs.isEmpty) {
         rtcCrs = d.getNamePaths(obj: rtcDict["device"][0] + "._CRS");
@@ -3380,7 +3380,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PMCR", 0x00001000)
         rtcCrsType = rtcCrs[0].last == "Method" ? "MethodObj" : "BuffObj";
 
         if (rtcCrsType.toLowerCase() == "buffobj") {
-          Log("=> _CRS 是一个缓冲区, 正在检查 RTC 范围…");
+          Log("=> _CRS is a buffer. Checking the RTC range…");
           int? lastAdr, lastLen, lastInd;
           var crsScope = d.getScope(startingIndex: rtcCrs[0][1]);
           // 清理 crsScope 范围 - 去除混乱部分
@@ -3440,7 +3440,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PMCR", 0x00001000)
                         );
                       }
                     } catch (e) {
-                      Log("=> 无法调整值, 无法验证 RTC 范围.");
+                      Log("=> Unable to adjust the value; cannot validate the RTC range.");
                       rtcRangeNeeded = false;
                       break;
                     }
@@ -3453,7 +3453,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PMCR", 0x00001000)
                 lastInd = currInd;
               } catch (e) {
                 // 处理值错误
-                Log("=> 收集值失败, 无法验证 RTC 范围.");
+                Log("=> Failed to collect values; cannot validate the RTC range.");
                 rtcRangeNeeded = false;
                 break;
               }
@@ -3462,15 +3462,15 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PMCR", 0x00001000)
             crsLines.add(line);
           }
         } else {
-          Log("=> _CRS 是一个方法, 无法验证 RTC 范围!");
+          Log("=> _CRS is a method; the RTC range cannot be validated!");
         }
         if (rtcRangeNeeded) {
           // 需要生成一个将 _CRS 重命名为 XCRS 的补丁
-          Log("=> 正在生成 _CRS 到 XCRS 的重命名…");
+          Log("=> Generating the _CRS-to-XCRS rename…");
 
           // 获取 _CRS 的索引
           var crsIndex = d.findNextHex(index: rtcCrs[0][1]).$2;
-          Log("=> 在索引 $crsIndex 处找到");
+          Log("=> Found at index $crsIndex");
 
           // 定义十六进制字符串
           var crsHex = "5F435253"; // _CRS
@@ -3493,7 +3493,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PMCR", 0x00001000)
           rtcDict["crs"] = true;
         }
       } else {
-        Log("=>  未找到");
+        Log("=> Not found");
       }
     }
 
@@ -3502,7 +3502,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PMCR", 0x00001000)
         !(rtcDict["has_var"] as bool) &&
         rtcDict["sta"].isEmpty &&
         !rtcRangeNeeded) {
-      Log.warning("=> 已找到有效的 PNP0B00 (RTC) 设备并通过验证,无需补丁及SSDT!已终止操作！");
+      Log.warning("=> A valid PNP0B00 (RTC) device was found and verified. No patch or SSDT is required. Operation aborted!");
       return;
     }
 
@@ -3698,7 +3698,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PMCR", 0x00001000)
 
     /// 验证是否需要 SSDT
     if (!(awacDict["valid"] as bool)) {
-      Log.warning("=> 未找到 ACPI000E (AWAC) 设备,无需补丁及SSDT!已终止操作!");
+      Log.warning("=> No ACPI000E (AWAC) device found. No patch or SSDT is required. Operation aborted!");
       return;
     }
 
@@ -3815,16 +3815,16 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PMCR", 0x00001000)
   /// SSDT-RHUB
   Future<void> _ssdtRHUB() async {
     if (!await ensureDSDT()) return;
-    Log('正在收集 RHUB/HUBN/URTH 设备...');
+    Log('Collecting RHUB/HUBN/URTH devices...');
     var rHubs = d.getDevicePaths(obj: 'RHUB');
     var hHubs = d.getDevicePaths(obj: 'HUBN');
     var uHubs = d.getDevicePaths(obj: 'URTH');
     var hubs = rHubs + hHubs + uHubs;
     if (hubs.isEmpty) {
-      Log.warning('=> 未找到任何设备！已终止操作！');
+      Log.warning('=> No devices found. Operation aborted!');
       return;
     }
-    Log('=> 找到 ${hubs.length} 个设备');
+    Log('=> Found ${hubs.length} device(s)');
     List<Map<String, dynamic>> patches = [];
     var tasks = [];
     List<String> usedNames = [];
@@ -3841,7 +3841,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PMCR", 0x00001000)
           : "";
 
       if (illegalNames.contains(name) || usedNames.contains(name)) {
-        Log("=>  需要重命名!");
+        Log("=> Rename required!");
         task["device"] = task["device"]
             .split('.')
             .sublist(0, task["device"].split('.').length - 1)
@@ -3879,11 +3879,11 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PMCR", 0x00001000)
       }
 
       final staMethod = d.getMethodPaths(obj: "${task["device"]}._STA");
-      Log("=>  检查 ${task["device"].split('.').last}: 是否存在 _STA 方法");
+      Log("=>  Checking ${task["device"].split('.').last}: whether the _STA method exists");
       if (staMethod.isNotEmpty) {
         final staIndex = d.findNextHex(index: staMethod[0][1]).$2;
-        Log("=>  在索引 $staIndex 找到 _STA 方法!");
-        Log("=>  生成 _STA 到 XSTA 的补丁");
+        Log("=>  Found the _STA method at index $staIndex!");
+        Log("=>  Generating the _STA-to-XSTA patch");
 
         const staHex = "5F535441";
         const xstaHex = "58535441";
@@ -3904,7 +3904,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PMCR", 0x00001000)
           "Replace": padl + xstaHex + padr,
         });
       } else {
-        Log("=>  未找到 _STA 方法!");
+        Log("=> Not found _STA 方法!");
       }
 
       final scopeAdr = d.getNamePaths(obj: "${task["device"]}._ADR");
@@ -4031,16 +4031,16 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "UsbRHUB", 0x00001000)
   }) {
     Log("");
     if (unmatched != null && unmatched.isNotEmpty) {
-      Log.warning("未找到以下路径的匹配项：");
+      Log.warning("No matching entries found for the following paths:");
       for (var path in unmatched..sort()) {
         Log("=> $path");
       }
     } else {
-      Log.warning("未找到任何匹配项！");
+      Log.warning("No matching entries found!");
     }
 
     if (pciRootPaths != null && pciRootPaths.isNotEmpty) {
-      Log.warning("注意,设备路径必须以以下 PciRoot() 开头，才能与当前 ACPI 表匹配：");
+      Log.warning("Note: Device paths must begin with one of the following PciRoot() paths to match the current ACPI tables:");
       for (var item
           in pciRootPaths
             ..sort((a, b) => (a['path'] ?? a).compareTo(b['path'] ?? b))) {
@@ -4053,8 +4053,8 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "UsbRHUB", 0x00001000)
   /// [addrOverflow] 存在地址溢出的设备路径列表
   void debugPrintAddressOverflow(List<String> addrOverflow) {
     Log("");
-    Log("=> 设备路径中存在 _ADR 地址溢出！");
-    Log("=> 以下设备可能需要调整桥接才能正常工作：");
+    Log("=> The device path contains an _ADR address overflow!");
+    Log("=> The following devices may require bridge adjustments to work correctly:");
     for (var d in (addrOverflow.toSet().toList()..sort())) {
       Log("=> $d");
     }
@@ -4073,30 +4073,30 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "UsbRHUB", 0x00001000)
   /// [pciBridges] PCI 桥接设备列表
   Future<void> ssdtPCIBridge({List<String>? pciBridges}) async {
     if (!await ensureDSDT()) return;
-    Log("正在收集 PCI 桥接设备…");
+    Log("Collecting PCI bridge devices…");
     if (pciBridges == null || pciBridges.isEmpty) {
-      Log("PCI 桥接设备为空！已经终止操作！");
+      Log("PCI bridge device list is empty. Operation aborted!");
       return;
     }
-    Log("正在构建桥接设备…");
+    Log("Building bridge devices…");
     var pathDict = getDevicePath(inputPaths: pciBridges);
     if (pathDict.isEmpty) {
-      Log("PCI 桥接设备为空！跳过…");
+      Log("PCI bridge device list is empty. Skipping…");
       return;
     }
     final (deviceDict, pciRootPaths) = getDevicePaths();
     final matches = <(String, (String, Map<String, dynamic>, bool, int))>[];
     List<String> unmatched = [];
-    Log("正在匹配设备路径…");
+    Log("Matching device paths…");
     for (final p in pathDict.keys.toList()..sort()) {
       Log("=> $p");
       final match = getLongestMatch(deviceDict, p);
       if (match == null) {
-        Log("未找到匹配项!");
+        Log("No matching entry found!");
         unmatched.add(p);
       } else {
         if (match.$3) {
-          Log("=> 匹配到 ${match.$1}, 无需桥接");
+          Log("=> Matched ${match.$1}; no bridge is required");
         } else {
           final b = '/'.allMatches(p.substring(match.$4 + 1)).length + 1;
           Log(
@@ -4109,7 +4109,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "UsbRHUB", 0x00001000)
 
     if (matches.isEmpty) {
       debugPrintUnmatched(unmatched: unmatched, pciRootPaths: pciRootPaths);
-      Log("未找到匹配项!\n");
+      Log("No matching entry found!\n");
       return;
     }
 
@@ -4133,11 +4133,11 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "UsbRHUB", 0x00001000)
       if (addrOverflow.isNotEmpty) {
         debugPrintAddressOverflow(addrOverflow);
       }
-      Log("无需桥接!\n");
+      Log("No bridge is required!\n");
       return;
     }
 
-    Log("正在解析桥接设备…");
+    Log("Parsing bridge devices…");
     final bridgeMatch = <String, String>{};
     final bridgeList = <String>[];
     final failedBridges = <String>[];
@@ -4150,7 +4150,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "UsbRHUB", 0x00001000)
       Log("=> $remain");
       final bridges = getBridgeDevices(remain);
       if (bridges.isEmpty) {
-        Log("=> 无法解析!");
+        Log("=> Unable to parse!");
         failedBridges.add(testPath);
       } else {
         var path = match.$1;
@@ -4179,7 +4179,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "UsbRHUB", 0x00001000)
       if (addrOverflow.isNotEmpty) {
         debugPrintAddressOverflow(addrOverflow);
       }
-      Log("解析桥接设备时出错!\n");
+      Log("Error while parsing bridge devices!\n");
       return;
     }
     final String ssdtName = "SSDT-Bridge";
@@ -4325,7 +4325,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PCIBRG", 0x00000000)
     final String ssdtName = "SSDT-ALS0";
     for (var tableName in sortedTables) {
       var table = d.acpiTables[tableName];
-      Log("正在检查 $tableName…");
+      Log("Checking $tableName…");
       // 尝试在当前表格中查找任何环境光传感器设备
       var als = d.getDevicePathsWithHid(hid: "ACPI0008", table: table);
       if (als.isNotEmpty) {
@@ -5157,7 +5157,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
     var sortedTables = sortedNicely(d.acpiTables.keys.toList());
     for (var tableName in sortedTables) {
       var table = d.acpiTables[tableName];
-      Log("正在检查 $tableName…");
+      Log("Checking $tableName…");
       if (methodPath.isEmpty) {
         // 查找是否存在 DTGP 方法
         Log("正在检查是否存在 DTGP 方法...");
@@ -5201,7 +5201,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
     var sortedTables = sortedNicely(d.acpiTables.keys.toList());
     for (var tableName in sortedTables) {
       var table = d.acpiTables[tableName];
-      Log("正在检查 $tableName…");
+      Log("Checking $tableName…");
 
       /// 根据设备ID: PNP0200 查找 DMA 设备
       Log("正在查找 DMA (PNP0200) 设备...");
@@ -5365,7 +5365,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
     var sortedTables = sortedNicely(d.acpiTables.keys.toList());
     for (var tableName in sortedTables) {
       var table = d.acpiTables[tableName];
-      Log("正在检查 $tableName…");
+      Log("Checking $tableName…");
       if (needsPts && pts.isEmpty) {
         Log("正在检查是否存在 _PTS 方法...");
         pts = d.getMethodInfo(obj: "_PTS", table: table);
@@ -5518,7 +5518,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
     var sortedTables = sortedNicely(d.acpiTables.keys.toList());
     for (var tableName in sortedTables) {
       var table = d.acpiTables[tableName];
-      Log("正在检查 $tableName…");
+      Log("Checking $tableName…");
       if (sstPath.isEmpty) {
         Log("正在检查是否存在 _SST 方法...");
         final sst = d.getMethodPaths(obj: "_SST", table: table);
@@ -5580,7 +5580,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
     var sortedTables = sortedNicely(d.acpiTables.keys.toList());
     for (var tableName in sortedTables) {
       var table = d.acpiTables[tableName];
-      Log("正在检查 $tableName…");
+      Log("Checking $tableName…");
       if (devicePath.isEmpty) {
         Log("正在检查是否存在 PNP0C0D 设备...");
         final device = d.getDevicePathsWithHid(hid: "PNP0C0D", table: table);
@@ -5642,7 +5642,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
     var sortedTables = sortedNicely(d.acpiTables.keys.toList());
     for (var tableName in sortedTables) {
       var table = d.acpiTables[tableName];
-      Log("正在检查 $tableName…");
+      Log("Checking $tableName…");
       for (final systemState in systemStatesCheck) {
         if (systemStatesFound.contains(systemState)) continue;
         Log("正在检查是否存在 $systemState...");
@@ -5736,7 +5736,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
     var sortedTables = sortedNicely(d.acpiTables.keys.toList());
     for (var tableName in sortedTables) {
       var table = d.acpiTables[tableName];
-      Log("正在检查 $tableName…");
+      Log("Checking $tableName…");
       final nameS3 = d.getNamePaths(obj: "_S3", table: table);
       final methodS3 = d.getMethodPaths(obj: "_S3", table: table);
       // 大多数都是 Name _S3
@@ -5838,7 +5838,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
     var sortedTables = sortedNicely(d.acpiTables.keys.toList());
     for (var tableName in sortedTables) {
       var table = d.acpiTables[tableName];
-      Log("正在检查 $tableName…");
+      Log("Checking $tableName…");
       if (devicePath.isEmpty) {
         /// 根据设备ID: PNP0C0D 查找 LID 设备
         Log("正在查找 LID (PNP0C0D) 设备...");
@@ -6003,7 +6003,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "LID", 0x00000000)
     var sortedTables = sortedNicely(d.acpiTables.keys.toList());
     for (var tableName in sortedTables) {
       var table = d.acpiTables[tableName];
-      Log("正在检查 $tableName…");
+      Log("Checking $tableName…");
       if (devicePath.isEmpty) {
         /// 根据设备ID: PNP0C0C 查找 PWRB 设备
         Log("正在查找 PWRB (PNP0C0C) 设备...");
@@ -6050,7 +6050,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "LID", 0x00000000)
     var sortedTables = sortedNicely(d.acpiTables.keys.toList());
     for (var tableName in sortedTables) {
       var table = d.acpiTables[tableName];
-      Log("正在检查 $tableName…");
+      Log("Checking $tableName…");
       if (devicePath.isEmpty) {
         /// 根据设备ID: PNP0C0E 查找 SLPB 设备
         Log("正在查找 SLPB (PNP0C0E) 设备...");
@@ -6173,7 +6173,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SLPB", 0x00000000)
     var sortedTables = sortedNicely(d.acpiTables.keys.toList());
     for (var tableName in sortedTables) {
       var table = d.acpiTables[tableName];
-      Log("正在检查 $tableName…");
+      Log("Checking $tableName…");
       if (devicePath.isEmpty) {
         Log("正在查找 PNP0C01 设备...");
         final device = d.getDevicePathsWithHid(hid: "PNP0C01", table: table);
@@ -6630,7 +6630,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "GPI0", 0x00000000)
   /// SSDT-CPUR for AMD Ryzen
   Future<void> _ssdtCPUR() async {
     if (!await ensureDSDT()) return;
-    Log("正在确定 CPU 命名方案…");
+    Log("Determining the CPU naming method…");
     bool found = false;
     for (var tableName in sortedNicely(d.acpiTables.keys.toList())) {
       var ssdtName = "SSDT-CPUR";
@@ -6642,7 +6642,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "GPI0", 0x00000000)
         continue;
       }
 
-      Log("正在检查 $tableName…");
+      Log("Checking $tableName…");
 
       List<List<dynamic>>? cpuName;
       try {
@@ -6652,30 +6652,30 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "GPI0", 0x00000000)
       }
 
       if (cpuName != null && cpuName.isNotEmpty) {
-        Log("=> 已找到 Processor 处理器：$cpuName");
-        Log.warning("=> 当前Processor处理器命名方案符合CPU命名规范!无需此SSDT!已终止操作!");
+        Log("=> Found Processor: $cpuName");
+        Log.warning("=> The current Processor naming method follows CPU naming conventions. This SSDT is not required. Operation aborted!");
         return;
       } else {
         // 如果没有找到处理器对象，继续检查 ACPI0007 设备
-        Log("=> 未找到任何 Processor 对象…");
+        Log("=> No Processor objects found…");
         var procs = d.getDevicePathsWithHid(hid: "ACPI0007", table: table);
         if (procs.isEmpty) {
-          Log("=> 未找到 ACPI0007 设备…");
+          Log("=> No ACPI0007 devices found…");
           continue;
         }
 
-        Log("=> 已找到 ${procs.length} 个 ACPI0007 设备");
+        Log("=> Found ${procs.length} ACPI0007 device(s)");
         found = true;
         // 分析 procs[0][0].split(".") 分割后判断是否存在PLTF设备
         if (!procs[0][0].split(".").contains("PLTF")) {
-          Log.warning("=> 不存在 PLTF 设备,当前Intel平台不需要此SSDT!已终止操作…");
+          Log.warning("=> No PLTF device exists. This SSDT is not required for the current Intel platform. Operation aborted…");
           return;
         }
         var parent = procs[0][0].split(".")[0];
-        Log("=> 在 $parent 找到父设备，正在处理…");
+        Log("=> Found parent device $parent. Processing…");
         var procList = <Map<String, String>>[];
         for (var proc in procs) {
-          Log("=> 正在检查 ${proc[0].split('.').last}…");
+          Log("=> Checking ${proc[0].split('.').last}…");
 
           var uid = d.getPathOfType(
             objType: "Name",
@@ -6702,7 +6702,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "GPI0", 0x00000000)
           continue;
         }
 
-        Log("正在处理 ${procList.length} 个有效的处理器设备…");
+        Log("Processing ${procList.length} valid processor device(s)…");
 
         var ssdt = """
 DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
