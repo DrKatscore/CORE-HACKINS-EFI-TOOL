@@ -38,7 +38,7 @@ class _USBWiFiState extends State<USBWiFi> {
                   LinkButtonItem(
                     url:
                         'https://github.com/chris1111/Wireless-USB-Big-Sur-Adapter',
-                    buttonText: 'Visit chris1111's repository',
+                    buttonText: "Visit chris1111's repository",
                     icon: FluentIcons.open_source,
                   ),
                 ],
