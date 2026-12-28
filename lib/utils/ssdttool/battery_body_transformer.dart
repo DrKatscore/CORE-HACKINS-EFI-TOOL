@@ -154,7 +154,7 @@ class BatteryBodyTransformer {
         writes = true;
         final source = match.group(3)!.trim();
         logs.add(
-          '=> ${_regionSpace(field)}寄存器写入：${match.group(2)!.trim()} = $source',
+          '=> ${_regionSpace(field)} register write: ${match.group(2)!.trim()} = $source',
         );
         return '${match.group(1)}${_writeExpression(field, source)}';
       });
@@ -199,7 +199,7 @@ class BatteryBodyTransformer {
         output = output.replaceAllMapped(assignment, (match) {
           reads = true;
           logs.add(
-            '=> 电池字符串读取：$methodName[$slot] <- $name (${_bitLength(field) ~/ 8} 字节 ASCIIZ)',
+            '=> Battery string read: $methodName[$slot] <- $name (${_bitLength(field) ~/ 8} bytes, ASCIIZ)',
           );
           return '${match.group(1)}${_stringReadExpression(field)}';
         });
@@ -215,7 +215,7 @@ class BatteryBodyTransformer {
         );
         output = output.replaceAllMapped(assignment, (match) {
           reads = true;
-          logs.add('=> 电池字符串读取：$methodName[$slot] <- Buffer $buffer');
+          logs.add('=> Battery string read: $methodName[$slot] <- Buffer $buffer');
           return '${match.group(1)}ToString ($buffer, SizeOf ($buffer))';
         });
       }
@@ -241,7 +241,7 @@ class BatteryBodyTransformer {
         output = output.replaceAllMapped(assignment, (match) {
           reads = true;
           logs.add(
-            '=> ${_regionSpace(field)}缓冲区读取：$buffer <- $name (${_bitLength(field) ~/ 8} 字节)',
+            '=> ${_regionSpace(field)} buffer read: $buffer <- $name (${_bitLength(field) ~/ 8} bytes)',
           );
           return '${match.group(1)}${_bufferReadExpression(field)}';
         });
@@ -273,14 +273,14 @@ class BatteryBodyTransformer {
             body: output,
             valid: false,
             error:
-                '字段 $name 为非字节对齐的 ${_bitLength(field)} 位 Buffer，无法安全执行 RECB。',
+                'Field $name is a non-byte-aligned ${_bitLength(field)}-bit buffer; RECB cannot be applied safely.',
             logs: logs,
           );
         }
         reads = true;
         output = output.replaceAll(reference, _bufferReadExpression(field));
         logs.add(
-          '=> ${_regionSpace(field)}宽Buffer读取：$name (${_bitLength(field) ~/ 8} 字节，不执行 B2IN)',
+          '=> ${_regionSpace(field)} wide-buffer read: $name (${_bitLength(field) ~/ 8} bytes; B2IN is not applied)',
         );
       } else {
         reads = true;
@@ -433,7 +433,7 @@ class BatteryBodyTransformer {
         from = close + 1;
         continue;
       }
-      logs.add('=> ${_regionSpace(target)}寄存器写入：$targetText = $source');
+      logs.add('=> ${_regionSpace(target)} register write: $targetText = $source');
       final replacement = _writeExpression(target, source);
       output = output.replaceRange(start, close + 1, replacement);
       replaced = true;
