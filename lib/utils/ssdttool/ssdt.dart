@@ -38,7 +38,7 @@ class SSDT {
   };
 
   final String legacyWarning =
-      '注意:旧版iasl-legacy仅支持macOS 10.6及更早版本，目前主流系统使用可能存在兼容性问题,谨慎使用!!!\n';
+      'Warning: The legacy iasl-legacy version supports only macOS 10.6 and earlier. It may have compatibility issues on modern systems. Use with caution.\n';
 
   AcpiConfig config;
 
@@ -204,7 +204,7 @@ class SSDT {
   /// [skipEc] 是否跳过 EC 设备
   /// [skipCommonNames] 是否跳过常见名称
   String? getLpcName({bool skipEc = false, bool skipCommonNames = false}) {
-    Log("正在定位 LPC(B)/SBRG…");
+    Log("Locating LPC(B)/SBRG…");
 
     for (final tableName in sortedNicely(d.acpiTables.keys.toList())) {
       final table = d.acpiTables[tableName]!;
@@ -217,7 +217,7 @@ class SSDT {
               .split(".")
               .sublist(0, ecList[0][0].split(".").length - 1)
               .join(".");
-          Log("=> 在 $tableName 中找到 $lpcName");
+          Log("=> Found $lpcName in $tableName");
           return lpcName;
         }
       }
@@ -228,7 +228,7 @@ class SSDT {
           final paths = d.getDevicePaths(obj: name, table: table);
           if (paths.isNotEmpty && paths[0].isNotEmpty) {
             var lpcName = paths[0][0];
-            Log("=> 在 $tableName 中找到 $lpcName");
+            Log("=> Found $lpcName in $tableName");
             return lpcName;
           }
         }
@@ -243,13 +243,13 @@ class SSDT {
           final lpcName = path[0].substring(0, path[0].length - 5);
           final lpcHid = "$lpcName._HID";
           if (table['paths'].any((x) => x[0] == lpcHid)) continue;
-          Log("=> 在 $tableName 中找到 $lpcName");
+          Log("=> Found $lpcName in $tableName");
           return lpcName;
         }
       }
     }
 
-    Log.warning("=> 未能找到 LPC(B)！已终止操作！");
+    Log.warning("=> Unable to find LPC(B). Operation aborted!");
     // 未找到 LPC(B)
     return null;
   }
@@ -272,7 +272,7 @@ class SSDT {
     // 检查是否已经有有效的 dsdt
     if (_ensureDSDT(allowAny: allowAny)) return true;
     // 未找到有效的 dsdt
-    Log.warning("未找到有效的 DSDT ！请先选择一个 DSDT 文件或包含 DSDT 的文件目录!");
+    Log.warning("No valid DSDT found. Select a DSDT file or a folder containing a DSDT file first!");
     return false;
   }
 
@@ -285,13 +285,13 @@ class SSDT {
   }) async {
     // 如果传入了 DSDT 文件路径，直接验证和加载
     if (dsdtPath != null && dsdtPath.isNotEmpty) {
-      Log("提供的 DSDT 路径：$dsdtPath");
+      Log("Provided DSDT path: $dsdtPath");
       String out = await util.checkPath(filePath: dsdtPath);
       if (out.isNotEmpty) {
         // 路径有效，加载并返回结果
         return await loadTables(out);
       } else {
-        Log("提供的 DSDT 路径无效：$dsdtPath");
+        Log("The provided DSDT path is invalid: $dsdtPath");
         // 路径无效，返回 null
         return null;
       }
@@ -518,7 +518,7 @@ class SSDT {
             )
             .toList();
         if (dsdtList.isEmpty) {
-          Log.warning("未找到有效的 DSDT ！请先选择一个 DSDT 文件或包含 DSDT 的文件目录!");
+          Log.warning("No valid DSDT found. Select a DSDT file or a folder containing a DSDT file first!");
           return null;
         }
         if (dsdtList.length > 1) {
