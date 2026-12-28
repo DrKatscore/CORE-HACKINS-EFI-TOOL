@@ -4,22 +4,22 @@ import 'enum_codec.dart';
 enum PlatformType {
   desktop(
     text: EnumText(
-      title: '台式机',
+      title: 'Desktop',
     ),
   ),
   laptop(
     text: EnumText(
-      title: '笔记本',
+      title: 'Laptop',
     ),
   ),
   nuc(
     text: EnumText(
-      title: '迷你主机',
+      title: 'Mini PC',
     ),
   ),
   hedt(
     text: EnumText(
-      title: '服务器',
+      title: 'Server',
     ),
   );
 
