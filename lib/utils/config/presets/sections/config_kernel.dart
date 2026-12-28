@@ -68,7 +68,7 @@ class ConfigKernel {
       minKernel: '',
       maxKernel: '20.3.0',
       function:
-          'Use the universal VoodooHDA audio driver. It loads during boot and supports macOS Big Sur 11.2.3 and earlier. On newer macOS versions, it must be installed as a system extension. According to the maintainer's tests, it supports stable macOS Tahoe 26.x.');
+          "Use the universal VoodooHDA audio driver. It loads during boot and supports macOS Big Sur 11.2.3 and earlier. On newer macOS versions, it must be installed as a system extension. According to the maintainer's tests, it supports stable macOS Tahoe 26.x.");
 
   static KernelKext AppleIntelPIIXATA = KernelKext(
       bundlePath: 'AppleIntelPIIXATA.kext',
@@ -200,7 +200,7 @@ class ConfigKernel {
       name: 'NootRX',
       note: [
         'Supports otherwise unsupported RX 6XXX discrete GPUs such as RX6700, RX6750XT and RX6750GRE. Conflicts with WhateverGreen; do not select both during installation.',
-        'Automatic configuration prefers native macOS support or device-ID spoofing. NootRX's official PCI ID matching is used only when neither option applies.',
+        "Automatic configuration prefers native macOS support or device-ID spoofing. NootRX's official PCI ID matching is used only when neither option applies.",
         'NootRX source supports Navi 21 (Big Sur and later) and Navi 22/23 (Monterey and later). GPUs with native support or supported device-ID spoofing do not need NootRX.',
         'Adding this driver during the initial macOS installation may prevent the system from booting. Add it after installation instead.',
       ]);
