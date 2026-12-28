@@ -163,7 +163,7 @@ class SMBIOSCompatibility {
     'MacBookPro16,2': 'Supports macOS Catalina 10.15 ~ macOS Tahoe 26',
     'MacPro6,1': 'Supports macOS 10.9 through macOS Monterey 12 — discrete graphics only',
     'iMacPro1,1':
-        'Supports macOS 10.13 through macOS Sequoia 15 — for systems with a discrete GPU only. This model is commonly used with 11th-generation and newer Intel CPUs; CPU frequency scaling and Turbo Boost should work normally without an extra kext patch. If Turbo Boost does not work correctly in macOS, extract and use the machine's SSDT-PLUG.',
+        "Supports macOS 10.13 through macOS Sequoia 15 — for systems with a discrete GPU only. This model is commonly used with 11th-generation and newer Intel CPUs; CPU frequency scaling and Turbo Boost should work normally without an extra kext patch. If Turbo Boost does not work correctly in macOS, extract and use the machine's SSDT-PLUG.",
     'MacPro7,1':
         'Supports macOS 10.15 through macOS Tahoe 26 — for systems with AMD discrete graphics only. Supported AMD GPUs that work without extra drivers (such as RX560, RX570, RX5500 and RX6600) provide full VDA hardware decoding. On 11th-generation and newer Intel platforms, CPU Turbo Boost may not work correctly without an additional kext patch. You can enable the CPU frequency scaling driver under Optional Kext Drivers → CPU; it provides MacPro7,1 frequency-scaling support for 11th-generation and newer platforms.',
   };
