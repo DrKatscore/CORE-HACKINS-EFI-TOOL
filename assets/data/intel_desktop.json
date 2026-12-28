@@ -678,7 +678,7 @@
                         "Secure Boot",
                         "Serial / COM Port",
                         "Parallel Port",
-                        "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
+                        "Re-Size BAR Support (usually under Advanced → PCI Subsystem; generally available on newer platforms with BIOS versions from 2020 onward)",
                         "VT-d (can be enabled if DisableIoMapper is set to YES)",
                         "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
@@ -755,7 +755,7 @@
                         "Secure Boot",
                         "Serial / COM Port",
                         "Parallel Port",
-                        "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
+                        "Re-Size BAR Support (usually under Advanced → PCI Subsystem; generally available on newer platforms with BIOS versions from 2020 onward)",
                         "VT-d (can be enabled if DisableIoMapper is set to YES)",
                         "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
@@ -811,7 +811,7 @@
         "oclp_supported": "",
         "note": [
             "Comet Lake launched in 2019 using a 14 nm process as Intel's 10th-generation Core family, with integrated graphics such as UHD 630.",
-            "Comet Lake处理器中的集成图形处理单元(UHD630)在官方上最高免驱支持macOS Tahoe 26版本",
+            "The UHD 630 integrated graphics in Comet Lake officially supports macOS Tahoe 26 without patches.",
             "On 500-series motherboards such as Z590, H570 and B560, integrated graphics HDMI output may show a black screen. Enumerate the connectors and customize the HDMI framebuffer."
         ],
         "config": {
@@ -836,7 +836,7 @@
                         "Secure Boot",
                         "Serial / COM Port",
                         "Parallel Port",
-                        "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
+                        "Re-Size BAR Support (usually under Advanced → PCI Subsystem; generally available on newer platforms with BIOS versions from 2020 onward)",
                         "VT-d (can be enabled if DisableIoMapper is set to YES)",
                         "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
@@ -888,8 +888,8 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Rocket Lake于2021年发布,14nm架构工艺,英特尔的第十一代Core系列处理器,集成图形处理单元(Xe图形架构)",
-            "Rocket Lake处理器中的集成图形处理单元(Xe图形架构)在macOS任何版本都无法驱动,因此必须搭配可驱动的独立显卡"
+            "Rocket Lake launched in 2021 using a 14 nm process as Intel's 11th-generation Core family, with Xe integrated graphics.",
+            "Rocket Lake integrated graphics are not supported by any macOS version; a compatible discrete GPU is required."
         ],
         "config": {
             "refer": "",
@@ -913,7 +913,7 @@
                         "Secure Boot",
                         "Serial / COM Port",
                         "Parallel Port",
-                        "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
+                        "Re-Size BAR Support (usually under Advanced → PCI Subsystem; generally available on newer platforms with BIOS versions from 2020 onward)",
                         "VT-d (can be enabled if DisableIoMapper is set to YES)",
                         "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
@@ -966,9 +966,9 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Alder Lake于2021年发布,10nm架构工艺,英特尔的第十二代Core系列处理器,集成图形处理单元(Xe图形架构)",
-            "Alder Lake处理器中的集成图形处理单元(Xe图形架构)在macOS任何版本都无法驱动,因此必须搭配可驱动的独立显卡",
-            "Alder Lake 处理器采用了一种混合核心架构,包括高性能核心(P-cores)和高效能核心(E-cores)"
+            "Alder Lake launched in 2021 using a 10 nm process as Intel's 12th-generation Core family, with Xe integrated graphics.",
+            "Alder Lake integrated graphics are not supported by any macOS version; a compatible discrete GPU is required.",
+            "Alder Lake processors use a hybrid architecture with Performance-cores (P-cores) and Efficient-cores (E-cores)."
         ],
         "config": {
             "refer": "",
@@ -992,7 +992,7 @@
                         "Secure Boot",
                         "Serial / COM Port",
                         "Parallel Port",
-                        "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
+                        "Re-Size BAR Support (usually under Advanced → PCI Subsystem; generally available on newer platforms with BIOS versions from 2020 onward)",
                         "VT-d (can be enabled if DisableIoMapper is set to YES)",
                         "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
@@ -1046,8 +1046,8 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Raptor Lake于2022年发布,10nm架构工艺,英特尔的第十三代Core系列处理器,集成图形处理单元(Xe图形架构)",
-            "Raptor Lake处理器中的集成图形处理单元(Xe图形架构)在macOS任何版本都无法驱动,因此必须搭配可驱动的独立显卡"
+            "Raptor Lake launched in 2022 using a 10 nm process as Intel's 13th-generation Core family, with Xe integrated graphics.",
+            "Raptor Lake integrated graphics are not supported by any macOS version; a compatible discrete GPU is required."
         ],
         "config": {
             "refer": "",
@@ -1071,7 +1071,7 @@
                         "Secure Boot",
                         "Serial / COM Port",
                         "Parallel Port",
-                        "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
+                        "Re-Size BAR Support (usually under Advanced → PCI Subsystem; generally available on newer platforms with BIOS versions from 2020 onward)",
                         "VT-d (can be enabled if DisableIoMapper is set to YES)",
                         "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
@@ -1122,8 +1122,8 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Meteor Lake, Raptor Lake Refresh于2023年发布,10nm架构工艺,英特尔的第十四代Core系列处理器,集成图形处理单元(Xe图形架构)",
-            "Meteor Lake, Raptor Lake Refresh处理器中的集成图形处理单元(Xe图形架构)在macOS任何版本都无法驱动,因此必须搭配可驱动的独立显卡"
+            "Meteor Lake and Raptor Lake Refresh launched in 2023 using a 10 nm process as Intel's 14th-generation Core family, with Xe integrated graphics.",
+            "Integrated graphics in Meteor Lake and Raptor Lake Refresh are not supported by any macOS version; a compatible discrete GPU is required."
         ],
         "config": {
             "refer": "",
@@ -1147,7 +1147,7 @@
                         "Secure Boot",
                         "Serial / COM Port",
                         "Parallel Port",
-                        "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
+                        "Re-Size BAR Support (usually under Advanced → PCI Subsystem; generally available on newer platforms with BIOS versions from 2020 onward)",
                         "VT-d (can be enabled if DisableIoMapper is set to YES)",
                         "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
@@ -1198,10 +1198,10 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Arrow Lake于2024年发布,7nm架构工艺,英特尔的第十五代Core系列处理器,集成图形处理单元(Xe-LPG图形架构)",
-            "Arrow Lake处理器中的集成图形处理单元(Xe-LPG图形架构)在macOS任何版本都无法驱动,因此必须搭配可驱动的独立显卡",
-            "英特尔从第15代Arrow Lake命名开始发生变化.例如第14代酷睿I9-14900K下一代CPU,按照以往应该命名为酷睿I9-15900K,实际上命名为酷睿Ultra 9 285K",
-            "第15代Arrow Lake平台强烈建议使用SSDTTime提取定制好(RTCAWAC,EC,USBX,PLUG,SBUS)替换,减少问题"
+            "Arrow Lake launched in 2024 using a 7 nm process as Intel's 15th-generation Core family, with Xe-LPG integrated graphics.",
+            "Arrow Lake integrated graphics are not supported by any macOS version; a compatible discrete GPU is required.",
+            "Intel changed its naming scheme starting with 15th-generation Arrow Lake. For example, the successor to the 14th-generation Core i9-14900K might have been expected to be named Core i9-15900K, but it is actually named Core Ultra 9 285K.",
+            "For 15th-generation Arrow Lake platforms, it is strongly recommended to use SSDTTime to extract and customize RTCAWAC, EC, USBX, PLUG and SBUS SSDTs, then replace the defaults to reduce issues."
         ],
         "config": {
             "refer": "",
@@ -1225,7 +1225,7 @@
                         "Secure Boot",
                         "Serial / COM Port",
                         "Parallel Port",
-                        "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
+                        "Re-Size BAR Support (usually under Advanced → PCI Subsystem; generally available on newer platforms with BIOS versions from 2020 onward)",
                         "VT-d (can be enabled if DisableIoMapper is set to YES)",
                         "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
