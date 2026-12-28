@@ -6,7 +6,7 @@ class ConfigKextGroups {
 
   static final cpuFriend = KextGroup(
     id: 'cpu_friend',
-    title: 'CPU变频驱动,这里主要提供11至14代 MacPro7,1变频支持',
+    title: 'CPU frequency scaling drivers; primarily provides MacPro7,1 frequency-scaling support for 11th–14th generation CPUs',
     description: '',
     kexts: [
       ConfigKernel.CPUFriend,
@@ -17,7 +17,7 @@ class ConfigKextGroups {
   static final realtekCardReader = KextGroup(
     id: 'realtek_card_reader',
     title: 'RealtekCardReader',
-    description: 'Realtek SD 读卡器及其配套驱动',
+    description: 'Realtek SD card readers and their drivers',
     kexts: [
       ConfigKernel.RealtekCardReader,
       ConfigKernel.RealtekCardReaderFriend,
@@ -26,7 +26,7 @@ class ConfigKextGroups {
 
   static final appleIntelCpuPowerManagement = KextGroup(
     id: 'apple_intel_cpu_power_management',
-    title: '修复Intel 3代以及更老平台Ventura 13及以上系统CPU电源管理',
+    title: 'Fix CPU power management on Intel 3rd-generation and older platforms running Ventura 13 and later',
     description: '',
     kexts: [
       ConfigKernel.AppleIntelCPUPowerManagement,
@@ -113,7 +113,7 @@ class ConfigKextGroups {
   static final voodooPS2KeyboardAndMouse = KextGroup(
     id: 'voodoo_ps2_keyboard_and_mouse',
     title: 'VoodooPS2KeyboardAndMouse',
-    description: '基于PS/2总线协议连接的圆口键盘、鼠标驱动',
+    description: 'Drivers for PS/2-connected keyboards and mice',
     kexts: [
       ConfigKernel.VoodooPS2Controller,
       ConfigKernel.VoodooPS2ControllerVoodooPS2Keyboard,
@@ -124,7 +124,7 @@ class ConfigKextGroups {
   static final bigSurface = KextGroup(
     id: 'big_surface',
     title: 'BigSurface',
-    description: 'Microsoft Surface 专用键盘、触摸板、触摸屏驱动组合。',
+    description: 'Driver bundle for Microsoft Surface keyboards, touchpads and touchscreens.',
     kexts: [
       ConfigKernel.BigSurfaceVoodooGPIO,
       ConfigKernel.BigSurfaceVoodooSerial,
@@ -136,7 +136,7 @@ class ConfigKextGroups {
 
   static final brcm94360 = KextGroup(
     id: 'brcm94360',
-    title: '博通BCM94360免驱系列',
+    title: 'Broadcom BCM94360 native-support series',
     description:
         'Apple AirPort和Fenvi免驱卡,Ventura及以下免驱,补丁支持Sonoma 14及Sequoia 15! 注意:Sonoma 14及以上系统需要使用OCLP打补丁方可正常使用！！！',
     kexts: [
@@ -148,7 +148,7 @@ class ConfigKextGroups {
 
   static final brcm943xx = KextGroup(
     id: 'brcm943xx',
-    title: '博通BCM943XX非免驱系列',
+    title: 'Broadcom BCM943XX series requiring additional drivers',
     description:
         'Apple AirPort和Fenvi以外的卡,Catalina及以下免驱,补丁支持Sonoma 14及Sequoia 15! 注意:Sonoma 14及以上系统需要使用OCLP打补丁方可正常使用！！！',
     kexts: [
@@ -163,8 +163,8 @@ class ConfigKextGroups {
 
   static final brcm4331 = KextGroup(
     id: 'brcm4331',
-    title: '老款博通BCM4331',
-    description: '注意Monterey 12以上系统需要使用OCLP补丁后方可正常使用！！！',
+    title: 'Legacy Broadcom BCM4331',
+    description: 'Note: macOS Monterey 12 and later require OCLP patches to work correctly.',
     kexts: [
       ConfigKernel.corecaptureElCap,
       ConfigKernel.IO80211ElCap,
@@ -174,8 +174,8 @@ class ConfigKextGroups {
 
   static final brcm43224 = KextGroup(
     id: 'brcm43224',
-    title: '老款博通BCM43224',
-    description: '注意Monterey 12以上系统需要使用OCLP补丁后方可正常使用！！！',
+    title: 'Legacy Broadcom BCM43224',
+    description: 'Note: macOS Monterey 12 and later require OCLP patches to work correctly.',
     kexts: [
       ConfigKernel.corecaptureElCap,
       ConfigKernel.IO80211ElCap,
@@ -185,8 +185,8 @@ class ConfigKextGroups {
 
   static final atherosWifiModels = KextGroup(
     id: 'atheros_wifi_models',
-    title: '高通(Atheros) WiFi 型号驱动',
-    description: '高通 WiFi 手动选择项',
+    title: 'Qualcomm (Atheros) Wi-Fi model drivers',
+    description: 'Manual Qualcomm Wi-Fi selection',
     kexts: [
       ConfigKernel.AirPortAtheros40_9285,
       ConfigKernel.AirPortAtheros40_9380,
@@ -199,8 +199,8 @@ class ConfigKextGroups {
 
   static final atherosWifiLegacySupport = KextGroup(
     id: 'atheros_wifi_legacy_support',
-    title: '高通(Atheros) WiFi Big Sur 及以下依赖',
-    description: 'macOS Big Sur 11 及以下系统使用 HS80211Family 配合具体型号驱动',
+    title: 'Qualcomm (Atheros) Wi-Fi dependencies for Big Sur and earlier',
+    description: 'On macOS Big Sur 11 and earlier, use HS80211Family with the driver for your specific model',
     kexts: [
       ConfigKernel.HS80211Family,
     ],
@@ -208,8 +208,8 @@ class ConfigKextGroups {
 
   static final atherosWifiModernSupport = KextGroup(
     id: 'atheros_wifi_modern_support',
-    title: '高通(Atheros) WiFi Monterey 及以上依赖',
-    description: 'macOS Monterey 12 及以上系统使用 IO80211ElCap 组合',
+    title: 'Qualcomm (Atheros) Wi-Fi dependencies for Monterey and later',
+    description: 'On macOS Monterey 12 and later, use the IO80211ElCap combination',
     kexts: [
       ConfigKernel.corecaptureElCap,
       ConfigKernel.IO80211ElCap,
