@@ -20,12 +20,12 @@
         "last_supported": "macOS 10.13.6 High Sierra",
         "oclp_supported": "macOS 10.14 Mojave ~ macOS Tahoe 26",
         "note": [
-            "Penryn首次发布于2007年,45nm工艺,是Conroe微架构的继承者,属于英特尔的Core 2系列",
-            "“原生支持”表示显卡免驱,无需补丁即可安装macOS(1代之前的平台除外,主板GMA显卡只能安装上古OS X 10.7版本),“补丁支持”表示CPU或显卡不在官方支持列表,需要OCLP打三方补丁",
-            "CPU指令集支持SSE4.1,最高可以补丁支持最新Tahoe 26系统),否则最高只能macOS 10.11.6(截止2025年9月,显卡补丁最高只支持Sequia 15,暂不支持Tahoe 26)",
-            "SSE4是启动macOS 10.12 Sierra及更新版本所必需的,因此不支持Conroe及更旧的处理器,可以使用CPU-Z软件查看指令集支持情况",
-            "Apple在macOS Ventua 13.x中移除了USB1.1驱动,初始安装时建议使用免驱PCI转USB3.0拓展卡或者USB3.0拓展卡完成安装,安装之后再使用OCLP打USB1.1补丁",
-            "绝大多数775主板不支持UEFI,需要模拟UEFI"
+            "Penryn launched in 2007 using a 45 nm process. It succeeded the Conroe microarchitecture and belongs to Intel's Core 2 family.",
+            "“Native support” means macOS can be installed without graphics patches (except pre-1st-generation platforms; motherboard GMA graphics may only support OS X 10.7). “Patched support” means the CPU or GPU is not officially supported and requires third-party OCLP patches.",
+            "With SSE4.1, patched support may extend to macOS Tahoe 26; otherwise, support is limited to macOS 10.11.6. As of September 2025, graphics patches support up to Sequoia 15, not Tahoe 26.",
+            "SSE4 is required to boot macOS 10.12 Sierra and later, so Conroe and older processors are unsupported. Use CPU-Z to check CPU instruction-set support.",
+            "Apple removed USB 1.1 drivers in macOS Ventura 13.x. For initial installation, use a driver-free PCIe-to-USB 3.0 expansion card or a USB 3.0 card, then apply the USB 1.1 patch with OCLP after installation.",
+            "Most LGA775 motherboards do not support UEFI and require UEFI emulation."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/config.plist/penryn.html",
@@ -42,14 +42,14 @@
                         "Intel Platform Trust"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
-                        "VT-d（如果将DisableIoMapper设置为YES,则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭,启用此选项时通常会出现GPU错误/停顿,如gIO）",
-                        "英特尔 SGX",
-                        "英特尔平台信任"
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology"
                     ]
                 },
                 "enable": {
@@ -63,19 +63,19 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
-                        "SATA模式：AHCI"
+                        "VT-x Virtualization",
+                        "Above 4G Decoding",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "775老平台主板可能并没有官方推荐的那么多设置项,基本只需要SATA开启AHCI即可",
-                    "注意主板需要开启AHCI,没有可忽略,但是必须打免AHCI补丁(确保AppleIntelPIIXATA.kext已添加)",
-                    "BIOS没有AHCI选项,建议SATA模式选择Compatiable兼容模式"
+                    "Older LGA775 motherboards may not have all recommended settings; usually, enabling AHCI for SATA is sufficient.",
+                    "注意Enable AHCI on the motherboard,没有可忽略,但是必须打免AHCI补丁(确保AppleIntelPIIXATA.kext已添加)",
+                    "If BIOS has no AHCI option, set SATA Mode to Compatible."
                 ]
             }
         }
@@ -96,7 +96,7 @@
         "last_supported": "macOS 10.13.6 High Sierra",
         "oclp_supported": "macOS 10.14 Mojave ~ macOS Tahoe 26",
         "note": [
-            "Lynnfield于2009年发布,45nm的Nehalem架构工艺,第一代Intel Core i5和Core i7,无显示核心.Clarkdale于2010年发布,32nm的Nehalem架构,第一代Intel Core i3",
+            "Lynnfield launched in 2009 on the 45 nm Nehalem architecture and powered 1st-generation Intel Core i5 and i7 CPUs without integrated graphics. Clarkdale launched in 2010 on the 32 nm Nehalem architecture and powered 1st-generation Intel Core i3 CPUs.",
             "“原生支持”表示显卡免驱,无需补丁即可安装macOS,“补丁支持”表示CPU或显卡不在官方支持列表,需要OCLP打三方补丁",
             "苹果不支持台式机上的Iron Lake集成图形处理单元 (iGPU),因此必须搭配可驱动独立显卡",
             "大多数Lynnfield和Clarkdale主板不支持UEFI,需要模拟UEFI"
@@ -118,16 +118,16 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleCpuPmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
-                        "VT-d（如果将DisableIoMapper设置为YES,则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭,启用此选项时通常会出现GPU错误/停顿,如gIO）",
-                        "雷电端口（仅用于初始安装,因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleCpuPmCfgLock。启用CFG-Lock后,您的黑苹果可能无法启动）"
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleCpuPmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -141,17 +141,17 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
-                        "SATA模式：AHCI"
+                        "VT-x Virtualization",
+                        "Above 4G Decoding",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板需要开启AHCI"
+                    "Enable AHCI on the motherboard"
                 ]
             }
         }
@@ -181,9 +181,9 @@
         "last_supported": "macOS 10.13.6 High Sierra",
         "oclp_supported": "macOS 10.14 Mojave ~ macOS Tahoe 26",
         "note": [
-            "Sandy Bridge于2011年发布,32nm架构工艺,英特尔的第二代Core系列处理器,集成图形处理单元(iGPU),例如HD3000",
+            "Sandy Bridge launched in 2011 using a 32 nm process as Intel's 2nd-generation Core family, with integrated graphics such as HD 3000.",
             "“原生支持”表示显卡免驱,无需补丁即可安装macOS,“补丁支持”表示CPU或显卡不在官方支持列表,需要OCLP打三方补丁",
-            "Sandy Bridge处理器中的集成图形处理单元(HD3000)在官方上最高免驱支持macOS 10.13版本。截止目前,使用OCLP 2.0.1及以上版本可以补丁支持macOS Sequoia 15.x",
+            "The HD 3000 integrated graphics in Sandy Bridge officially supports macOS 10.13 without patches. OCLP 2.0.1 and later can patch it for macOS Sequoia 15.x.",
             "Sandy Bridge 6系主板(例如H61)多数不支持UEFI,需要模拟UEFI"
         ],
         "config": {
@@ -203,16 +203,16 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleCpuPmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
-                        "VT-d（如果将DisableIoMapper设置为YES,则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭,启用此选项时通常会出现GPU错误/停顿,如gIO）",
-                        "雷电端口（仅用于初始安装,因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleCpuPmCfgLock。启用CFG-Lock后,您的黑苹果可能无法启动）"
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleCpuPmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -227,18 +227,18 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
+                        "VT-x Virtualization",
+                        "Above 4G Decoding",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
                         "DVMT 预分配（iGPU内存）：32MB或更高",
-                        "SATA模式：AHCI"
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板需要开启AHCI"
+                    "Enable AHCI on the motherboard"
                 ]
             }
         }
@@ -290,16 +290,16 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleCpuPmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
-                        "VT-d（如果将DisableIoMapper设置为YES,则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭,启用此选项时通常会出现GPU错误/停顿,如gIO）",
-                        "雷电端口（仅用于初始安装,因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
-                        "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleCpuPmCfgLock。启用CFG-Lock后,您的黑苹果可能无法启动）"
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
+                        "CFG Lock (MSR 0xE2 write protection) must be disabled. If unavailable, enable AppleCpuPmCfgLock under Kernel → Quirks. Leaving CFG Lock enabled may prevent macOS from booting."
                     ]
                 },
                 "enable": {
@@ -314,18 +314,18 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
+                        "VT-x Virtualization",
+                        "Above 4G Decoding",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
                         "DVMT 预分配（iGPU内存）：32MB或更高",
-                        "SATA模式：AHCI"
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -369,15 +369,15 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled).For 10.10 and older, you'll need to enable AppleCpuPmCfgLock as well"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
-                        "VT-d（如果将DisableIoMapper设置为YES,则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭,启用此选项时通常会出现GPU错误/停顿,如gIO）",
-                        "雷电端口（仅用于初始安装,因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
                         "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）.对于10.10及更早版本,您还需要启用AppleCpuPmCfgLock"
                     ]
                 },
@@ -393,18 +393,18 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
+                        "VT-x Virtualization",
+                        "Above 4G Decoding",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
                         "DVMT 预分配（iGPU内存）：32MB或更高",
-                        "SATA模式：AHCI"
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -446,15 +446,15 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled).For 10.10 and older, you'll need to enable AppleCpuPmCfgLock as well"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
-                        "VT-d（如果将DisableIoMapper设置为YES,则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭,启用此选项时通常会出现GPU错误/停顿,如gIO）",
-                        "雷电端口（仅用于初始安装,因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
                         "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）.对于10.10及更早版本,您还需要启用AppleCpuPmCfgLock"
                     ]
                 },
@@ -470,18 +470,18 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
+                        "VT-x Virtualization",
+                        "Above 4G Decoding",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
                         "DVMT 预分配（iGPU内存）：32MB或更高",
-                        "SATA模式：AHCI"
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -521,15 +521,15 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
-                        "VT-d（如果将DisableIoMapper设置为YES,则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭,启用此选项时通常会出现GPU错误/停顿,如gIO）",
-                        "雷电端口（仅用于初始安装,因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
                         "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
                     ]
                 },
@@ -545,18 +545,18 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
+                        "VT-x Virtualization",
+                        "Above 4G Decoding",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
                         "DVMT 预分配（iGPU内存）：32MB或更高",
-                        "SATA模式：AHCI"
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -596,15 +596,15 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
-                        "VT-d（如果将DisableIoMapper设置为YES,则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭,启用此选项时通常会出现GPU错误/停顿,如gIO）",
-                        "雷电端口（仅用于初始安装,因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
                         "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
                     ]
                 },
@@ -620,18 +620,18 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
+                        "VT-x Virtualization",
+                        "Above 4G Decoding",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
                         "DVMT 预分配（iGPU内存）：32MB或更高",
-                        "SATA模式：AHCI"
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -674,16 +674,16 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
                         "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
-                        "VT-d（如果将DisableIoMapper设置为YES,则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭,启用此选项时通常会出现GPU错误/停顿,如gIO）",
-                        "雷电端口（仅用于初始安装,因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
                         "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
                     ]
                 },
@@ -699,18 +699,18 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
+                        "VT-x Virtualization",
+                        "Above 4G Decoding",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
                         "DVMT 预分配（iGPU内存）：32MB或更高",
-                        "SATA模式：AHCI"
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -751,16 +751,16 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
                         "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
-                        "VT-d（如果将DisableIoMapper设置为YES,则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭,启用此选项时通常会出现GPU错误/停顿,如gIO）",
-                        "雷电端口（仅用于初始安装,因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
                         "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
                     ]
                 },
@@ -776,18 +776,18 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
+                        "VT-x Virtualization",
+                        "Above 4G Decoding",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
                         "DVMT 预分配（iGPU内存）：32MB或更高",
-                        "SATA模式：AHCI"
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -832,16 +832,16 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
                         "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
-                        "VT-d（如果将DisableIoMapper设置为YES,则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭,启用此选项时通常会出现GPU错误/停顿,如gIO）",
-                        "雷电端口（仅用于初始安装,因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
                         "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
                     ]
                 },
@@ -857,18 +857,18 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
+                        "VT-x Virtualization",
+                        "Above 4G Decoding(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
                         "DVMT 预分配（iGPU内存）：32MB或更高",
-                        "SATA模式：AHCI"
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -909,16 +909,16 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
                         "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
-                        "VT-d（如果将DisableIoMapper设置为YES,则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭,启用此选项时通常会出现GPU错误/停顿,如gIO）",
-                        "雷电端口（仅用于初始安装,因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
                         "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
                     ]
                 },
@@ -934,18 +934,18 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
+                        "VT-x Virtualization",
+                        "Above 4G Decoding(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
                         "DVMT 预分配（iGPU内存）：32MB或更高",
-                        "SATA模式：AHCI"
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -988,16 +988,16 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
                         "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
-                        "VT-d（如果将DisableIoMapper设置为YES,则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭,启用此选项时通常会出现GPU错误/停顿,如gIO）",
-                        "雷电端口（仅用于初始安装,因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
                         "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
                     ]
                 },
@@ -1013,18 +1013,18 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
+                        "VT-x Virtualization",
+                        "Above 4G Decoding(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
                         "DVMT 预分配（iGPU内存）：32MB或更高",
-                        "SATA模式：AHCI"
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -1067,16 +1067,16 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
                         "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
-                        "VT-d（如果将DisableIoMapper设置为YES,则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭,启用此选项时通常会出现GPU错误/停顿,如gIO）",
-                        "雷电端口（仅用于初始安装,因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
                         "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
                     ]
                 },
@@ -1092,18 +1092,18 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
+                        "VT-x Virtualization",
+                        "Above 4G Decoding(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
                         "DVMT 预分配（iGPU内存）：32MB或更高",
-                        "SATA模式：AHCI"
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -1143,16 +1143,16 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
                         "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
-                        "VT-d（如果将DisableIoMapper设置为YES,则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭,启用此选项时通常会出现GPU错误/停顿,如gIO）",
-                        "雷电端口（仅用于初始安装,因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
                         "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
                     ]
                 },
@@ -1168,18 +1168,18 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
+                        "VT-x Virtualization",
+                        "Above 4G Decoding(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
                         "DVMT 预分配（iGPU内存）：32MB或更高",
-                        "SATA模式：AHCI"
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -1221,16 +1221,16 @@
                         "CFG Lock (MSR 0xE2 write protection)(This must be off, if you can't find the option then enable AppleXcpmCfgLock under Kernel -> Quirks. Your hack will not boot with CFG-Lock enabled)"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
                         "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
-                        "VT-d（如果将DisableIoMapper设置为YES,则可以启用）",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭,启用此选项时通常会出现GPU错误/停顿,如gIO）",
-                        "雷电端口（仅用于初始安装,因为雷电端口如果设置不正确可能会引发问题）",
-                        "英特尔 SGX",
-                        "英特尔平台信任",
+                        "VT-d (can be enabled if DisableIoMapper is set to YES)",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
+                        "Intel SGX",
+                        "Intel Platform Trust Technology",
                         "CFG锁定（MSR 0xE2写保护）（必须关闭,如果找不到此选项,然后在内核 -> Quirks 下启用AppleXcpmCfgLock。如果启用CFG-Lock,您的黑苹果可能无法启动）"
                     ]
                 },
@@ -1246,18 +1246,18 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "VT-x虚拟化",
-                        "4G以上解码(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
-                        "超线程",
-                        "执行禁用位",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
+                        "VT-x Virtualization",
+                        "Above 4G Decoding(2020年以后的BIOS说明：在启用Above4G时,一些Z490和更新的主板上可能会提供可调整的BAR支持。请确保如果启用此选项,请将Booter -> Quirks -> ResizeAppleGpuBars设置为0)",
+                        "Hyper-Threading",
+                        "Execute Disable Bit",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
                         "DVMT 预分配（iGPU内存）：32MB或更高",
-                        "SATA模式：AHCI"
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
