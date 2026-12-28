@@ -43,7 +43,7 @@ class _MotherBoardWidgetState extends State<SpecialMotherBoardWidget> {
           selectedChoices: [specialMotherBoard.value],
           isMultipleSelection: false,
           allowToggle: true,
-          subTitle: "可选项-符合描述的主板型号可以勾选",
+          subTitle: "Optional — select if your motherboard matches the description",
           onChanged: (List<String> value) {
             String? selectedValue = value.firstOrNull;
             specialMotherBoard = SpecialMotherboard.values.firstWhere(
