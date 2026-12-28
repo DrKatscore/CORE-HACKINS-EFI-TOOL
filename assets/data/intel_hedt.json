@@ -468,7 +468,7 @@
                         "Secure Boot",
                         "Serial / COM Port",
                         "Parallel Port",
-                        "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
+                        "Re-Size BAR Support (usually under Advanced → PCI Subsystem; generally available on newer platforms with BIOS versions from 2020 onward)",
                         "VT-d (can be enabled if DisableIoMapper is set to YES)",
                         "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
                         "Thunderbolt (for initial installation only; incorrect Thunderbolt settings may cause problems)",
