@@ -99,7 +99,7 @@ class SMBIOSCompatibility {
     'iMac17,1':
         'Supports macOS El Capitan 10.11 ~ macOS Monterey 12, — for Broadwellarchitectureintegrated graphics, with or without a discrete GPU',
     'iMac18,1':
-        'Supports macOS Sierra 10.12 ~ macOS Ventura 13. — for systems with integrated and discrete graphics.需要注意的是,使用此机型,多数only integrated graphics用户会出现屏幕颜色不正常.only integrated graphics用户,不推荐此机型',
+        'Supports macOS Sierra 10.12 through macOS Ventura 13 — for systems with integrated and discrete graphics. Note: this model may cause incorrect screen colors on many integrated-graphics-only systems, so it is not recommended for those systems.',
     'iMac18,3': 'Supports macOS Sierra 10.12 through macOS Ventura 13 — integrated graphics decoding with discrete GPU output',
     'iMac19,2': 'Supports macOS 10.14 through macOS Sequoia 15 — systems with integrated graphics, with or without a discrete GPU',
     'iMac19,1': 'Supports macOS 10.14 through macOS Sequoia 15 — systems with integrated graphics, with or without a discrete GPU',
@@ -141,13 +141,13 @@ class SMBIOSCompatibility {
     'MacBookAir7,2': 'Supports OS X El Capitan 10.11 ~ macOS Monterey 12',
     'MacBookPro12,1': 'Supports macOS Sierra 10.12 ~ macOS Monterey 12',
     'MacBook9,1':
-        'Supports macOS Sierra 10.12 ~ macOS Monterey 12(integrated graphicsHD 515官方only Supports macOS Monterey 12,仿冒Supports 最新macOS Sequoia 15)',
+        'Supports macOS Sierra 10.12 through macOS Monterey 12 (HD 515 integrated graphics is officially supported through Monterey 12; spoofing may enable support up to macOS Sequoia 15).',
     'MacBookPro13,1':
-        'Supports macOS Sierra 10.12 ~ macOS Monterey 12(integrated graphicsIris 540官方only Supports macOS Monterey 12,仿冒Supports 最新macOS Sequoia 15)',
+        'Supports macOS Sierra 10.12 through macOS Monterey 12 (Iris 540 integrated graphics is officially supported through Monterey 12; spoofing may enable support up to macOS Sequoia 15).',
     'MacBookPro13,2':
-        'Supports macOS Sierra 10.12 ~ macOS Monterey 12(integrated graphicsIris 550官方only Supports macOS Monterey 12,仿冒Supports 最新macOS Sequoia 15)',
+        'Supports macOS Sierra 10.12 through macOS Monterey 12 (Iris 550 integrated graphics is officially supported through Monterey 12; spoofing may enable support up to macOS Sequoia 15).',
     'MacBookPro13,3':
-        'Supports macOS Sierra 10.12 ~ macOS Monterey 12(integrated graphicsHD530官方only Supports macOS Monterey 12,仿冒Supports 最新macOS Sequoia 15)',
+        'Supports macOS Sierra 10.12 through macOS Monterey 12 (HD 530 integrated graphics is officially supported through Monterey 12; spoofing may enable support up to macOS Sequoia 15).',
     'MacBookPro14,1': 'Supports macOS High Sierra 10.13 ~ macOS Ventura 13',
     'MacBookPro14,2': 'Supports macOS High Sierra 10.13 ~ macOS Ventura 13',
     'MacBookPro14,3': 'Supports macOS High Sierra 10.13 ~ macOS Ventura 13',
@@ -163,9 +163,9 @@ class SMBIOSCompatibility {
     'MacBookPro16,2': 'Supports macOS Catalina 10.15 ~ macOS Tahoe 26',
     'MacPro6,1': 'Supports macOS 10.9 through macOS Monterey 12 — discrete graphics only',
     'iMacPro1,1':
-        'Supports macOS 10.13 ~ macOS Sequoia 15. — for discrete graphics only.对于Intel 11代and later,this model is commonly used,CPU frequency scaling and Turbo Boost work normally,no additional kext patch is required(if Turbo Boost does not work correctly in macOS, extract and use the machine's SSDT-PLUG)',
+        'Supports macOS 10.13 through macOS Sequoia 15 — for systems with a discrete GPU only. This model is commonly used with 11th-generation and newer Intel CPUs; CPU frequency scaling and Turbo Boost should work normally without an extra kext patch. If Turbo Boost does not work correctly in macOS, extract and use the machine's SSDT-PLUG.',
     'MacPro7,1':
-        'Supports macOS 10.15 ~ macOS Tahoe 26, — for only A卡discrete GPU机型.Supports 的免驱A卡(例如RX560,RX570,RX5500,RX6600),会完美Supports VDA硬解.对于Intel 11代and later,this model is commonly used,CPU睿频不正常,requires an additional kext patch.可以去【可选Kexts驱动】->【CPU相关】->[CPU变频驱动,主要提供11代and later平台 MacPro7,1变频Supports ]勾选此项.',
+        'Supports macOS 10.15 through macOS Tahoe 26 — for systems with AMD discrete graphics only. Supported AMD GPUs that work without extra drivers (such as RX560, RX570, RX5500 and RX6600) provide full VDA hardware decoding. On 11th-generation and newer Intel platforms, CPU Turbo Boost may not work correctly without an additional kext patch. You can enable the CPU frequency scaling driver under Optional Kext Drivers → CPU; it provides MacPro7,1 frequency-scaling support for 11th-generation and newer platforms.',
   };
 
   static ({int min, int max})? supportRange(PlatformInfoGeneric smbios) {
