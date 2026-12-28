@@ -49,7 +49,7 @@ class CustomLinkButton extends StatelessWidget {
 
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('无法打开链接')),
+        const SnackBar(content: Text('Unable to open link')),
       );
     }
   }
