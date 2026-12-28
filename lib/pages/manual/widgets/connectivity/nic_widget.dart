@@ -39,8 +39,8 @@ class _NicWidgetState extends State<NicWidget> {
         .toList();
     final tips = ethernetOptions.map((kext) => kext.note.join('\n')).toList();
     return KextChoiceListCard(
-      title: "网卡驱动:",
-      cardSubTitle: '(默认不添加网卡驱动)',
+      title: "Ethernet Driver:",
+      cardSubTitle: '(No network driver is added by default)',
       choices: ethernetOptions,
       selectedChoices: selected,
       isMultipleSelection: true,
