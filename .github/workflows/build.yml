@@ -1,6 +1,6 @@
 name: Build & Release
 
-# ── 触发规则 ────────────────────────────────────────────
+# ── Build trigger rules ─────────────────────────────────
 # push main/master  → Alpha（自动，固定 tag "alpha"）
 # workflow_dispatch → Beta（手动，固定 tag "beta"）
 #                  → Stable（手动，输入版本号，生成 tag "vX.Y.Z"）
