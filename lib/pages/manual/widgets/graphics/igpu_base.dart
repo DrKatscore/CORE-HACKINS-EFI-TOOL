@@ -160,7 +160,7 @@ class _IgpuBaseState extends State<IgpuBase> {
         key: prop.key,
         dataType: prop.dataType,
         value: prop.value,
-        comment: '来自 ${cpu.cpuModel} (${cpu.igpuName})',
+        comment: 'Loaded from ${cpu.cpuModel} (${cpu.igpuName})',
         display: true,
       );
     }
