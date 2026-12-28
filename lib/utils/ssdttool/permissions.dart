@@ -112,7 +112,7 @@ class ExecutablePermissionManager {
     final file = File(absPath);
 
     if (!await file.exists()) {
-      _log('文件不存在: $absPath', onError);
+      _log('File not found: $absPath', onError);
       return;
     }
 
@@ -120,7 +120,7 @@ class ExecutablePermissionManager {
     try {
       stat = await file.stat();
     } catch (e) {
-      _log('stat 失败: $e', onError);
+      _log('stat failed: $e', onError);
       return;
     }
 
@@ -135,7 +135,7 @@ class ExecutablePermissionManager {
         _permissionLost(stat.mode, execBits);
 
     if (!needProcess) {
-      _log('未变化，跳过: $absPath', onLog);
+      _log('Unchanged; skipping: $absPath', onLog);
       return;
     }
 
@@ -151,20 +151,20 @@ class ExecutablePermissionManager {
     final result = await Process.run('chmod', [chmodArg, absPath]);
 
     if (result.exitCode != 0) {
-      _log('chmod 失败(${result.exitCode}): ${result.stderr}', onError);
+      _log('chmod failed (${result.exitCode}): ${result.stderr}', onError);
       return;
     }
 
     final newStat = await file.stat();
 
     if (_permissionLost(newStat.mode, execBits)) {
-      _log('chmod 后权限仍不满足: $absPath', onError);
+      _log('Permissions are still insufficient after chmod: $absPath', onError);
       return;
     }
 
     _processed[absPath] = _FileFingerprint.fromStat(newStat);
 
-    _log('已设置可执行权限: $absPath', onLog);
+    _log('Executable permission set: $absPath', onLog);
   }
 
   bool _permissionLost(int mode, int execBits) {
