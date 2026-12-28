@@ -5,29 +5,29 @@ enum ProcessorType {
   none(
     value: 0,
     text: EnumText(
-      title: '不修改 ProcessorType',
-      description: '保持系统默认 CPU 类型显示',
+      title: 'Do not modify ProcessorType',
+      description: 'Keep the system's default CPU type display',
     ),
   ),
   type1537(
     value: 1537,
     text: EnumText(
       title: 'ProcessorType: 1537',
-      description: 'Intel 及 AMD 平台 CPU 名称修改方案一(通常适用于 6 核心及以下 CPU)',
+      description: 'CPU name spoofing method 1 for Intel and AMD platforms (usually for CPUs with 6 cores or fewer)',
     ),
   ),
   type3841(
     value: 3841,
     text: EnumText(
       title: 'ProcessorType: 3841',
-      description: 'Intel 及 AMD 平台 CPU 名称修改方案二(通常适用于 8 核心及以上 CPU)',
+      description: 'CPU name spoofing method 2 for Intel and AMD platforms (usually for CPUs with 8 or more cores)',
     ),
   ),
   type3842(
     value: 3842,
     text: EnumText(
       title: 'ProcessorType: 3842',
-      description: 'Intel 及 AMD 平台 CPU 名称修改备选方案(通常适用于 8 核心及以上 i7、i9 系列 CPU)',
+      description: 'Alternative CPU name spoofing method for Intel and AMD platforms (usually for 8-core or higher i7/i9 CPUs)',
     ),
   );
 
