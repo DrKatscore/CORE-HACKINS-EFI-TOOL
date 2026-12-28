@@ -1,78 +1,70 @@
 # OpenCore Legacy Patcher
+
 ![OpenCore Patcher Logo](images/OC-Patcher.png)
 
-----------
+---
 
+## What is OCLP?
 
-## 什么是 OCLP？
+OpenCore Legacy Patcher (OCLP) is a Python project built around [Acidanthera's OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) and [Lilu](https://github.com/acidanthera/Lilu). It helps supported and unsupported Macs run macOS and unlock features that Apple no longer provides on older hardware.
 
-OpenCore Legacy Patcher(以下简称OCLP,不再赘述) 是一个 Python 项目，围绕 [Acidanthera 的 OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) 和 [Lilu](https://github.com/acidanthera/Lilu) 开发，旨在在受支持和不受支持的 Mac 上运行 macOS 并解锁其功能。它最初由 Dortania 创建并维护，旨在帮助苹果官方不再支持的 Mac 焕发新生，使2007年及更新的设备能够安装和使用macOS Big Sur及更新版本。
+The project was originally created and maintained by Dortania to extend the useful life of older Macs. It enables many Macs from 2007 onward to install and run newer macOS releases, including Big Sur and later versions.
 
-最初的用途（老款白苹果）
+### Original purpose: older genuine Macs
 
-	•	由于 Apple 在 macOS 更新中逐步淘汰了老旧硬件支持，OCLP 诞生的初衷是为 官方不再支持的新 macOS 版本的旧款 Mac 提供补丁，使其能够继续运行最新的 macOS。
-	•	主要提供 启动补丁 和 内核扩展（kexts） 以解决老 Mac 上 显卡驱动、Wi-Fi、USB 设备兼容性 等问题。
+- Adds patches that allow older Macs to run macOS versions no longer officially supported by Apple.
+- Provides boot patches and kernel extensions (kexts) to address graphics, Wi-Fi, USB and other hardware compatibility issues.
 
-后来的发展（黑苹果）
+### Later use: Hackintosh systems
 
-	•	OCLP 的补丁系统不仅适用于老款Apple官方Mac，后来也被Hackintosh（黑苹果）用户用于非官方新系统支持的硬件，例如：
-	•	旧款或 AMD 显卡的驱动补丁
-	•	非官方支持的 Wi-Fi / 蓝牙适配
-	•	USB 设备补丁
+OCLP's patching system is also used by Hackintosh users to enable unsupported hardware, including:
 
-OCLP 结合 OpenCore 的强大功能，使老Mac和 Hackintosh设备(OCLP补丁操作与引导方式无关,Clover,OpenCore都支持)都能更稳定地运行新版本macOS，成为黑苹果社区的重要补丁工具之一。
+- Graphics patches for older GPUs and some AMD GPUs.
+- Wi-Fi and Bluetooth compatibility patches.
+- USB device compatibility patches.
 
-----------
+Combined with OpenCore, OCLP helps older Macs and Hackintosh systems run newer macOS versions more reliably. Its patching process is independent of the bootloader; both Clover and OpenCore can be used.
 
-## OpenCore Legacy Patcher 官方修改版 
+---
 
-点击访问[OpenCore Legacy Patcher 修改版 by JeoJay](https://github.com/JeoJay127/OCLP-X/releases),下载OpenCore-Patcher.pkg
+## Modified OpenCore Legacy Patcher
 
-(可以关注该仓库，第一时间对官方最新版本进行patch更新！)
+Visit the [modified OCLP releases by JeoJay](https://github.com/JeoJay127/OCLP-X/releases) and download `OpenCore-Patcher.pkg`.
 
-----------
+You can follow the repository to receive updates based on newer official releases.
 
-## 官方原版OCLP的重要功能：
+---
 
+## Key features of the official OCLP project
 
-* 支持 macOS Big Sur、Monterey、Ventura、Sonoma 和 Sequoia
-* 原生支持 OTA（在线）系统更新
-* 兼容 Penryn 及更新的 Mac 机型
-* 完全支持 WPA Wi-Fi 及个人热点，适用于 BCM943224 及更新的无线芯片组
-* 支持系统完整性保护（SIP）、FileVault 2、.im4m 安全启动和 Vaulting
-* 在非原生操作系统上支持恢复模式（Recovery OS）、安全模式（Safe Mode）和单用户模式（Single-user Mode）启动
-* 解锁原生 Mac 设备上的 Sidecar 和 AirPlay to Mac 等功能
-* 在非 Apple 存储设备上启用增强的 SATA 和 NVMe 电源管理
-* 无需固件补丁（即 APFS ROM 补丁）
-* 支持 Metal 和非 Metal GPU 的图形加速
+- Supports macOS Big Sur, Monterey, Ventura, Sonoma and Sequoia.
+- Supports native OTA (over-the-air) system updates.
+- Compatible with Penryn and newer Mac models.
+- Supports WPA Wi-Fi and Personal Hotspot on BCM943224 and newer wireless chipsets.
+- Supports System Integrity Protection (SIP), FileVault 2, .im4m Secure Boot and Vaulting.
+- Supports Recovery OS, Safe Mode and Single-user Mode on non-native operating systems.
+- Unlocks features such as Sidecar and AirPlay to Mac on supported genuine Mac hardware.
+- Enables enhanced SATA and NVMe power management on non-Apple storage devices.
+- Does not require firmware patches such as APFS ROM patches.
+- Supports graphics acceleration for Metal and non-Metal GPUs.
 
+---
 
-----------
+## Additional features in the modified OCLP build
 
+- Enhanced support for Intel wireless adapters on macOS Sequoia.
+- Added support for Atheros Wi-Fi adapters and selected older Broadcom Wi-Fi device IDs.
+- Added AppleHDA audio support (required by AppleALC), including macOS Tahoe 26 Beta 2 (26.0-25A5295e) and later releases.
 
-## 修改版OCLP新增功能：
+---
 
-* **增强对 macOS Sequoia 上 Intel 无线网卡的支持(修改版支持)** 
-* **新增对 Atheros WiFi 网卡及部分旧款 Broadcom WiFi 网卡 ID 的支持(修改版支持)**
-* **新增AppleHDA音频支持(AppleALC 所需)，支持macOS Tahoe 26 Beta 2 (26.0-25A5295e)及后续版本**
+## Build and run from source
 
-----------
+See [Build and run from source](https://github.com/JeoJay127/OCLP-X/blob/main/SOURCE.md).
 
+## Acknowledgements
 
-## 从源码运行
-
-要从源码运行本项目，请参考：[从源码构建和运行](https://github.com/JeoJay127/OCLP-X/blob/main/SOURCE.md)
-
-## 鸣谢
-
-* [Dortania](https://github.com/dortania)  
-  * 项目原作者，创建并维护了 OpenCore Legacy Patcher 项目
-
-* [Acidanthera](https://github.com/Acidanthera)  
-  * 提供 OpenCorePkg 以及许多核心 kext 和工具
-
-* [zxystd](https://github.com/zxystd)  
-  * macOS Intel Wi-Fi 适配器内核扩展的开发者
-
-* Apple  
-  * 提供 macOS 及我们在新系统中重新实现的众多 kext、框架和其他二进制文件
+- [Dortania](https://github.com/dortania) — Original creators and maintainers of OpenCore Legacy Patcher.
+- [Acidanthera](https://github.com/Acidanthera) — OpenCorePkg and many core kexts and utilities.
+- [zxystd](https://github.com/zxystd) — Developer of kernel extensions for Intel Wi-Fi adapters on macOS.
+- Apple — macOS and the kexts, frameworks and other binaries that are reimplemented or supported on newer systems.
