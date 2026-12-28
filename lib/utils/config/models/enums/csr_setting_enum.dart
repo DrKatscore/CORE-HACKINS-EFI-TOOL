@@ -11,21 +11,21 @@ enum CsrSetting {
   enabled(
     nvramValue: '00000000',
     text: EnumText(
-      title: '开启SIP增强系统安全性,通常不需要使用OCLP打显卡，WiFi等驱动时,推荐勾选',
+      title: 'Enable SIP for stronger system security. Recommended when OCLP patches for graphics, Wi-Fi and other drivers are not needed.',
     ),
   ),
   partialDisabled(
     nvramValue: '03080000',
     text: EnumText(
-      title: '禁用SIP方案一',
-      description: '非彻底禁用SIP,通常在BigSur等以上系统需要使用OCLP打显卡,WiFi等驱动时,建议勾选',
+      title: 'Disable SIP — Option 1',
+      description: 'Partially disables SIP. Recommended when OCLP patches are needed for graphics, Wi-Fi or other drivers on macOS Big Sur and later.',
     ),
   ),
   fullyDisabled(
     nvramValue: 'FF0F0000',
     text: EnumText(
-      title: '禁用SIP方案二',
-      description: '彻底禁用SIP,通常在BigSur等以上系统需要使用OCLP打显卡,WiFi等驱动时,优先选择此项',
+      title: 'Disable SIP — Option 2',
+      description: 'Fully disables SIP. Prefer this option when OCLP patches are needed for graphics, Wi-Fi or other drivers on macOS Big Sur and later.',
     ),
   );
 
