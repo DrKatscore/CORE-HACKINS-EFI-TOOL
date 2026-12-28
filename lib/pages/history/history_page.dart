@@ -282,7 +282,7 @@ class HistoryPageState extends State<HistoryPage> {
               content: _buildClearAllAction(),
               expander: const Text(
                 'Each EFI generated successfully by CORE HACKINS EFI TOOL is backed up automatically and appears in History.'
-                '如有需要，可以根据这个EFI记录再次编辑调整输出\n\n'
+                'You can reopen any saved EFI record to edit its settings and generate an updated output.\n\n'
                 'This feature requires version 3.0.0 or later and is not compatible with older versions.',
               ),
             ),
