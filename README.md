@@ -235,3 +235,6 @@ RapidEFI 的完善离不开开源社区、黑苹果社区以及许多用户的�
 RapidEFI 仅供学习、研究和个人维护使用。OpenCore、macOS 及相关驱动、补丁均属于各自项目或权利人。请遵守当地法律法规以及相关软件许可协议。
 
 使用本工具生成或修改 EFI 可能导致无法启动、硬件功能异常或数据风险。请在操作前备份重要数据，并优先使用备用 U 盘测试启动。因使用本工具造成的任何损失，需要由使用者自行承担。
+
+
+<!-- Build trigger: keep the CORE HACKINS Windows package workflow active. -->
