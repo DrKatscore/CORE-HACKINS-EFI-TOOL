@@ -76,7 +76,7 @@ class _PlantFormInfoWidgetState extends State<PlantFormInfoWidget> {
     final currentValue = hasInfos ? widget.infos[selectedIndex] : null;
 
     return TitleCard(
-      title: "平台信息:",
+      title: "Platform Information:",
       subTitle: "",
       content: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
@@ -113,8 +113,8 @@ class _PlantFormInfoWidgetState extends State<PlantFormInfoWidget> {
             if (widget.showMobileComet)
               TipSwitch(
                 tip:
-                    "10代Comet Lake架构的U62 CPU(例如: i3-10110U,i5-10210U,i5-10310U,\n i7-10510U,i7-10610U,i7-10710U,i7-10810U),请务必勾选!!!",
-                title: 'U62类型CPU',
+                    "10th-generation Comet Lake U62 CPUs (e.g. i3-10110U, i5-10210U, i5-10310U,\n i7-10510U, i7-10610U, i7-10710U and i7-10810U) must have this option enabled.",
+                title: 'U62 CPU Type',
                 checked: isMobileCometLake,
                 onChanged: (value) {
                   setState(() {
