@@ -22,7 +22,7 @@ class IgpuAdvance extends StatefulWidget {
 
 class _IgpuAdvanceState extends State<IgpuAdvance> {
   static const _categoryDvmt = 'DVMT';
-  static const _categoryMemory = '显存';
+  static const _categoryMemory = 'VRAM';
   static const _categoryOrder = [
     _categoryDvmt,
     _categoryMemory,
