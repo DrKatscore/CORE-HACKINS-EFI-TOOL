@@ -24,7 +24,7 @@ class TouchPad extends StatelessWidget {
       selectedKexts: selectedKexts,
       isMultipleSelection: false,
       allowToggle: true,
-      subTitle: '键盘触摸板驱动',
+      subTitle: 'Keyboard and Touchpad Drivers',
       onChanged: (value) {
         onChanged?.call(value);
       },
