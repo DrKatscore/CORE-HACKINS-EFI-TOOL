@@ -206,7 +206,7 @@ DevicePropertyItem get framebuffer_enable_max_pixel_clock_override =>
       'enable-max-pixel-clock-override',
       'data',
       '01000000',
-      "提高 Intel 核显最大像素时钟上限，解除由驱动上限造成的分辨率或刷新率限制，等效 -igfxmpc。默认上限为 675 MHz，可通过 max-pixel-clock-frequency 调整（单位 Hz）；实际显示能力仍受 GPU、接口、线材和显示器限制。",
+      "Raise the maximum pixel clock limit for Intel integrated graphics to remove driver-imposed resolution or refresh-rate restrictions (equivalent to -igfxmpc). The default limit is 675 MHz and can be adjusted with max-pixel-clock-frequency (in Hz). Actual display capability still depends on the GPU, connector, cable and monitor.",
     );
 DevicePropertyItem get framebuffer_aapl_GfxYTile => _deviceProperty(
       'AAPL,GfxYTile',
@@ -232,79 +232,79 @@ DevicePropertyItem get framebuffer_aapl00_override_no_connect =>
       'AAPL00,override-no-connect',
       'data',
       '',
-      "向AAPL00接口(笔记本通常是内屏)注入显示器EDID,修复该接口黑屏不显示问题(注意:需要在EDID配置页,先注入显示器EDID!可以在工具“核显配置”->“显示器EDID”来补充填写EDID.B560等500系主板,在修复HDMI输出时,必须注入显示器EDID,否则大概率黑屏.某些时候,对于其他Intel平台可能会修复核显花屏,紫屏或黑屏问题)",
+      "Inject the monitor EDID into connector AAPL00 (usually the internal laptop display) to fix a black screen. First enter the EDID on the Display EDID page under Integrated GPU. On 500-series boards such as B560, a real monitor EDID is required when fixing HDMI output; otherwise a black screen is likely. This may also fix artifacts, purple screens or black screens on other Intel platforms.",
     );
 DevicePropertyItem get framebuffer_aapl01_override_no_connect =>
     _deviceProperty(
       'AAPL01,override-no-connect',
       'data',
       '',
-      "向AAPL01接口注入显示器EDID,修复该接口黑屏不显示问题(注意:需要在EDID配置页,先注入显示器EDID!可以在工具“核显配置”->“显示器EDID”来补充填写EDID.B560等500系主板,在修复HDMI输出时,必须注入显示器EDID,否则大概率黑屏.某些时候,对于其他Intel平台可能会修复核显花屏,紫屏或黑屏问题)",
+      "Inject the monitor EDID into connector AAPL01 to fix a black screen. First enter the EDID on the Display EDID page under Integrated GPU. On 500-series boards such as B560, a real monitor EDID is required when fixing HDMI output; otherwise a black screen is likely. This may also fix artifacts, purple screens or black screens on other Intel platforms.",
     );
 DevicePropertyItem get framebuffer_aapl02_override_no_connect =>
     _deviceProperty(
       'AAPL02,override-no-connect',
       'data',
       '',
-      "向AAPL02接口注入显示器EDID,修复该接口黑屏不显示问题(注意:需要在EDID配置页,先注入显示器EDID!可以在工具“核显配置”->“显示器EDID”来补充填写EDID.B560等500系主板,在修复HDMI输出时,必须注入显示器EDID,否则大概率黑屏.某些时候,对于其他Intel平台可能会修复核显花屏,紫屏或黑屏问题)",
+      "Inject the monitor EDID into connector AAPL02 to fix a black screen. First enter the EDID on the Display EDID page under Integrated GPU. On 500-series boards such as B560, a real monitor EDID is required when fixing HDMI output; otherwise a black screen is likely. This may also fix artifacts, purple screens or black screens on other Intel platforms.",
     );
 DevicePropertyItem get framebuffer_enable_lspcon_support => _deviceProperty(
       'enable-lspcon-support',
       'data',
       '01000000',
-      "启用LSPCON支持,核显 DisplayPort 转 HDMI 2.0 输出(需要搭配0~3号端口LSPCON信号转换器,适用于6代 Skylake ~ 10代 Comet Lake, Ice Lake英特尔平台)",
+      "Enable LSPCON support for integrated graphics DisplayPort-to-HDMI 2.0 output. Requires an LSPCON converter on connector 0–3. For 6th-generation Skylake through 10th-generation Comet Lake and Ice Lake Intel platforms.",
     );
 DevicePropertyItem get framebuffer_framebuffer_con0_has_lspcon =>
     _deviceProperty(
       'framebuffer-con0-has-lspcon',
       'data',
       '01000000',
-      "0号端口LSPCON 信号转换器(需要启用LSPCON支持)",
+      "LSPCON signal converter on connector 0 (requires LSPCON support).",
     );
 DevicePropertyItem get framebuffer_framebuffer_con1_has_lspcon =>
     _deviceProperty(
       'framebuffer-con1-has-lspcon',
       'data',
       '01000000',
-      "1号端口LSPCON 信号转换器(需要启用LSPCON支持)",
+      "LSPCON signal converter on connector 1 (requires LSPCON support).",
     );
 DevicePropertyItem get framebuffer_framebuffer_con2_has_lspcon =>
     _deviceProperty(
       'framebuffer-con2-has-lspcon',
       'data',
       '01000000',
-      "2号端口LSPCON 信号转换器(需要启用LSPCON支持)",
+      "LSPCON signal converter on connector 2 (requires LSPCON support).",
     );
 DevicePropertyItem get framebuffer_framebuffer_con3_has_lspcon =>
     _deviceProperty(
       'framebuffer-con3-has-lspcon',
       'data',
       '01000000',
-      "3号端口LSPCON 信号转换器(需要启用LSPCON支持)",
+      "LSPCON signal converter on connector 3 (requires LSPCON support).",
     );
 DevicePropertyItem get framebuffer_fbmem => _deviceProperty(
       'framebuffer-fbmem',
       'data',
       '00009000',
-      "修改framebuffer memory至9M(framebuffer内存大小,会影响高分屏,通常和framebuffer-stolenmem搭配使用)",
+      "Set framebuffer memory to 9 MB. This affects high-resolution displays and is usually used together with framebuffer-stolenmem.",
     );
 DevicePropertyItem get framebuffer_stolenmem_1k => _deviceProperty(
       'framebuffer-stolenmem',
       'data',
       '00003001',
-      "修改stolen memory至19M(适用于1080P屏幕,工具默认值.如果BIOS中有DVMT参数,建议修改至32M及以上。BIOS如果更改了DVMT参数,可以去掉此参数)",
+      "Set stolen memory to 19 MB (for 1080p displays; tool default). If the BIOS has a DVMT setting, set it to 32 MB or higher. If you change DVMT in BIOS, this option can be omitted.",
     );
 DevicePropertyItem get framebuffer_stolenmem_30m => _deviceProperty(
       'framebuffer-stolenmem',
       'data',
       '0000E001',
-      "修改stolen memory至30M",
+      "Set stolen memory to 30 MB.",
     );
 DevicePropertyItem get framebuffer_stolenmem_2k => _deviceProperty(
       'framebuffer-stolenmem',
       'data',
       '00000004',
-      "修改stolen memory至64M(适用于2k或4k屏幕,如果BIOS中有DVMT参数,建议修改至64M或以上。BIOS如果更改了DVMT参数,可以去掉此参数)",
+      "Set stolen memory to 64 MB (for 2K or 4K displays). If the BIOS has a DVMT setting, set it to 64 MB or higher. If you change DVMT in BIOS, this option can be omitted.",
     );
 
 List<DevicePropertyItem> get _enableHdmiCon0FixItems => [
@@ -382,7 +382,7 @@ class IgpuDevicePropertyOption {
 
 const igpuCategoryMemory = 'Graphics Memory / DVMT';
 const igpuCategoryHaswell = '4th-Generation Haswell Options';
-const igpuCategoryIvyBridge = '3代 Ivy Bridge high-resolution display patch (candidate)';
+const igpuCategoryIvyBridge = '3rd-Generation Ivy Bridge High-Resolution Patches';
 const igpuCategorySandyBridge = '2nd-Generation Sandy Bridge High-Resolution Patches';
 const igpuCategoryArrandale = '1st-Generation Arrandale Laptop Patches';
 const igpuCategoryHdmi = 'HDMI / Connector Fixes';
@@ -554,7 +554,7 @@ List<IgpuDevicePropertyOption> selectableIGPUDevicePropertyOptions() {
     _option(
       id: 'ice_lake_4k_clock',
       title:
-          '提高 Intel 核显最大像素时钟上限（等效 -igfxmpc），解除驱动上限造成的分辨率或刷新率限制；默认上限 675 MHz。',
+          'Raise the maximum pixel clock limit for Intel integrated graphics (equivalent to -igfxmpc) to remove driver-imposed resolution or refresh-rate restrictions. The default limit is 675 MHz.',
       category: igpuCategoryCommon,
       items: [framebuffer_enable_max_pixel_clock_override],
     ),
