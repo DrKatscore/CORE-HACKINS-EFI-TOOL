@@ -174,7 +174,7 @@ class ACPITable {
 •	Improves VT-d compatibility on macOS Big Sur and later, especially for hardware using DriverKit drivers.
 •	macOS supports VT-d, but some motherboard or BIOS DMAR tables have compatibility issues that may cause kernel panics, boot hangs or instability while parsing ACPI DMAR (often around AppleACPICPU, IOPCI or AppleVTD log messages).
 •	Supported hardware includes I225 and Aquantia network adapters and some Wi-Fi devices.
-•	需在固件中 Drop 掉原有 DMAR 表，才能加载修补后的表。
+•	The original DMAR table must be dropped in firmware settings before the patched table can load.
 •	Compatible CPUs: any processor that supports VT-d.
 ''',
   };
@@ -229,8 +229,8 @@ class ACPITable {
     'name': 'Check-AOAC',
     'remark': 'Check whether the current machine uses AOAC (diagnostic only; does not generate an SSDT)',
     'note': '''
-•	根据FACP.amlCheck whether the current machine uses AOAC (diagnostic only; does not generate an SSDT)
-•	Note: S3 sleep is supported only on non-AOAC systems. AOAC systems conflict with S3 sleep and do not support it.AOAC机器常见于笔记本
+•	Checks whether the current machine uses AOAC by examining FACP.aml (diagnostic only; does not generate an SSDT).
+•	Note: S3 sleep is supported only on non-AOAC systems. AOAC systems, commonly found in laptops, do not support S3 sleep.
 •	If an AOAC system enters S3 sleep, it may fail to wake and appear frozen, requiring a forced shutdown. Disabling S3 sleep is recommended.
 •	For AOAC systems, consider these options:
   1. Unlock the BIOS and disable AOAC (usually difficult, but the most stable solution).
@@ -313,7 +313,7 @@ class ACPITable {
     'name': 'SSDT-GPU-SPOOF',
     'remark': 'GPU device ID mapping',
     'note': '''
-• 用于 AMD GPU device ID mapping场景，通过 ACPI 注入兼容设备 ID，让系统加载对应图形驱动。
+• For AMD GPU device ID mapping. Injects a compatible device ID through ACPI so the system can load the corresponding graphics driver.
 • Use only for models explicitly marked as requiring device ID mapping in RapidEFI compatibility data.
 ''',
   };
