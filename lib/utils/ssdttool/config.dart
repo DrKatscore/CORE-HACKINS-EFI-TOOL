@@ -11,13 +11,13 @@ enum ACPIMatchMode {
 
 /// ACPI 匹配模式扩展
 extension ACPIMathModeExtension on ACPIMatchMode {
-  String get value => ["最宽松", "仅长度", "表ID和长度,禁用标准化头部", "表ID和长度,启用标准化头部"][index];
+  String get value => ["Least Strict", "Length Only", "Table ID and Length (Header Normalization Off)", "Table ID and Length (Header Normalization On)"][index];
 }
 
 enum PlistType { openCore, clover, unknown }
 
 extension PlistTypeExtension on PlistType {
-  String get value => ['OpenCore', 'Clover', '未知'][index];
+  String get value => ['OpenCore', 'Clover', 'Unknown'][index];
 }
 
 final osiStrings = {
@@ -49,25 +49,25 @@ final osiStrings = {
 final PNLFUIDs = [
   {
     "UID": 14,
-    "Platform": "Intel第1代Arrandale,第2代Sandy Bridge,第3代Ivy Bridge",
+    "Platform": "Intel 1st-generation Arrandale, 2nd-generation Sandy Bridge and 3rd-generation Ivy Bridge",
     "PWMMax": "0x0710",
   },
-  {"UID": 15, "Platform": "Intel第4代Haswell,第5代Broadwell", "PWMMax": "0x0AD9"},
+  {"UID": 15, "Platform": "Intel 4th-generation Haswell and 5th-generation Broadwell", "PWMMax": "0x0AD9"},
   {
     "UID": 16,
-    "Platform": "Intel第6代Skylake,第7代Kaby Lake, 某些第4代Haswell",
+    "Platform": "Intel 6th-generation Skylake, 7th-generation Kaby Lake and some 4th-generation Haswell systems",
     "PWMMax": "0x056C",
   },
-  {"UID": 17, "Platform": "自定义亮度,通常用于一些非标准设备或特殊需求设置", "PWMMax": "0x07A1"},
-  {"UID": 18, "Platform": "自定义亮度,通常用于一些非标准设备或特殊需求设置", "PWMMax": "0x1499"},
+  {"UID": 17, "Platform": "Custom brightness configuration, usually for non-standard devices or special requirements", "PWMMax": "0x07A1"},
+  {"UID": 18, "Platform": "Custom brightness configuration, usually for non-standard devices or special requirements", "PWMMax": "0x1499"},
   {
     "UID": 19,
-    "Platform": "Intel第8代CoffeeLake ~ 10代,以及AMD笔记本",
+    "Platform": "Intel 8th-generation Coffee Lake through 10th-generation systems, and AMD laptops",
     "PWMMax": "0xFFFF",
   },
   {
     "UID": 99,
-    "Platform": "其他（需要自定义 applbkl-name / applbkl-data 设备属性）,可能不受支持",
+    "Platform": "Other (requires custom applbkl-name / applbkl-data device properties); may not be supported",
     "PWMMax": "",
   },
 ];
