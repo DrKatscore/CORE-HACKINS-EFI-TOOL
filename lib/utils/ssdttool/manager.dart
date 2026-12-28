@@ -287,14 +287,14 @@ class ACPIToolManager {
         await executor(context: ctx, action: action);
         await Log.yieldToUi();
       } catch (e) {
-        onError?.call('执行失败: $action, 错误: $e');
+        onError?.call('Execution failed: $action. Error: $e');
       } finally {
         if (generateSleepHook && dependencySsdtName != null) {
           await _rebuildSleepHookFromOutput(outputFolder);
         }
       }
     } else {
-      onError?.call('不支持的补丁操作: $action');
+      onError?.call('Unsupported patch operation: $action');
     }
   }
 
@@ -619,7 +619,7 @@ class ACPIToolManager {
   String? getPlistType(String plistPath, {Function(String)? onError}) {
     final result = _merge.getPlistInfo(plistPath);
     if (result.$3 != null) {
-      onError?.call('获取 plist 类型失败: ${result.$3}');
+      onError?.call('Failed to determine plist type: ${result.$3}');
     }
     return result.$1.value;
   }
