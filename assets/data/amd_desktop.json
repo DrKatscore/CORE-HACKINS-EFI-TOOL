@@ -14,10 +14,10 @@
         "last_supported": "macOS 12 Monterey",
         "oclp_supported": "macOS Tahoe 26",
         "note": [
-            "AMD Bulldozer架构的首款处理器于2011年发布，采用32纳米制程技术,主要用于其桌面和服务器处理器产品线",
-            "Bulldozer架构的CPU,主要面向桌面端,比较典型的处理器包括AMD Athlon X4 760K , A8 5600k, FX4300,FX6300,FX8150,FX8350等",
-            "AMD Jaguar架构的首款处理器于2013年发布，采用28纳米制程技术",
-            "Jaguar架构的CPU,主要面向笔记本移动端,比较典型的处理器包括A4-5000,A6-5200,A8-6410,A10-5745M等"
+            "The first AMD Bulldozer processors launched in 2011 using a 32 nm process and were used mainly in desktop and server product lines.",
+            "Bulldozer CPUs target desktop systems. Typical models include AMD Athlon X4 760K, A8 5600K, FX4300, FX6300, FX8150 and FX8350.",
+            "The first AMD Jaguar processors launched in 2013 and were manufactured using a 28 nm process.",
+            "Jaguar架构的CPU,主要面向笔记本移动端,比较Typical processors include A4-5000, A6-5200, A8-6410 and A10-5745M."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/AMD/fx.html",
@@ -32,12 +32,12 @@
                         "IOMMU"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "串行/COM端口",
-                        "并行端口",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭，启用此选项时通常会出现GPU错误/停顿，如gIO）",
-                        "AMD主板上的IOMMU功能也称为AMD-Vi虚拟化"
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Serial / COM Port",
+                        "Parallel Port",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "IOMMU on AMD motherboards is also known as AMD-Vi virtualization"
                     ]
                 },
                 "enable": {
@@ -48,14 +48,14 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "Above 4G Decoding（如果找不到此选项，则添加npci=0x3000到boot-args中，此选项和npci不能同时启用。）",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
-                        "SATA模式：AHCI"
+                        "Above 4G Decoding (if this option is unavailable, add npci=0x3000 to boot-args; do not enable this option and npci at the same time)",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
@@ -78,11 +78,11 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Ryzen锐龙2000~5000系列核显使用三方开发者NootedRed驱动,显示支持Metal,但不支持VDA硬解",
-            "NootedRed支持整个 Vega Raven ASIC 家族（涵盖 Ryzen 1xxx 系列（Athlon Silver/Gold）到 Ryzen 5xxx,以及 7x30 系列",
-            "支持 macOS Catalina 10.15 ~ macOS Tahoe 26,对于某个大版本号macOS,特别是macOS Big Sur,建议选择比较新的macOS Big Sur版本号(例如macOS Big Sur 11.6),早期macOS Big Sur版本号,例如macOS Big Sur 11.0,可能并不支持",
-            "锐龙2000~5000系列核显可以降低使用OpenGL渲染,正常使用QQ,Edge,Chrome浏览器",
-            "建议在BIOS设置中将AMD核显显存尽量修改至2G及以上(根据自己主板和内存权衡,没有修改设置地方,可以考虑使用U盘工具修改BIOS显存设置)"
+            "Integrated graphics in Ryzen 2000–5000 series processors use the third-party NootedRed driver. Metal is supported, but VDA hardware decoding is not.",
+            "NootedRed supports the Vega Raven ASIC family, covering Ryzen 1xxx (Athlon Silver/Gold) through Ryzen 5xxx and 7x30 series.",
+            "Supports macOS Catalina 10.15 through macOS Tahoe 26. For major releases such as macOS Big Sur, choose a newer point release (for example, Big Sur 11.6); early releases such as 11.0 may not be supported.",
+            "Integrated graphics on Ryzen 2000–5000 series can use reduced OpenGL rendering and should run browsers such as Edge and Chrome normally.",
+            "In BIOS, allocate at least 2 GB of memory to AMD integrated graphics if possible. Consider motherboard and RAM limits; if no BIOS option is available, a USB-based BIOS configuration utility may be required."
         ],
         "config": {
             "refer": "https://dortania.github.io/OpenCore-Install-Guide/AMD/zen.html",
@@ -98,13 +98,13 @@
                         "IOMMU"
                     ],
                     "ch": [
-                        "快速启动",
-                        "安全启动",
-                        "Re-Size BAR Support (通常位于高级>PCI 子系统. 此项一般存在于新平台2020年之后的bios中)",
-                        "串行/COM端口",
-                        "并行端口",
-                        "兼容性支持模块（CSM）（在大多数情况下必须关闭，启用此选项时通常会出现GPU错误/停顿，如gIO）",
-                        "AMD主板上的IOMMU功能也称为AMD-Vi虚拟化"
+                        "Fast Boot",
+                        "Secure Boot",
+                        "Re-Size BAR Support (usually under Advanced → PCI Subsystem; generally available on newer platforms with BIOS versions from 2020 onward)",
+                        "Serial / COM Port",
+                        "Parallel Port",
+                        "Compatibility Support Module (CSM) (usually must be disabled; enabling it may cause GPU errors or stalls such as gIO)",
+                        "IOMMU on AMD motherboards is also known as AMD-Vi virtualization"
                     ]
                 },
                 "enable": {
@@ -115,14 +115,14 @@
                         "SATA Mode: AHCI"
                     ],
                     "ch": [
-                        "Above 4G Decoding（如果找不到此选项，则添加npci=0x3000到boot-args中，此选项和npci不能同时启用。）",
-                        "EHCI/XHCI 切换",
-                        "操作系统类型：Windows 8.1/10 UEFI模式（某些主板可能需要选择“其他操作系统”）",
-                        "SATA模式：AHCI"
+                        "Above 4G Decoding (if this option is unavailable, add npci=0x3000 to boot-args; do not enable this option and npci at the same time)",
+                        "EHCI/XHCI Hand-off",
+                        "OS Type: Windows 8.1/10 UEFI Mode (some motherboards may require selecting Other OS)",
+                        "SATA Mode: AHCI"
                     ]
                 },
                 "custom": [
-                    "主板开启AHCI,关闭CSM,关闭安全引导,OS类型选其他"
+                    "Enable AHCI, disable CSM and Secure Boot, and set OS Type to Other OS"
                 ]
             }
         }
