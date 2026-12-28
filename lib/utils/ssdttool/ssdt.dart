@@ -3104,7 +3104,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SsdtUsbx", 0x00001000)
       if (cpuName != null && cpuName.isNotEmpty) {
         Log("=> Found Processor: $cpuName");
 
-        Log("正在创建 $ssdtName.dsl...");
+        Log("Creating $ssdtName.dsl...");
 
         var ssdt =
             """
@@ -3534,7 +3534,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PMCR", 0x00001000)
     final acpi = {"Comment": comment, "Enabled": true, "Path": "$ssdtName.aml"};
     final patches = rtcDict["patches"] ?? [];
     makePlist(acpi: acpi, patches: patches, replace: true);
-    Log("正在创建 $ssdtName.dsl...");
+    Log("Creating $ssdtName.dsl...");
 
     String ssdt = """
 
@@ -3725,7 +3725,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PMCR", 0x00001000)
     final acpi = {"Comment": comment, "Enabled": true, "Path": "$ssdtName.aml"};
     final patches = awacDict["patches"] ?? [];
     makePlist(acpi: acpi, patches: patches, replace: true);
-    Log("正在创建 $ssdtName.dsl...");
+    Log("Creating $ssdtName.dsl...");
 
     String ssdt = """
     DefinitionBlock ("", "SSDT", 2, "RAPID", "AWAC", 0x00000000)
@@ -3919,7 +3919,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PMCR", 0x00001000)
     }
     Log("");
     final ssdtName = "SSDT-RHUB";
-    Log("正在创建 $ssdtName.dsl...");
+    Log("Creating $ssdtName.dsl...");
     final acpi = {
       "Comment": "Disable USB RHUB/HUBN/URTH and rename devices",
       "Enabled": true,
@@ -4183,7 +4183,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "UsbRHUB", 0x00001000)
       return;
     }
     final String ssdtName = "SSDT-Bridge";
-    Log("正在创建 $ssdtName.dsl...");
+    Log("Creating $ssdtName.dsl...");
     final pad = '    ';
     String ssdt = '''
 // Source and info from:
@@ -4320,7 +4320,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PCIBRG", 0x00000000)
   /// 光线传感器 (适用于笔记本)
   Future<void> _ssdtALS0() async {
     if (!await ensureDSDT()) return;
-    Log("正在定位 ACPI0008（ALS）设备…");
+    Log("Locating the ACPI0008 (ALS) device…");
     var sortedTables = sortedNicely(d.acpiTables.keys.toList());
     final String ssdtName = "SSDT-ALS0";
     for (var tableName in sortedTables) {
@@ -4329,8 +4329,8 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PCIBRG", 0x00000000)
       // 尝试在当前表格中查找任何环境光传感器设备
       var als = d.getDevicePathsWithHid(hid: "ACPI0008", table: table);
       if (als.isNotEmpty) {
-        Log("=> 在$tableName 表: ${als[0][0]} 处找到ALS设备!");
-        Log("=> 不需要仿冒!\n");
+        Log("=> Found an ALS device at ${als[0][0]} in table $tableName!");
+        Log("=> Emulation is not required!\n");
 
         var sta = getStaVar(
           varS: '',
@@ -4341,7 +4341,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PCIBRG", 0x00000000)
         );
         if (sta['patches'] != null && sta['patches'].isNotEmpty) {
           if (staNeedsPatching(sta, table)) {
-            Log("正在创建 $ssdtName.dsl...");
+            Log("Creating $ssdtName.dsl...");
             var ssdt = """
   DefinitionBlock ("", "SSDT", 2, "RAPID", "ALS0", 0x00000000)
   {
@@ -4383,18 +4383,18 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PCIBRG", 0x00000000)
             makePlist(acpi: acpi, patches: sta["patches"] ?? []);
             return;
           } else {
-            Log("已正确启用_STA,无需补丁！\n");
+            Log("_STA is already enabled correctly. No patch is required!\n");
           }
         } else {
-          Log("未找到，不需要补丁!\n");
+          Log("Not found. No patch is required!\n");
         }
         return;
       }
     }
 
     /// 没有找到任何 ALS 设备
-    Log("未找到 ACPI0008（ALS）设备, 需要仿冒设备…");
-    Log("正在创建 $ssdtName.dsl...");
+    Log("No ACPI0008 (ALS) device found. Device emulation is required…");
+    Log("Creating $ssdtName.dsl...");
     var ssdt = """//
 // Original source from:
 // https://github.com/acidanthera/OpenCorePkg/blob/master/Docs/AcpiSamples/Source/SSDT-ALS0.dsl
@@ -4456,12 +4456,12 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "ALS0", 0x00000000)
       }
     });
     final String ssdtName = "SSDT-XOSI";
-    Log("正在检测XOSI方案...");
+    Log("Detecting the XOSI method...");
     if (targetString == null ||
         targetString.isEmpty ||
         !osiStrings.containsKey(targetString)) {
       if (highestOsi != null && highestOsi!.isNotEmpty) {
-        Log("=> 已自动检测到：$highestOsi（${osiStrings[highestOsi]}）");
+        Log("=> Automatically detected: $highestOsi (${osiStrings[highestOsi]})");
       }
       // 自动选择默认项
       if (highestOsi != null && highestOsi!.isNotEmpty) {
@@ -4524,12 +4524,12 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "XOSI", 0x00001000)
     }
 }""";
 
-    Log("正在检查 OSID 方法…");
+    Log("Checking the OSID method…");
     List osid = d.getMethodPaths(obj: "OSID");
     List<Map<String, String>> patches = [];
 
     if (osid.isNotEmpty) {
-      Log("=> 在偏移量 ${osid[0][1]} 处找到了 ${osid[0][0]} 方法");
+      Log("=> Found method ${osid[0][0]} at offset ${osid[0][1]}");
       patches.add({
         "Comment":
             "OSID to XSID rename - must come before _OSI to XOSI rename!",
@@ -4537,9 +4537,9 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "XOSI", 0x00001000)
         "Replace": "58534944",
       });
     } else {
-      Log("=> 未找到，无需将 OSID 重命名为 XSID");
+      Log("=> Not found. OSID does not need to be renamed to XSID.");
     }
-    Log("正在创建 _OSI 到 XOSI 的重命名…");
+    Log("Creating the _OSI-to-XOSI rename…");
     patches.add({
       "Comment": "_OSI to XOSI rename - requires $ssdtName.aml",
       "Find": "5F4F5349",
@@ -4563,7 +4563,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "XOSI", 0x00001000)
     String? tablePath,
   }) async {
     if (!checkIasl()) return null;
-    Log("正在查找 $tableSignature 表…");
+    Log("Searching for the $tableSignature table…");
     Map<String, dynamic>? table;
     // 如果未传入 ACPI 表路径,则从已加载的 ACPI 表中查找
     if (tablePath == null || tablePath.isEmpty) {
@@ -4626,18 +4626,18 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "XOSI", 0x00001000)
   }) async {
     final targetTable = await loadTable(tableSignature, tablePath: tablePath);
     if (targetTable == null) return (false, {});
-    Log("已找到 $tableSignature 表,正在验证签名…");
+    Log("Found the $tableSignature table. Validating its signature…");
     bool gotSig = false;
     final List<String> lines = targetTable['lines'] ?? [];
     for (var l in lines) {
       if (l.contains('Signature : "$tableSignature"')) {
-        Log("=> $tableSignature 表签名验证通过!");
+        Log("=> The $tableSignature table signature is valid!");
         gotSig = true;
         break;
       }
     }
     if (!gotSig) {
-      Log.warning("=> 未找到，似乎不是一个有效的 $tableSignature 表!\n");
+      Log.warning("=> Not found. This does not appear to be a valid $tableSignature table!\n");
     }
     return (gotSig, targetTable);
   }
@@ -4651,14 +4651,14 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "XOSI", 0x00001000)
     );
     if (!valid) return;
     final String valueToCauseReset = 'Value to cause reset';
-    Log("正在检查 $valueToCauseReset 值…");
+    Log("Checking the $valueToCauseReset value…");
     List<String> lines = table['lines'] ?? [];
     String valueCauseReset = findFacpField(lines, '$valueToCauseReset :');
     if (valueCauseReset.isEmpty) {
-      Log.warning("未找到 $valueToCauseReset 值! 已终止操作!");
+      Log.warning("The $valueToCauseReset value was not found. Operation aborted!");
       return;
     }
-    Log("获取到 $valueToCauseReset 值 : $valueCauseReset");
+    Log("Retrieved $valueToCauseReset value: $valueCauseReset");
 
     // 提取 Reset Register Address（通常在前面两行）
     String addressValue = "";
@@ -4672,16 +4672,16 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "XOSI", 0x00001000)
     }
 
     if (addressValue.isEmpty) {
-      Log.warning("未找到 Reset Register Address 值! 已终止操作!");
+      Log.warning("Reset Register Address value not found. Operation aborted!");
       return;
     }
-    Log("获取到 Reset Register Address 值 : $addressValue");
+    Log("Retrieved Reset Register Address value: $addressValue");
 
     final findAddrHeader = util.splitHexStringIntoReversedChunks(addressValue);
     final findAddress = "$findAddrHeader$valueCauseReset";
     final replaceAddress = "${findAddrHeader}0E";
 
-    Log("需要修补的ACPI 补丁如下: ");
+    Log("ACPI patches to be applied:");
     Log("=>       Find : $findAddress");
     Log("=> Replace : $replaceAddress");
 
@@ -4707,7 +4707,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "XOSI", 0x00001000)
     );
     if (!valid) return;
 
-    Log("正在修补 APIC 表…");
+    Log("Patching the APIC table…");
     int processorIndex = 0;
     final lines = List<String>.from(table['lines'] ?? []);
     final int apicLength = lines.length;
@@ -4744,17 +4744,17 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "XOSI", 0x00001000)
               .split(', ')[1]
               .substring(2);
         } catch (_) {
-          Log.warning("无法解析 $tableName 中的 Processor ID，终止修补");
+          Log.warning("Unable to parse the Processor ID in $tableName. Patching aborted.");
           return;
         }
 
         /// 第一个 CPU 已匹配,直接退出
         if (processorIndex == 0 && apicProcessorId == processorId) {
-          Log.warning("在 $tableName 中第一个 CPU 已匹配, 无需修补 APIC 表!");
+          Log.warning("The first CPU in $tableName already matches. No APIC table patch is required!");
           return;
         }
 
-        Log("=> 修正 APIC Processor ID: $apicProcessorId → $processorId");
+        Log("=> Correcting APIC Processor ID: $apicProcessorId → $processorId");
 
         /// 修补 Processor ID
         lines[idLineIndex] =
@@ -4766,10 +4766,10 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "XOSI", 0x00001000)
       }
     }
     if (ssdt.isEmpty) {
-      Log.warning("=> 未找到 Processor 匹配项! 已终止操作!");
+      Log.warning("=> No matching Processor entry found. Operation aborted!");
       return;
     }
-    Log("=> APIC 表修补完成!");
+    Log("=> APIC table patching completed!");
     final String ssdtName = "SSDT-APIC";
     Log("正在创建 $ssdtName.dsl…");
     writeSSDT(ssdtName, ssdt);
@@ -4803,7 +4803,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "XOSI", 0x00001000)
     int regionCount = 0;
     List<String> newDMAR = [];
     List<String> lines = table['lines'] ?? [];
-    Log("正在检查 DMAR 表保留内存区域…");
+    Log("Checking reserved memory regions in the DMAR table…");
     for (var line in lines) {
       if (line.contains("Subtable Type : 0001 [Reserved Memory Region]")) {
         regionCount++;
@@ -4841,11 +4841,11 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "XOSI", 0x00001000)
     }
 
     if (regionCount == 0) {
-      Log("=> 未发现保留内存区域, 无需修补 DMAR!\n");
+      Log("=> No reserved memory regions found. DMAR patching is not required!\n");
       return;
     }
     final String ssdtName = "SSDT-DMAR";
-    Log("发现 $regionCount 个保留内存区域, 正在生成新表…");
+    Log("Found $regionCount reserved memory region(s). Generating a new table…");
     writeSSDT(ssdtName, newDMAR.join("\n"));
     final acpi = {
       "Comment":
@@ -4876,26 +4876,26 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "XOSI", 0x00001000)
   Future<void> _ssdtIMEI({String? fakeid}) async {
     if (!await ensureDSDT()) return;
     if (fakeid == null) {
-      Log.warning("请选择IMEI补丁!");
+      Log.warning("Please select the IMEI patch!");
       return;
     }
-    Log("正在通过地址 0x00160000 查找 IMEI 设备...");
+    Log("Searching for the IMEI device at address 0x00160000...");
     ({String busParent, String busPath, String tableName})? imei = getDevAtAdr(
       targetAdr: 0x00160000,
     );
     if (imei != null && imei.busParent.isNotEmpty) {
-      Log.warning("=> 已在 ${imei.busPath} 找到 IMEI 设备, 无需桥接仿冒!已终止操作！");
+      Log.warning("=> An IMEI device was found at ${imei.busPath}. Bridge emulation is not required. Operation aborted!");
       Log("");
       return;
     }
-    Log("未找到 IMEI 设备, 需要仿冒该设备…");
-    Log("正在校验父设备...");
-    Log("正在寻找位于 0x00020000 的 iGPU 设备…");
+    Log("IMEI device not found. Device emulation is required…");
+    Log("Validating the parent device...");
+    Log("Searching for the iGPU device at 0x00020000…");
     dynamic parent;
     var igpu = getDevAtAdr(targetAdr: 0x00020000);
     if (igpu == null || igpu.busParent.isEmpty) {
-      Log("=> 未找到 iGPU 设备!");
-      Log("正在尝试定位 PCI 根设备...");
+      Log("=> iGPU device not found!");
+      Log("Attempting to locate the PCI root device...");
       var pciRoots = [];
       for (var tableName in sortedNicely(d.acpiTables.keys.toList())) {
         var table = d.acpiTables[tableName];
@@ -4907,26 +4907,26 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "XOSI", 0x00001000)
         }
       }
       if (pciRoots.isEmpty) {
-        Log.warning("=> 未找到 PCI 根设备!已终止操作!");
+        Log.warning("=> PCI root device not found. Operation aborted!");
         return;
       }
       parent = pciRoots[0][0];
-      Log("=> 找到 PCI 根设备: $parent");
+      Log("=> Found PCI root device: $parent");
     } else {
-      Log("=> 找到 iGPU 设备: ${igpu.busPath}");
+      Log("=> Found iGPU device: ${igpu.busPath}");
       parent = igpu.busParent;
-      Log("=> 使用父设备: $parent");
+      Log("=> Using parent device: $parent");
     }
-    Log("正在收集仿冒device-id方案…");
+    Log("Collecting spoofed device-ID options…");
     if (fakeid.toUpperCase() == '3A1E') {
-      Log("=> 仿冒为7系主板IMEI (device-id: $fakeid),以匹配第3代 Ivy Bridge处理器");
+      Log("=> Spoofing as a 7-series motherboard IMEI (device-id: $fakeid) to match 3rd-generation Ivy Bridge processors");
     } else if (fakeid.toUpperCase() == '3A1C') {
-      Log("=> 仿冒为6系主板IMEI (device-id: $fakeid),以匹配第2代Sandy Bridge处理器");
+      Log("=> Spoofing as a 6-series motherboard IMEI (device-id: $fakeid) to match 2nd-generation Sandy Bridge processors");
     } else {
-      Log.warning("=> 未启用 SSDT 仿冒 IMEI，必须通过 DeviceProperties 设置 device-id!");
+      Log.warning("=> SSDT IMEI emulation is not enabled. You must set device-id through DeviceProperties!");
     }
     final String ssdtName = "SSDT-IMEI";
-    Log("正在创建 $ssdtName.dsl...");
+    Log("Creating $ssdtName.dsl...");
     String ssdt = "";
     if (fakeid.isEmpty) {
       ssdt = """
@@ -5003,19 +5003,19 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
   Future<void> _ssdtUNC() async {
     if (!await ensureDSDT()) return;
 
-    Log("正在查找 UNC (PNP0A03) 设备...");
+    Log("Searching for UNC (PNP0A03) devices...");
     final devices = d.getDevicePathsWithHid(hid: "PNP0A03");
 
     if (devices.isEmpty ||
         devices[0].isEmpty ||
         !devices[0].first.split('.').last.startsWith('UNC')) {
-      Log.warning("未找到 UNC (PNP0A03) 设备!无需 SSDT-UNC 补丁!已终止操作！\n");
+      Log.warning("No UNC (PNP0A03) device found. SSDT-UNC is not required. Operation aborted!\n");
       return;
     }
 
-    Log("=> 共找到 ${devices.length} 个 UNC 设备");
+    Log("=> Found ${devices.length} UNC device(s)");
     for (int i = 0; i < devices.length; i++) {
-      Log("=> 第 ${i + 1} 个 UNC 设备: ${devices[i].first}");
+      Log("=> UNC device ${i + 1}: ${devices[i].first}");
     }
 
     final String ssdtName = "SSDT-UNC";
@@ -5035,13 +5035,13 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
 
       final staMethod = d.getMethodPaths(obj: "$devicePath._STA");
 
-      Log("=> 检查 $devName: _STA 方法是否存在");
+      Log("=> Checking whether the _STA method exists for $devName");
 
       final bool hasSta = staMethod.isNotEmpty;
       hasStaMap[devicePath] = hasSta;
 
       if (!hasSta) {
-        Log.warning("=> $devName: _STA 方法不存在!");
+        Log.warning("=> $devName: _STA method not found!");
         continue;
       }
 
@@ -5403,7 +5403,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
     }
 
     final ssdtName = "SSDT-SleepHook";
-    Log("正在创建 $ssdtName.dsl...");
+    Log("Creating $ssdtName.dsl...");
 
     final buffer = StringBuffer();
     buffer.writeln(
@@ -5543,7 +5543,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       Log("=> 根作用域 WLED 已被占用，改用 $hookMethod。");
     }
     final ssdtName = "SSDT-LED";
-    Log("正在创建 $ssdtName.dsl...");
+    Log("Creating $ssdtName.dsl...");
     final ssdt =
         '''
  DefinitionBlock ("", "SSDT", 1, "RAPID", "LED", 0x00000000)
@@ -5605,7 +5605,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       Log("=> 根作用域 WSCN 已被占用，改用 $hookMethod。");
     }
     final ssdtName = "SSDT-WakeScreen";
-    Log("正在创建 $ssdtName.dsl...");
+    Log("Creating $ssdtName.dsl...");
     String ssdt =
         '''
   DefinitionBlock("", "SSDT", 2, "RAPID", "WakeS", 0x00000000)
@@ -5902,7 +5902,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
     }
 
     final ssdtName = "SSDT-LID";
-    Log("正在创建 $ssdtName.dsl...");
+    Log("Creating $ssdtName.dsl...");
     final ssdt =
         '''
 DefinitionBlock("", "SSDT", 2, "RAPID", "LID", 0x00000000)
@@ -6906,14 +6906,14 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
     if (!checkIasl()) return;
     final String ssdtName = "SSDT-IMEI";
     Log("Generating precompiled $ssdtName.dsl...");
-    Log("正在收集仿冒device-id方案…");
+    Log("Collecting spoofed device-ID options…");
     String ssdt = Prebuilt.ssdtIMEIFakeId;
     if (fakeid?.toUpperCase() == '3A1E') {
-      Log("=> 仿冒为7系主板IMEI (device-id: $fakeid),以匹配第3代 Ivy Bridge处理器");
+      Log("=> Spoofing as a 7-series motherboard IMEI (device-id: $fakeid) to match 3rd-generation Ivy Bridge processors");
     } else if (fakeid?.toUpperCase() == '3A1C') {
-      Log("=> 仿冒为6系主板IMEI (device-id: $fakeid),以匹配第2代Sandy Bridge处理器");
+      Log("=> Spoofing as a 6-series motherboard IMEI (device-id: $fakeid) to match 2nd-generation Sandy Bridge processors");
     } else {
-      Log.warning("=> 未启用 SSDT 仿冒 IMEI，必须通过 DeviceProperties 设置 device-id!");
+      Log.warning("=> SSDT IMEI emulation is not enabled. You must set device-id through DeviceProperties!");
       ssdt = Prebuilt.ssdtIMEI;
     }
     ssdt = ssdt.replaceAll(
@@ -7093,7 +7093,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "CPUR", 0x00003000)
     }
 
     final ssdtName = "SSDT-$type-DISABLE-$disableMethod";
-    Log('正在创建 $ssdtName.dsl...');
+    Log('Creating $ssdtName.dsl...');
     Log('=> 需要屏蔽的 $type 设备路径:  $pciPath');
     Log('=> 屏蔽方法: $disableMethod 方法');
 
@@ -11509,7 +11509,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SBUSMCHC", 0x00000000)
     }
 
     String ssdtName = "SSDT-$deviceId-GPU-SPOOF";
-    Log("正在创建 $ssdtName.dsl...");
+    Log("Creating $ssdtName.dsl...");
     Log("=> 显卡设备路径:  $gpuPath");
     Log("=> 仿冒显卡ID:  $deviceId");
     Log("=> 仿冒显卡名称:  $fakeModel");
