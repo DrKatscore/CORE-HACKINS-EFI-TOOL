@@ -42,10 +42,10 @@ class _LaptopWidgetState extends State<LaptopWidget> {
   final bool showScrollButtons = true;
 
   final List<String> titles = const [
-    '键盘触摸板驱动',
-    '电池驱动',
-    '传感器驱动',
-    '其他修复',
+    'Keyboard and Touchpad Drivers',
+    'Battery Drivers',
+    'Sensor Drivers',
+    'Other Fixes',
   ];
 
   final List<IconData> iconDatas = const [
@@ -151,8 +151,8 @@ class _LaptopWidgetState extends State<LaptopWidget> {
     );
 
     return TitleCard(
-      title: '笔记本相关驱动:',
-      subTitle: '(主要用于笔记本)',
+      title: 'Laptop Drivers:',
+      subTitle: '(Primarily for laptops)',
       expander: SizedBox(
         height: 380,
         child: TabView(
