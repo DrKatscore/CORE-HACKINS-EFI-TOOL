@@ -6,21 +6,21 @@ enum UIScale {
     nvramValue: '00',
     text: EnumText(
       title: '',
-      description: '自适应显示器,根据显示器分辨率自动调整 OpenCore 引导界面的显示比例',
+      description: 'Adaptive display: automatically adjust the OpenCore boot interface scale to the monitor resolution',
     ),
   ),
   scale01(
     nvramValue: '01',
     text: EnumText(
       title: '',
-      description: '标准分辨率显示器,适用于 720p、1080p、1440p 等标准分辨率显示器',
+      description: 'Standard-resolution display: for 720p, 1080p, 1440p and other standard resolutions',
     ),
   ),
   scale02(
     nvramValue: '02',
     text: EnumText(
       title: '',
-      description: '高分辨率显示器,适用于 4K、5K 等高分辨率显示器(可以有效改善高分屏OpenCore引导页面UI元素过小的问题)',
+      description: 'High-resolution display: for 4K, 5K and higher resolutions; helps prevent OpenCore boot UI elements from appearing too small',
     ),
   );
 
