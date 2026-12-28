@@ -99,7 +99,7 @@ String networkAdapterType({
   String? name,
 }) {
   final normalizedName = safeStr(name).toLowerCase();
-  if (normalizedName.isEmpty) return '未知';
+  if (normalizedName.isEmpty) return 'Unknown';
 
   if (normalizedName.contains('wi-fi') ||
       normalizedName.contains('802.11') ||
@@ -111,7 +111,7 @@ String networkAdapterType({
     return 'WiFi';
   }
 
-  return '有线网卡';
+  return 'Ethernet Adapter';
 }
 
 String deviceIdPart(String deviceId) {
