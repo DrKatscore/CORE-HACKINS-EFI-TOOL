@@ -14,7 +14,7 @@ class _TahoeGuideState extends State<TahoeGuide> {
   Widget build(BuildContext context) {
     return MarkdownPage(
         showAppBar: true,
-        title: "macOS Tahoe 26 指南",
+        title: "macOS Tahoe 26 Guide",
         loadMarkdown: rootBundle.loadString,
         mdPath: 'assets/tahoe/tahoe.md');
   }
