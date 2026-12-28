@@ -51,7 +51,7 @@ class _IgpuWidgetState extends State<IgpuWidget> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    tabName = ["基础配置", "高级配置", "接口定制", "显示器EDID"];
+    tabName = ["Basic", "Advanced", "Connector Customization", "Display EDID"];
     _tabController = TabController(vsync: this, length: tabName.length);
   }
 
@@ -101,8 +101,8 @@ class _IgpuWidgetState extends State<IgpuWidget> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return TabbedTitleCard(
-      title: "核显配置:",
-      subTitle: "(对应则勾选,否则不勾选)",
+      title: "Integrated GPU:",
+      subTitle: "(Select only the options that match your hardware)",
       initiallyExpanded: false,
       height: 560,
       content: const OclpLinkButton(),
