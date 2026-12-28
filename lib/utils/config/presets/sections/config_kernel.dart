@@ -954,9 +954,9 @@ class ConfigKernel {
       function: "I211",
       note: [
         "Gigabit Ethernet driver (supports 2.5G)",
-        "支持Intel i211有线网卡,此型号常见于AMD主板",
-        "通常适用于macOS Big Sur及以下版本,macOS Monterey可能存在不稳定情况",
-        "兼容性:OS X 10.9-12（推荐版本v1.0.6）、macOS 10.13-14（推荐版本v1.2.5）、macOS 10.15+（推荐版本v1.3.0）"
+        "Supports Intel I211 Ethernet adapters, commonly found on AMD motherboards.",
+        "Usually for macOS Big Sur and earlier. It may be unstable on macOS Monterey.",
+        "Compatibility: OS X 10.9–12 (recommended v1.0.6), macOS 10.13–14 (recommended v1.2.5), macOS 10.15 and later (recommended v1.3.0)."
       ]);
 
   static KernelKext IntelLucy = KernelKext(
@@ -968,10 +968,10 @@ class ConfigKernel {
       maxKernel: '',
       function: "X520,X540,X550,82598",
       note: [
-        "万兆(支持10G)有线网卡驱动",
-        "支持英特尔X520、X540、X550和82598以太网适配器,不再需要硬件修改(以前Smalltree8259x.kext需要)",
-        "仅支持macOS 10.13及以上系统",
-        "在BIOS UEFI设置中建议关闭WoL"
+        "10-Gigabit Ethernet driver (supports 10G)",
+        "Supports Intel X520, X540, X550 and 82598 Ethernet adapters. No hardware modifications are required (previously needed by Smalltree8259x.kext).",
+        "Supports macOS 10.13 and later only.",
+        "It is recommended to disable Wake-on-LAN (WoL) in BIOS/UEFI settings."
       ]);
 
   static KernelKext SATAUnsupported = KernelKext(
@@ -980,7 +980,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '19.99.99',
-    note: ['修复Catalina 10.15及以下系统安装过程中磁盘工具不识别SATA磁盘的问题'],
+    note: ['Fixes Disk Utility not detecting SATA drives during installation on Catalina 10.15 and earlier.'],
   );
 
   static KernelKext CtlnaAHCIPort = KernelKext(
@@ -989,7 +989,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '20.0.0',
     maxKernel: '',
-    note: ['修复Big Sur 11及以上系统安装过程中磁盘工具不识别SATA磁盘的问题'],
+    note: ['Fixes Disk Utility not detecting SATA drives during installation on Big Sur 11 and later.'],
   );
 
   static KernelKext IntelMKLFixup = KernelKext(
@@ -998,7 +998,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '',
     maxKernel: '',
-    note: ['修复AMD平台Adobe全家桶相关兼容性问题'],
+    note: ['Fixes compatibility issues with Adobe applications on AMD platforms.'],
   );
 
   static KernelKext IOSkywalkFamily = KernelKext(
@@ -1099,7 +1099,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '17.0.0',
     maxKernel: '',
-    note: ["支持macOS High Sierra 10.13 ~ macOS Tathoe 26.x(通常搭配HeliPort客户端使用)"],
+    note: ["Supports macOS High Sierra 10.13 through macOS Tahoe 26.x (usually used with the HeliPort client)."],
   );
 
   static KernelKext AirportItlwm_Sequoia = KernelKext(
@@ -1109,7 +1109,7 @@ class ConfigKernel {
     minKernel: '24.0.0',
     maxKernel: '25.99.99',
     note: [
-      "macOS Sequoia 15.x (注意:Sequoia 15系统需要使用OCLP Intel专用修改版打补丁方可正常使用！！！)"
+      "macOS Sequoia 15.x (Note: Sequoia 15 requires the Intel-specific modified OCLP build to work correctly.)"
     ],
   );
 
@@ -1119,7 +1119,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '23.4.0',
     maxKernel: '23.99.99',
-    note: ["macOS Sonoma 14.4及以上"],
+    note: ["macOS Sonoma 14.4 and later"],
   );
 
   static KernelKext AirportItlwm_Sonoma = KernelKext(
@@ -1215,7 +1215,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '21.0.0',
     maxKernel: '',
-    function: '主要修复部分蓝牙设备问题(适用部分博通和其他USB蓝牙设备)',
+    function: 'Primarily fixes issues with some Bluetooth devices, including certain Broadcom and other USB Bluetooth adapters.',
   );
 
   static KernelKext BrcmBluetoothInjector = KernelKext(
@@ -1288,7 +1288,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '18.0.0',
     maxKernel: '20.99.99',
-    note: ["高通WiFi,支持macOS Big Sur 11.x 及以下版本"],
+    note: ["Qualcomm Wi-Fi; supports macOS Big Sur 11.x and earlier."],
   );
 
   static KernelKext AirPortAtheros40_9285 = KernelKext(
@@ -1297,7 +1297,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '18.0.0',
     maxKernel: '20.99.99',
-    note: ["高通(Atheros)-AR9285"],
+    note: ["Qualcomm (Atheros) AR9285"],
   );
 
   static KernelKext AirPortAtheros40_9380 = KernelKext(
@@ -1306,7 +1306,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '18.0.0',
     maxKernel: '20.99.99',
-    note: ["高通(Atheros)-AR9380"],
+    note: ["Qualcomm (Atheros) AR9380"],
   );
 
   static KernelKext AirPortAtheros40_9485 = KernelKext(
@@ -1315,7 +1315,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '18.0.0',
     maxKernel: '20.99.99',
-    note: ["高通(Atheros)-AR9485"],
+    note: ["Qualcomm (Atheros) AR9485"],
   );
 
   static KernelKext AirPortAtheros40_9565 = KernelKext(
@@ -1324,7 +1324,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '18.0.0',
     maxKernel: '20.99.99',
-    note: ["高通(Atheros)-AR9565"],
+    note: ["Qualcomm (Atheros) AR9565"],
   );
 
   static KernelKext AirPortAtheros40_9463 = KernelKext(
@@ -1333,7 +1333,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '18.0.0',
     maxKernel: '20.99.99',
-    note: ["高通(Atheros)-AR9463"],
+    note: ["Qualcomm (Atheros) AR9463"],
   );
 
   static KernelKext AirPortAtheros40_9462 = KernelKext(
@@ -1342,7 +1342,7 @@ class ConfigKernel {
     plistPath: 'Contents/Info.plist',
     minKernel: '18.0.0',
     maxKernel: '20.99.99',
-    note: ["高通(Atheros)-AR9462"],
+    note: ["Qualcomm (Atheros) AR9462"],
   );
 
   static KernelKext NoTouchID = KernelKext(
@@ -1352,8 +1352,8 @@ class ConfigKernel {
     minKernel: '',
     maxKernel: '',
     note: [
-      '禁用Touch ID,减少系统资源浪费并提高稳定性',
-      '通常适用于macOS Big Sur 11以下且带指纹识别的笔记本',
+      'Disable Touch ID to reduce unnecessary system resource usage and improve stability.',
+      'Usually for laptops with fingerprint readers running macOS versions earlier than Big Sur 11.',
     ],
   );
 
@@ -2120,26 +2120,26 @@ class ConfigKernel {
   static List<KernelTrim> kernelTrims = [
     const KernelTrim(
         value: -1,
-        comment: '默认配置TRIM策略(即设置SetApfsTrimTimeout = -1)',
+        comment: 'Default TRIM policy (sets SetApfsTrimTimeout = -1)',
         note: [
-          '1.APFS系统根据macOS的默认TRIM超时时间来执行TRIM操作,适用于大部分支持TRIM的SSD',
-          '2.在支持 TRIM 的 SSD 上,macOS 自动管理 TRIM 的执行，有助于清理已删除数据块，使 SSD 的写入效率更高，避免了频繁的写入放大，提升写入速度',
-          '3.TRIM 会定期清理未使用的块,减少 SSD 的磨损,从而延长 SSD 使用寿命',
-          '4.某些不完全支持 TRIM 的第三方 SSD 在执行 TRIM 时可能会出现延迟，甚至出现卡顿现象，导致开机过程变得非常缓慢'
+          '1. APFS performs TRIM operations using the default macOS timeout. Suitable for most SSDs that support TRIM.',
+          '2. On TRIM-capable SSDs, macOS manages TRIM automatically. This clears deleted data blocks, improves write efficiency, reduces write amplification and can improve write speed.',
+          '3. TRIM periodically cleans unused blocks, reducing SSD wear and extending its lifespan.',
+          '4. Some third-party SSDs with incomplete TRIM support may experience delays or freezes during TRIM operations, making startup very slow.'
         ]),
     const KernelTrim(
         value: 0,
-        comment: '完全禁用TRIM功能(即设置SetApfsTrimTimeout = 0)',
+        comment: 'Completely disable TRIM (sets SetApfsTrimTimeout = 0)',
         note: [
-          '禁用TRIM好处:',
-          '1.提升开机速度,对于不支持或部分支持TRIM的第三方SSD,macOS在启动时可能会因为尝试TRIM操作导致延迟.禁用TRIM可以消除这一延迟,提高开机速度',
-          '2.提升兼容性,部分兼容性差的SSD可以减少异常崩溃风险',
-          '3.延长非TRIM SSD的寿命,在不支持TRIM的SSD上,强行启用TRIM可能反而加速磨损,影响寿命.禁用TRIM 可以延长此类SSD的使用寿命',
-          '禁用TRIM坏处:',
-          '1.SSD性能下降,部分SSD没有了TRIM的垃圾回收机制,SSD在删除数据后无法及时清理和标记空闲块,可能会导致写入速度变慢',
-          '2.磁盘空间管理效率降低,禁用后,SSD的控制器需要更多的时间和资源来进行垃圾回收,可能导致碎片增多、空间管理效率降低',
-          '3.缩短SSD的寿命,支持TRIM的SSD,禁用TRIM后,SSD无法优化写入过程,使存储块磨损加剧,从而缩短支持TRIM的SSD的寿命.',
-          '虽然禁用 TRIM 能带来一定的开机速度提升，但对于支持 TRIM 的现代 SSD 来说，建议保持 TRIM 开启，以获得长期的性能和稳定性。这种速度提升通常较小,只有在一些不兼容的 SSD 上才会有明显效果',
+          'Benefits of disabling TRIM:',
+          '1. Faster startup: third-party SSDs with no or partial TRIM support may delay startup while macOS attempts TRIM operations. Disabling TRIM removes this delay.',
+          '2. Better compatibility: may reduce unexpected crashes on some poorly compatible SSDs.',
+          '3. Longer lifespan for non-TRIM SSDs: forcing TRIM on unsupported drives may accelerate wear. Disabling TRIM can extend their lifespan.',
+          'Drawbacks of disabling TRIM:',
+          '1. Reduced SSD performance: without TRIM-based garbage collection, some SSDs cannot clear and mark free blocks promptly after data is deleted, which may reduce write speed.',
+          '2. Less efficient storage management: the SSD controller must spend more time and resources on garbage collection, potentially increasing fragmentation and reducing space-management efficiency.',
+          '3. Shorter SSD lifespan: disabling TRIM on a supported SSD prevents write optimization and may increase flash wear.',
+          'Although disabling TRIM may slightly improve startup speed, modern TRIM-capable SSDs should generally keep TRIM enabled for long-term performance and stability. The speed improvement is usually small and noticeable mainly on incompatible SSDs.',
         ])
   ];
 }
