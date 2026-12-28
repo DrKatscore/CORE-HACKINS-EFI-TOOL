@@ -619,7 +619,7 @@ class SSDT {
             Log('=> No preset patches need to be applied!\n');
             if (failed.isNotEmpty) {
               Log.warning(
-                '=> ${failed.length} 个非 DSDT 表反编译失败并已跳过: ${failed.map((item) => path.basename(item.toString())).join(', ')}',
+                '=> ${failed.length}  non-DSDT table(s) failed to disassemble and were skipped: ${failed.map((item) => path.basename(item.toString())).join(', ')}',
               );
             }
             Log("All valid ACPI tables have been disassembled!");
@@ -781,7 +781,7 @@ class SSDT {
     await File(tmpDsl).writeAsString(ssdt);
 
     Log(
-      '正在${config.useLeagcyiAsl ? '使用【iasl-legacy旧版编译器】' : ''}编译 $ssdtName.aml...',
+      '${config.useLeagcyiAsl ? 'Using the legacy iasl-legacy compiler to ' : ''}compiling $ssdtName.aml...',
       level: config.useLeagcyiAsl ? LogLevel.warning : LogLevel.info,
     );
 
@@ -796,8 +796,8 @@ class SSDT {
       if (out[2] != '0') {
         Log.error('Compilation result: ${out[1]}');
         Log.error(
-          '编译失败!'
-          '${config.useLeagcyiAsl ? ' 建议更换新版 iasl 或开启强制编译再试!' : ''}',
+          'Compilation failed!'
+          '${config.useLeagcyiAsl ? ' Try a newer version of iasl or enable force compilation and try again!' : ''}',
         );
         return false;
       }
@@ -2696,7 +2696,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PNLF", 0x00000000)
 
     if (hasNbcfOld || hasNbcfNew) {
       Log.warning(
-        "注意：已生成 NBCF 补丁（依赖 BrightnessKeys.kext），默认启用。如果亮度快捷键无法正常工作，请禁用该补丁。",
+        "Note: The NBCF patch has been generated and is enabled by default (requires BrightnessKeys.kext). If brightness hotkeys do not work correctly, disable this patch.",
       );
     }
   }
@@ -3427,7 +3427,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PMCR", 0x00001000)
                   if (adjust != 0) {
                     rtcRangeNeeded = true;
                     Log(
-                      "=> 正在调整 IO 范围 ${util.hexy(lastAdr, padTo: 4)} 长度为 ${util.hexy(lastLen + adjust, padTo: 2)}",
+                      "=> Adjusting the IO range at ${util.hexy(lastAdr, padTo: 4)} to length ${util.hexy(lastLen + adjust, padTo: 2)}",
                     );
 
                     try {
@@ -4063,7 +4063,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "UsbRHUB", 0x00001000)
   /// 打印无法解析的桥接
   /// [failedBridges] 无法解析的桥接列表
   void debugPrintFailedBridges(List<String> failedBridges) {
-    debugPrint("\n以下桥接无法解析：");
+    debugPrint("\nThe following bridges could not be parsed:");
     for (var fb in failedBridges..sort()) {
       Log("=> $fb");
     }
@@ -4100,7 +4100,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "UsbRHUB", 0x00001000)
         } else {
           final b = '/'.allMatches(p.substring(match.$4 + 1)).length + 1;
           Log(
-            "=> 匹配到 ${match.$1}, 需要 ${b.toString().replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+(?!\d))'), (match) => '${match[1]},')} 个桥接设备",
+            "=> Matched ${match.$1}; ${b.toString().replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+(?!\d))'), (match) => '${match[1]},')} bridge device(s) required",
           );
         }
         matches.add((p, match));
@@ -4470,16 +4470,16 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "ALS0", 0x00000000)
         targetString = osiStrings.keys.first;
       }
       Log(
-        "=> 已自动选择用于 $targetString (${osiStrings[targetString]}) 版本的$ssdtName",
+        "=> Automatically selected $ssdtName for $targetString (${osiStrings[targetString]})",
       );
     } else {
       Log(
-        "=> 已手动选择用于 $targetString (${osiStrings[targetString]}) 版本的$ssdtName",
+        "=> Manually selected $ssdtName for $targetString (${osiStrings[targetString]})",
       );
     }
 
     Log(
-      "正在创建支持 $targetString (${osiStrings[targetString]}) 版本的 $ssdtName.dsl…",
+      "Creating $ssdtName.dsl for $targetString (${osiStrings[targetString]})…",
     );
 
     String ssdt = """
@@ -4597,8 +4597,8 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "XOSI", 0x00001000)
     if (table == null || table.isEmpty) {
       Log.warning(
         config.acpiDirectory != null && config.acpiDirectory!.isNotEmpty
-            ? "在当前目录 ${config.acpiDirectory} 未发现有效 $tableSignature 表!"
-            : "未发现有效 $tableSignature 表!",
+            ? "No valid $tableSignature table found in the current folder ${config.acpiDirectory}!"
+            : "No valid $tableSignature table found!",
       );
       return null;
     }
@@ -5164,7 +5164,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
         final dtgp = d.getMethodPaths(obj: "DTGP", table: table);
         if (dtgp.isNotEmpty && dtgp[0].isNotEmpty) {
           Log.warning(
-            "=> 无需创建 SSDT-DTGP,已在 ${dtgp[0].first} 找到 DTGP 方法! 已终止操作！",
+            "=> SSDT-DTGP is not required. DTGP method found at ${dtgp[0].first}. Operation aborted!",
           );
         } else {
           Log("=> DTGP method not found!");
@@ -5208,7 +5208,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       final device = d.getDevicePathsWithHid(hid: "PNP0200", table: table);
       if (device.isNotEmpty && device[0].isNotEmpty) {
         Log.warning(
-          "=> 无需仿冒DMA设备,已在 ${device[0].first} 找到 PNP0200 设备! 已终止操作！\n",
+          "=> DMA emulation is not required. PNP0200 device found at ${device[0].first}. Operation aborted!\n",
         );
         return;
       } else {
@@ -5691,7 +5691,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "IMEI", 0x00000000)
       Log.warning("=> AOAC status could not be detected. Please verify it manually!");
       if (systemStatesNotSupported.isEmpty) {
         Log.warning(
-          "=> 当前固件支持常见系统状态!如果不是AOAC机器,修复睡眠问题后,macOS可支持S3睡眠,反之不支持S3睡眠!",
+          "=> The current firmware supports common system states. If this is not an AOAC machine, macOS may support S3 sleep after sleep issues are fixed; otherwise, S3 sleep is unsupported.",
         );
       }
     }
@@ -6011,7 +6011,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "LID", 0x00000000)
         if (device.isNotEmpty && device[0].isNotEmpty) {
           devicePath = device[0].first;
           Log.warning(
-            "=> 无需仿冒PWRB设备,已在 ${device[0].first} 找到 PNP0C0C 设备! 已终止操作！\n",
+            "=> PWRB emulation is not required. PNP0C0C device found at ${device[0].first}. Operation aborted!\n",
           );
           return;
         } else {
@@ -6182,7 +6182,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SLPB", 0x00000000)
             posiaDevices.any((element) => device[0].first.contains(element))) {
           devicePath = device[0].first;
           Log.warning(
-            "=> 无需仿冒MEM2设备,已在 ${device[0].first} 找到 PNP0C01 设备! 已终止操作！\n",
+            "=> MEM2 emulation is not required. PNP0C01 device found at ${device[0].first}. Operation aborted!\n",
           );
           return;
         } else {
@@ -6428,7 +6428,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PFSH", 0x00000000)
             replace = leftPad + patchedPrwPackageHex + rightPad;
           } catch (_) {
             Log.warning(
-              '=> $tableName 中 ${object[0]} 的目标字节不是唯一值，无法安全定位，已跳过。',
+              '=> The target bytes at ${object[0]} in $tableName are not unique. They cannot be located safely and were skipped.',
             );
             continue;
           }
@@ -6449,7 +6449,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "PFSH", 0x00000000)
 
     if (patches.isEmpty) {
       Log.warning(
-        '=> 未找到可安全修复的 _PRW Package (0x6D, 0x04)，不生成 SSDT-GPRW 或二进制补丁。',
+        '=> No _PRW package (0x6D, 0x04) could be fixed safely. No SSDT-GPRW or binary patch will be generated.',
       );
       return;
     }
@@ -7373,7 +7373,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
     final isMultiBattery = batteryDevices.length > 1;
     if (!isMultiBattery && batteryDevices.first["usesSystemMemory"] == true) {
       Log(
-        "=> ${batteryDevices.first['path']} 使用 SystemMemory OperationRegion，将按动态/静态基址生成内存访问辅助方法。",
+        "=> ${batteryDevices.first['path']} uses a SystemMemory OperationRegion. Memory-access helper methods will be generated using the dynamic/static base address.",
       );
     }
     if (isMultiBattery) {
@@ -7455,7 +7455,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
         .toList();
     final usedSymbols = _extractUsedSymbols(relatedMethodTexts);
     // 提取所有方法中使用的所有符号
-    debugPrint("=> 所有方法中使用的符号: $usedSymbols");
+    debugPrint("=> Symbols used by all methods: $usedSymbols");
     await Log.yieldToUi();
 
     // 4. 处理多电池情况
@@ -7686,7 +7686,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
                     supportedSpace == "systemmemory")) {
               offsetExpression = rawOffset;
               final warning =
-                  "$scopePath 的 $regionSpace OperationRegion $regionName 使用动态起始地址 $rawOffset；将保留该 TermArg，并按 Field 相对偏移生成访问地址。";
+                  "$scopePath's $regionSpace OperationRegion $regionName uses the dynamic start address $rawOffset. This TermArg will be preserved and access addresses will be generated using Field-relative offsets.";
               if (_batteryRegionWarnings.add(warning)) Log.warning(warning);
             }
           }
@@ -8079,7 +8079,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
           // 跳过空长度
           if (lengthStr.isEmpty) continue;
 
-          int bitLength = 8; // 默认位长
+          int bitLength = 8; // default bit length
           if (lengthStr.startsWith("0x")) {
             bitLength = int.tryParse(lengthStr.substring(2), radix: 16) ?? 8;
           } else {
@@ -8170,7 +8170,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
           });
         } else {
           Log.warning(
-            "=> 电池设备 $path 不包含必要的方法（_STA/_BST/_BIX 或 _BIF）,无效电池,已跳过!",
+            "=> Battery device $path does not contain the required methods (_STA/_BST/_BIX or _BIF). Invalid battery; skipped!",
           );
         }
       }
@@ -8211,7 +8211,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
       final ecDevices = d.getDevicePathsWithHid(hid: "PNP0C09", table: table);
       if (ecDevices.isEmpty) continue;
       Log(
-        "=> 在 $tableName 中检测到 ${ecDevices.length} 个EC设备:",
+        "=> Detected ${ecDevices.length} EC device(s) in $tableName:",
         level: ecDevices.length > 1 ? LogLevel.warning : LogLevel.info,
       );
 
@@ -8739,7 +8739,7 @@ DefinitionBlock("", "SSDT", 2, "RAPID", "PS3", 0)
       );
       if (newMethodName != baseName) {
         Log.warning(
-          "=> 检测到重命名冲突: $methodName -> $baseName 已占用, 自动调整为 $newMethodName",
+          "=> Rename conflict detected: $baseName is already in use for $methodName. Automatically changed to $newMethodName.",
         );
       }
       usedNewNames.add(newMethodName);
@@ -9627,7 +9627,7 @@ ${rootBlocks.join("\n\n")}
       fields: usedFields,
     );
     if (!transformed.valid) {
-      throw StateError('$methodName 电池字段转换失败：${transformed.error}');
+      throw StateError('Battery field conversion failed for $methodName: ${transformed.error}');
     }
     body = transformed.body;
     for (final message in transformed.logs) {
@@ -10124,7 +10124,7 @@ $elseBranch
         final indexed = block["indexed"] == true;
         if (indexed) {
           final warning =
-              "${ecDevice["path"]} 包含间接 IndexField；字段位置已解析为控制器相对寄存器偏移。";
+              "${ecDevice["path"]} contains an indirect IndexField; the field location was resolved as a controller-relative register offset.";
           if (_batteryRegionWarnings.add(warning)) Log.warning(warning);
         }
         final rawRegionSpace = (op?["space"] ?? "").toString();
@@ -10483,7 +10483,7 @@ $elseBranch
       for (final entry in duplicateRename.entries) {
         final scopes = entry.value.toList()..sort();
         Log(
-          "=> 检测到同名方法 ${entry.key} 位于多个作用域: ${scopes.join(', ')}；将共享同一 Rename 补丁，并分别生成包装器。",
+          "=> Method ${entry.key} with the same name was found in multiple scopes: ${scopes.join(', ')}. The same Rename patch will be shared and wrappers generated separately.",
         );
       }
     }
@@ -10666,7 +10666,7 @@ $elseBranch
     }).length;
 
     Log(
-      "=> 依赖表T统计: methods=${ordered.length}, wideMethods=$wideCount, notifyMethods=$notifyCount",
+      "=> Dependency table T statistics: methods=${ordered.length}, wideMethods=$wideCount, notifyMethods=$notifyCount",
     );
 
     int printed = 0;
@@ -11331,7 +11331,7 @@ $elseBranch
     busParent = busCheck.busParent;
     tableName = busCheck.tableName;
     Log(
-      "=> 在 $tableName 中根据地址: 0x${adr?.toRadixString(16).toUpperCase().padLeft(8, '0')} 找到 $busPath ",
+      "=> Found $busPath in $tableName at address 0x${adr?.toRadixString(16).toUpperCase().padLeft(8, '0')} ",
     );
     final String ssdtName = "SSDT-SBUS-MCHC";
     Log("Generating precompiled $ssdtName.dsl...");
@@ -11814,8 +11814,8 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SBUSMCHC", 0x00000000)
     if (!usesBatchedPlist) {
       Log(
         result.status == PlistParseStatus.success
-            ? '读取 plist: $plistPath'
-            : '创建 plist: $plistPath',
+            ? 'Reading plist: $plistPath'
+            : 'Creating plist: $plistPath',
       );
     }
 
@@ -12187,7 +12187,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SBUSMCHC", 0x00000000)
         String patchType = '';
         if (item is Map<String, dynamic> &&
             (item.containsKey('Find') || item.containsKey('Signature'))) {
-          patchType = '补丁';
+          patchType = 'Patch';
         }
 
         // 查找匹配项
@@ -12240,7 +12240,7 @@ DefinitionBlock ("", "SSDT", 2, "RAPID", "SBUSMCHC", 0x00000000)
       }
     } else {
       throw StateError(
-        '路径 ${["ACPI", ...keyPath].join(".")} 既不是 List 也不是 Map，而是 ${section.runtimeType}',
+        'Path ${["ACPI", ...keyPath].join(".")} is neither a List nor a Map; it is ${section.runtimeType}',
       );
     }
 
