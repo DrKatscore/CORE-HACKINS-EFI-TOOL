@@ -38,9 +38,9 @@ class _PathTextFieldState extends State<PathTextField> {
   String get _defaultHintText {
     switch (widget.pathType) {
       case PathType.acpi:
-        return '填写ACPI路径';
+        return 'Enter ACPI path';
       case PathType.pci:
-        return '填写PCI路径';
+        return 'Enter PCI path';
     }
   }
 
@@ -48,9 +48,9 @@ class _PathTextFieldState extends State<PathTextField> {
   String get _defaultErrorText {
     switch (widget.pathType) {
       case PathType.acpi:
-        return '无效ACPI路径';
+        return 'Invalid ACPI path';
       case PathType.pci:
-        return '无效PCI路径';
+        return 'Invalid PCI path';
     }
   }
 
