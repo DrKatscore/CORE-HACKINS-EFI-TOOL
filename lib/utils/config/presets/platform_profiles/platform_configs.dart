@@ -576,13 +576,13 @@ class Configs {
 
   static final Map<String, PlatformEntry> _intelDesktop = {
     'penryn': PlatformEntry(
-        label: '0代-Penryn-775平台',
+        label: 'Pre-1st Gen-Penryn-775Platform',
         smbiosOptions: [iMac10_1, MacPro6_1, MacPro7_1, iMacPro1_1]),
     'lynnfield': PlatformEntry(
-        label: '1代-Lynnfield-1156平台',
+        label: '1st Gen-Lynnfield-1156Platform',
         smbiosOptions: [iMac11_1, iMac11_2, MacPro7_1, iMacPro1_1, MacPro6_1]),
     'sandy_bridge':
-        PlatformEntry(label: '2代-Sandy Bridge-1155平台', smbiosOptions: [
+        PlatformEntry(label: '2nd Gen-Sandy Bridge-1155Platform', smbiosOptions: [
       iMac12_2,
       iMac20_1,
       MacPro7_1,
@@ -593,7 +593,7 @@ class Configs {
       ConfigDp.intel_desktop_display_none_2th,
       ConfigDp.intel_desktop_computing_2th
     ]),
-    'ivy_bridge': PlatformEntry(label: '3代-Ivy Bridge-1155平台', smbiosOptions: [
+    'ivy_bridge': PlatformEntry(label: '3rd Gen-Ivy Bridge-1155Platform', smbiosOptions: [
       iMac20_1,
       iMac13_1,
       iMac13_2,
@@ -607,7 +607,7 @@ class Configs {
       ConfigDp.intel_desktop_display_none_3th,
       ConfigDp.intel_desktop_computing_3th
     ]),
-    'haswell': PlatformEntry(label: '4代-Haswell-1150平台', smbiosOptions: [
+    'haswell': PlatformEntry(label: '4th Gen-Haswell-1150Platform', smbiosOptions: [
       iMac20_1,
       iMac14_4,
       iMac15_1,
@@ -621,7 +621,7 @@ class Configs {
       ConfigDp.intel_desktop_display_none_4th,
       ConfigDp.intel_desktop_computing_4th
     ]),
-    'broadwell': PlatformEntry(label: '5代-Broadwell-1150平台', smbiosOptions: [
+    'broadwell': PlatformEntry(label: '5th Gen-Broadwell-1150Platform', smbiosOptions: [
       iMac20_1,
       iMac16_1,
       iMac16_2,
@@ -637,7 +637,7 @@ class Configs {
       ConfigDp.intel_desktop_display_none_5th,
       ConfigDp.intel_desktop_computing_5th
     ]),
-    'skylake': PlatformEntry(label: '6代-Skylake-1151平台', smbiosOptions: [
+    'skylake': PlatformEntry(label: '6th Gen-Skylake-1151Platform', smbiosOptions: [
       iMac20_1,
       iMac17_1,
       iMac19_1,
@@ -652,7 +652,7 @@ class Configs {
       ConfigDp.intel_desktop_display_none_6th,
       ConfigDp.intel_desktop_computing_6th
     ]),
-    'kaby_lake': PlatformEntry(label: '7代-Kaby Lake-1151平台', smbiosOptions: [
+    'kaby_lake': PlatformEntry(label: '7th Gen-Kaby Lake-1151Platform', smbiosOptions: [
       iMac20_1,
       iMac19_1,
       iMac18_3,
@@ -667,7 +667,7 @@ class Configs {
       ConfigDp.intel_desktop_computing_7th
     ]),
     'coffee_lake_8th':
-        PlatformEntry(label: '8代-Coffee Lake-1151平台', smbiosOptions: [
+        PlatformEntry(label: '8th Gen-Coffee Lake-1151Platform', smbiosOptions: [
       iMac20_1,
       iMac19_1,
       iMac19_2,
@@ -682,7 +682,7 @@ class Configs {
       ConfigDp.intel_desktop_computing_8th
     ]),
     'coffee_lake_9th':
-        PlatformEntry(label: '9代-Coffee Lake-1151平台', smbiosOptions: [
+        PlatformEntry(label: '9th Gen-Coffee Lake-1151Platform', smbiosOptions: [
       iMac20_1,
       iMac19_1,
       iMac19_2,
@@ -695,7 +695,7 @@ class Configs {
       ConfigDp.intel_desktop_display_none_8th,
       ConfigDp.intel_desktop_computing_8th
     ]),
-    'comet_lake': PlatformEntry(label: '10代-Comet Lake-1200平台', smbiosOptions: [
+    'comet_lake': PlatformEntry(label: '10th Gen-Comet Lake-1200Platform', smbiosOptions: [
       iMac20_1,
       iMac20_2,
       MacPro7_1,
@@ -707,22 +707,22 @@ class Configs {
       ConfigDp.intel_desktop_computing_10th
     ]),
     'rocket_lake': PlatformEntry(
-        label: '11代-Rocket Lake-1200平台',
+        label: '11th Gen-Rocket Lake-1200Platform',
         smbiosOptions: [MacPro7_1, iMacPro1_1]),
     'alder_lake': PlatformEntry(
-        label: '12代-Alder Lake-1700平台', smbiosOptions: [MacPro7_1, iMacPro1_1]),
+        label: '12th Gen-Alder Lake-1700Platform', smbiosOptions: [MacPro7_1, iMacPro1_1]),
     'raptor_lake': PlatformEntry(
-        label: '13代-Raptor Lake-1700平台',
+        label: '13th Gen-Raptor Lake-1700Platform',
         smbiosOptions: [MacPro7_1, iMacPro1_1]),
     'raptor_lake_refresh': PlatformEntry(
-        label: '14代-Raptor Lake Refresh-1700平台',
+        label: '14th Gen-Raptor Lake Refresh-1700Platform',
         smbiosOptions: [MacPro7_1, iMacPro1_1]),
     'arrow_lake': PlatformEntry(
-        label: '15代-Arrow Lake-1851平台', smbiosOptions: [MacPro7_1, iMacPro1_1]),
+        label: '15th Gen-Arrow Lake-1851Platform', smbiosOptions: [MacPro7_1, iMacPro1_1]),
   };
 
   static final Map<String, PlatformEntry> _intelLaptop = {
-    'penryn': PlatformEntry(label: '0代-Penryn-笔记本', smbiosOptions: [
+    'penryn': PlatformEntry(label: 'Pre-1st Gen-Penryn-Laptop', smbiosOptions: [
       MacBookPro5_1,
       MacBookPro5_2,
       MacBookPro5_3,
@@ -735,7 +735,7 @@ class Configs {
       MacBookPro16_4
     ]),
     'clarksfield_arrandale':
-        PlatformEntry(label: '1代-Clarksfield&Arrandale-笔记本', smbiosOptions: [
+        PlatformEntry(label: '1st Gen-Clarksfield&Arrandale-Laptop', smbiosOptions: [
       MacBookPro6_1,
       MacBookPro6_2,
       MacBookPro9_2,
@@ -747,7 +747,7 @@ class Configs {
     ], igpuModes: [
       ConfigDp.intel_laptop_1th
     ]),
-    'sandy_bridge': PlatformEntry(label: '2代-Sandy Bridge-笔记本', smbiosOptions: [
+    'sandy_bridge': PlatformEntry(label: '2nd Gen-Sandy Bridge-Laptop', smbiosOptions: [
       MacBookAir4_1,
       MacBookAir4_2,
       MacBookPro8_1,
@@ -764,7 +764,7 @@ class Configs {
       ConfigDp.intel_laptop_2th_2,
       ConfigDp.intel_laptop_2th_3
     ]),
-    'ivy_bridge': PlatformEntry(label: '3代-Ivy Bridge-笔记本', smbiosOptions: [
+    'ivy_bridge': PlatformEntry(label: '3rd Gen-Ivy Bridge-Laptop', smbiosOptions: [
       MacBookPro10_2,
       MacBookAir5_1,
       MacBookAir5_2,
@@ -780,7 +780,7 @@ class Configs {
       ConfigDp.intel_laptop_3th_3,
       ConfigDp.intel_laptop_3th_4
     ]),
-    'haswell': PlatformEntry(label: '4代-Haswell-笔记本', smbiosOptions: [
+    'haswell': PlatformEntry(label: '4th Gen-Haswell-Laptop', smbiosOptions: [
       MacBookPro16_3,
       MacBookAir6_1,
       MacBookAir6_2,
@@ -794,7 +794,7 @@ class Configs {
       ConfigDp.intel_laptop_4th_2,
       ConfigDp.intel_laptop_4th_3
     ]),
-    'broadwell': PlatformEntry(label: '5代-Broadwell-笔记本', smbiosOptions: [
+    'broadwell': PlatformEntry(label: '5th Gen-Broadwell-Laptop', smbiosOptions: [
       MacBookPro16_3,
       MacBookAir7_1,
       MacBookAir7_2,
@@ -813,7 +813,7 @@ class Configs {
       ConfigDp.intel_laptop_5th_3,
       ConfigDp.intel_laptop_5th_4
     ]),
-    'skylake': PlatformEntry(label: '6代-Skylake-笔记本', smbiosOptions: [
+    'skylake': PlatformEntry(label: '6th Gen-Skylake-Laptop', smbiosOptions: [
       MacBookPro16_3,
       MacBookPro13_1,
       MacBookPro13_2,
@@ -829,7 +829,7 @@ class Configs {
       ConfigDp.intel_laptop_6th_4,
       ConfigDp.intel_laptop_6th_5
     ]),
-    'kaby_lake': PlatformEntry(label: '7代-Kaby Lake-笔记本', smbiosOptions: [
+    'kaby_lake': PlatformEntry(label: '7th Gen-Kaby Lake-Laptop', smbiosOptions: [
       MacBookPro16_3,
       MacBookPro14_1,
       MacBookPro14_2,
@@ -844,7 +844,7 @@ class Configs {
       ConfigDp.intel_laptop_7th_4
     ]),
     'coffee_lake_8th':
-        PlatformEntry(label: '8代-Coffee Lake-笔记本', smbiosOptions: [
+        PlatformEntry(label: '8th Gen-Coffee Lake-Laptop', smbiosOptions: [
       MacBookPro16_3,
       MacBookPro15_1,
       MacBookPro15_2,
@@ -860,7 +860,7 @@ class Configs {
       ConfigDp.intel_laptop_8th_4
     ]),
     'coffee_lake_9th':
-        PlatformEntry(label: '9代-Coffee Lake-笔记本', smbiosOptions: [
+        PlatformEntry(label: '9th Gen-Coffee Lake-Laptop', smbiosOptions: [
       MacBookPro16_1,
       MacBookPro16_2,
       MacBookPro16_3,
@@ -870,7 +870,7 @@ class Configs {
       ConfigDp.intel_laptop_9th_2,
       ConfigDp.intel_laptop_9th_3
     ]),
-    'comet_lake': PlatformEntry(label: '10代-Comet Lake-笔记本', smbiosOptions: [
+    'comet_lake': PlatformEntry(label: '10th Gen-Comet Lake-Laptop', smbiosOptions: [
       MacBookPro16_1,
       MacBookPro16_2,
       MacBookPro16_3,
@@ -880,7 +880,7 @@ class Configs {
       ConfigDp.intel_laptop_10th_2,
       ConfigDp.intel_laptop_10th_3
     ]),
-    'ice_lake': PlatformEntry(label: '10代-Ice Lake-笔记本', smbiosOptions: [
+    'ice_lake': PlatformEntry(label: '10th Gen-Ice Lake-Laptop', smbiosOptions: [
       MacBookAir9_1,
       MacBookPro16_1,
       MacBookPro16_2,
@@ -890,26 +890,26 @@ class Configs {
       ConfigDp.intel_laptop_iceLake_1,
       ConfigDp.intel_laptop_iceLake_2
     ]),
-    'tiger_lake': PlatformEntry(label: '11代-Tiger Lake-笔记本', smbiosOptions: [
+    'tiger_lake': PlatformEntry(label: '11th Gen-Tiger Lake-Laptop', smbiosOptions: [
       MacBookPro16_1,
       MacBookPro16_2,
       MacBookPro16_3,
       MacBookPro16_4
     ]),
-    'alder_lake': PlatformEntry(label: '12代-Alder Lake-笔记本', smbiosOptions: [
+    'alder_lake': PlatformEntry(label: '12th Gen-Alder Lake-Laptop', smbiosOptions: [
       MacBookPro16_1,
       MacBookPro16_2,
       MacBookPro16_3,
       MacBookPro16_4
     ]),
-    'raptor_lake': PlatformEntry(label: '13代-Raptor Lake-笔记本', smbiosOptions: [
+    'raptor_lake': PlatformEntry(label: '13th Gen-Raptor Lake-Laptop', smbiosOptions: [
       MacBookPro16_1,
       MacBookPro16_2,
       MacBookPro16_3,
       MacBookPro16_4
     ]),
     'raptor_lake_refresh':
-        PlatformEntry(label: '14代-Raptor Lake Refresh-笔记本', smbiosOptions: [
+        PlatformEntry(label: '14th Gen-Raptor Lake Refresh-Laptop', smbiosOptions: [
       MacBookPro16_1,
       MacBookPro16_2,
       MacBookPro16_3,
@@ -918,7 +918,7 @@ class Configs {
   };
 
   static final Map<String, PlatformEntry> _intelNuc = {
-    'penryn': PlatformEntry(label: '0代-Penryn-迷你主机', smbiosOptions: [
+    'penryn': PlatformEntry(label: 'Pre-1st Gen-Penryn-Mini PC', smbiosOptions: [
       Macmini3_1,
       Macmini4_1,
       iMac10_1,
@@ -929,7 +929,7 @@ class Configs {
       MacBookPro16_4
     ]),
     'clarksfield_arrandale':
-        PlatformEntry(label: '1代-Clarksfield&Arrandale-迷你主机', smbiosOptions: [
+        PlatformEntry(label: '1st Gen-Clarksfield&Arrandale-Mini PC', smbiosOptions: [
       Macmini7_1,
       Macmini8_1,
       MacBookPro6_1,
@@ -941,7 +941,7 @@ class Configs {
       ConfigDp.intel_nuc_1th
     ]),
     'sandy_bridge':
-        PlatformEntry(label: '2代-Sandy Bridge-迷你主机', smbiosOptions: [
+        PlatformEntry(label: '2nd Gen-Sandy Bridge-Mini PC', smbiosOptions: [
       Macmini5_1,
       Macmini5_2,
       Macmini5_3,
@@ -954,7 +954,7 @@ class Configs {
       ConfigDp.intel_nuc_2th_1,
       ConfigDp.intel_nuc_2th_2
     ]),
-    'ivy_bridge': PlatformEntry(label: '3代-Ivy Bridge-迷你主机', smbiosOptions: [
+    'ivy_bridge': PlatformEntry(label: '3rd Gen-Ivy Bridge-Mini PC', smbiosOptions: [
       Macmini6_1,
       Macmini6_2,
       Macmini7_1,
@@ -966,7 +966,7 @@ class Configs {
       ConfigDp.intel_nuc_3th_1,
       ConfigDp.intel_nuc_3th_2
     ]),
-    'haswell': PlatformEntry(label: '4代-Haswell-迷你主机', smbiosOptions: [
+    'haswell': PlatformEntry(label: '4th Gen-Haswell-Mini PC', smbiosOptions: [
       Macmini7_1,
       Macmini8_1,
       MacBookPro16_1,
@@ -976,7 +976,7 @@ class Configs {
       ConfigDp.intel_nuc_4th_1,
       ConfigDp.intel_nuc_4th_2
     ]),
-    'broadwell': PlatformEntry(label: '5代-Broadwell-迷你主机', smbiosOptions: [
+    'broadwell': PlatformEntry(label: '5th Gen-Broadwell-Mini PC', smbiosOptions: [
       iMac16_1,
       Macmini7_1,
       Macmini8_1,
@@ -989,7 +989,7 @@ class Configs {
       ConfigDp.intel_nuc_5th_3,
       ConfigDp.intel_nuc_5th_4
     ]),
-    'skylake': PlatformEntry(label: '6代-Skylake-迷你主机', smbiosOptions: [
+    'skylake': PlatformEntry(label: '6th Gen-Skylake-Mini PC', smbiosOptions: [
       iMac17_1,
       Macmini8_1,
       MacBookPro16_1,
@@ -1004,7 +1004,7 @@ class Configs {
       ConfigDp.intel_nuc_6th_6,
       ConfigDp.intel_nuc_6th_7
     ]),
-    'kaby_lake': PlatformEntry(label: '7代-Kaby Lake-迷你主机', smbiosOptions: [
+    'kaby_lake': PlatformEntry(label: '7th Gen-Kaby Lake-Mini PC', smbiosOptions: [
       iMac19_1,
       Macmini8_1,
       MacBookPro16_1,
@@ -1018,7 +1018,7 @@ class Configs {
       ConfigDp.intel_nuc_7th_5
     ]),
     'coffee_lake_8th':
-        PlatformEntry(label: '8代-Coffee Lake-迷你主机', smbiosOptions: [
+        PlatformEntry(label: '8th Gen-Coffee Lake-Mini PC', smbiosOptions: [
       Macmini8_1,
       iMac19_1,
       iMac19_2,
@@ -1034,7 +1034,7 @@ class Configs {
       ConfigDp.intel_nuc_8th_4
     ]),
     'coffee_lake_9th':
-        PlatformEntry(label: '9代-Coffee Lake-迷你主机', smbiosOptions: [
+        PlatformEntry(label: '9th Gen-Coffee Lake-Mini PC', smbiosOptions: [
       Macmini8_1,
       iMac19_1,
       iMac19_2,
@@ -1048,7 +1048,7 @@ class Configs {
       ConfigDp.intel_nuc_9th_2,
       ConfigDp.intel_nuc_9th_3
     ]),
-    'comet_lake': PlatformEntry(label: '10代-Comet Lake-迷你主机', smbiosOptions: [
+    'comet_lake': PlatformEntry(label: '10th Gen-Comet Lake-Mini PC', smbiosOptions: [
       MacBookPro16_1,
       MacBookPro16_3,
       MacBookPro16_4,
@@ -1060,7 +1060,7 @@ class Configs {
       ConfigDp.intel_nuc_10th_2,
       ConfigDp.intel_nuc_10th_3
     ]),
-    'ice_lake': PlatformEntry(label: '10代-Ice Lake-迷你主机', smbiosOptions: [
+    'ice_lake': PlatformEntry(label: '10th Gen-Ice Lake-Mini PC', smbiosOptions: [
       MacBookAir9_1,
       MacBookPro16_2,
       MacBookPro16_1,
@@ -1072,7 +1072,7 @@ class Configs {
       ConfigDp.intel_nuc_iceLake_1,
       ConfigDp.intel_nuc_iceLake_2
     ]),
-    'tiger_lake': PlatformEntry(label: '11代-Tiger Lake-迷你主机', smbiosOptions: [
+    'tiger_lake': PlatformEntry(label: '11th Gen-Tiger Lake-Mini PC', smbiosOptions: [
       MacPro7_1,
       iMacPro1_1,
       iMac20_1,
@@ -1080,7 +1080,7 @@ class Configs {
       MacBookPro16_2,
       MacBookPro16_4
     ]),
-    'alder_lake': PlatformEntry(label: '12代-Alder Lake-迷你主机', smbiosOptions: [
+    'alder_lake': PlatformEntry(label: '12th Gen-Alder Lake-Mini PC', smbiosOptions: [
       MacPro7_1,
       iMacPro1_1,
       iMac20_1,
@@ -1088,7 +1088,7 @@ class Configs {
       MacBookPro16_2,
       MacBookPro16_4
     ]),
-    'raptor_lake': PlatformEntry(label: '13代-Raptor Lake-迷你主机', smbiosOptions: [
+    'raptor_lake': PlatformEntry(label: '13th Gen-Raptor Lake-Mini PC', smbiosOptions: [
       MacPro7_1,
       iMacPro1_1,
       iMac20_1,
@@ -1097,7 +1097,7 @@ class Configs {
       MacBookPro16_4
     ]),
     'raptor_lake_refresh': PlatformEntry(
-        label: '14代-Raptor Lake Refresh-迷你主机',
+        label: '14th Gen-Raptor Lake Refresh-Mini PC',
         smbiosOptions: [
           MacPro7_1,
           iMacPro1_1,
@@ -1110,21 +1110,21 @@ class Configs {
 
   static final Map<String, PlatformEntry> _intelHedt = {
     'nehalem_westmere': PlatformEntry(
-        label: '1代-Nehalem&Westmere-X58平台',
+        label: '1st Gen-Nehalem&Westmere-X58Platform',
         smbiosOptions: [MacPro6_1, MacPro7_1, iMacPro1_1]),
     'sandy_bridge_e': PlatformEntry(
-        label: '2代-Sandy Bridge-E-X79平台',
+        label: '2nd Gen-Sandy Bridge-E-X79Platform',
         smbiosOptions: [MacPro7_1, iMacPro1_1]),
     'ivy_bridge_e': PlatformEntry(
-        label: '3代-Ivy Bridge-E-X79平台', smbiosOptions: [MacPro7_1, iMacPro1_1]),
+        label: '3rd Gen-Ivy Bridge-E-X79Platform', smbiosOptions: [MacPro7_1, iMacPro1_1]),
     'haswell_e': PlatformEntry(
-        label: '4代-Haswell-E-X99平台', smbiosOptions: [MacPro7_1, iMacPro1_1]),
+        label: '4th Gen-Haswell-E-X99Platform', smbiosOptions: [MacPro7_1, iMacPro1_1]),
     'broadwell_e': PlatformEntry(
-        label: '5代-Broadwell-E-X99平台', smbiosOptions: [MacPro7_1, iMacPro1_1]),
+        label: '5th Gen-Broadwell-E-X99Platform', smbiosOptions: [MacPro7_1, iMacPro1_1]),
     'skylake_x_w': PlatformEntry(
-        label: '6代-Skylake-X&W-X299平台', smbiosOptions: [MacPro7_1, iMacPro1_1]),
+        label: '6th Gen-Skylake-X&W-X299Platform', smbiosOptions: [MacPro7_1, iMacPro1_1]),
     'cascade_lake_x_w': PlatformEntry(
-        label: '10代-Cascade Lake-X&W平台',
+        label: '10th Gen-Cascade Lake-X&WPlatform',
         smbiosOptions: [MacPro7_1, iMacPro1_1]),
   };
 
@@ -1139,7 +1139,7 @@ class Configs {
 
   static final Map<String, PlatformEntry> _amdLaptop = {
     'bulldozer_jaguar': PlatformEntry(
-        label: 'Bulldozer(15h) and Jaguar(16h)-笔记本',
+        label: 'Bulldozer(15h) and Jaguar(16h)-Laptop',
         smbiosOptions: [
           MacBookPro16_2,
           MacBookPro16_1,
@@ -1148,7 +1148,7 @@ class Configs {
           MacBookAir9_1
         ]),
     'ryzen': PlatformEntry(
-        label: 'Ryzen-笔记本',
+        label: 'Ryzen-Laptop',
         smbiosOptions: [
           MacBookPro16_2,
           MacBookPro16_1,
@@ -1160,16 +1160,16 @@ class Configs {
 
   static final Map<String, PlatformEntry> _amdNuc = {
     'bulldozer_jaguar': PlatformEntry(
-        label: 'Bulldozer(15h) and Jaguar(16h)-迷你主机',
+        label: 'Bulldozer(15h) and Jaguar(16h)-Mini PC',
         smbiosOptions: [iMac20_1, MacPro7_1, MacPro6_1, iMacPro1_1, iMac14_2]),
     'ryzen': PlatformEntry(
-        label: 'Ryzen-迷你主机',
+        label: 'Ryzen-Mini PC',
         smbiosOptions: [MacPro7_1, MacPro6_1, iMacPro1_1, iMac14_2, iMac20_1]),
   };
 
   static final Map<String, PlatformEntry> _amdHedt = {
     'ryzen_threadripper': PlatformEntry(
-        label: 'Ryzen and Threadripper(17h and 19h)-服务器',
+        label: 'Ryzen and Threadripper(17h and 19h)-Server',
         smbiosOptions: [MacPro7_1, MacPro6_1, iMacPro1_1]),
   };
 }
