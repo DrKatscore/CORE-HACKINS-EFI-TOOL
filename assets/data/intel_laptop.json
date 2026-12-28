@@ -14,8 +14,8 @@
         "oclp_supported": "macOS 10.14 Mojave ~ macOS Tahoe 26",
         "note": [
             "Penryn launched in 2007 using a 45 nm process and belongs to Intel's Core 2 family.",
-            "CPU指令集支持SSE4.1(比如酷睿P8700,T9600)最高可以补丁支持最新Sequoia 15系统(显卡驱动得看情况),否则(例如：T4400)最高只能macOS 10.11.6",
-            "注意由于是笔记本，核显通常无法驱动(只有上古OS X 10.7.5可能驱动),没有独显的笔记本建议放弃折腾。比如联想SL410K带HD4300m独显的可以安装并驱动独显，核显机型则放弃",
+            "With SSE4.1 support (for example, Core P8700 or T9600), patched support may extend to macOS Sequoia 15, depending on graphics support. Without SSE4.1 (for example, T4400), support is limited to macOS 10.11.6.",
+            "Note: integrated graphics on these laptops are usually unsupported (they may work only with the very old OS X 10.7.5). Laptops without a discrete GPU are not recommended. For example, a Lenovo SL410K with an HD 4300M discrete GPU may be installable, while integrated-graphics-only models should be avoided.",
             "SSE4 is required to boot macOS 10.12 Sierra and later, so Conroe and older processors are unsupported. Use CPU-Z to check CPU instruction-set support.",
             "Apple removed USB 1.1 drivers in macOS Ventura 13.x. For initial installation, use a driver-free PCIe-to-USB 3.0 expansion card or a USB 3.0 card, then apply the USB 1.1 patch with OCLP after installation.",
             "Most PM45 and GM45 motherboards do not support UEFI and require UEFI emulation."
@@ -785,7 +785,7 @@
         "last_supported": "macOS Tahoe 26",
         "oclp_supported": "",
         "note": [
-            "Comet Lake于2019年发布,14nm架构工艺,英特尔的第十代Core系列处理器,集成图形处理单元(iGPU),例如UHD620,UHD630",
+            "Comet Lake launched in 2019 using a 14 nm process as Intel's 10th-generation Core family, with integrated graphics such as UHD 620 and UHD 630.",
             "The UHD 620 and UHD 630 integrated graphics in Comet Lake officially support macOS Tahoe 26 without patches."
         ],
         "config": {
