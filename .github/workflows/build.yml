@@ -313,13 +313,57 @@ jobs:
           retention-days: 7
 
   # ──────────────────────────────────────────────────────
+  # Android APK
+  # ──────────────────────────────────────────────────────
+  android:
+    name: Build · Android APK
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Patch pubspec version
+        shell: bash
+        run: |
+          CHANNEL="${{ needs.prepare.outputs.channel }}"
+          if [ "$CHANNEL" = "stable" ]; then
+            SEMVER="${{ needs.prepare.outputs.version }}"
+          else
+            SEMVER=$(grep '^version:' pubspec.yaml | sed 's/version: *//' | cut -d'+' -f1)
+          fi
+          sed -i.bak "s/^version: .*/version: ${SEMVER}+${{ github.run_number }}/" pubspec.yaml
+
+      - name: Build Android APK
+        run: flutter build apk --release
+
+      - name: Package branded APK
+        run: |
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk dist/CORE-HACKINS-EFI-TOOL-Android.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CORE-HACKINS-EFI-TOOL-Android-APK
+          path: dist/CORE-HACKINS-EFI-TOOL-Android.apk
+          retention-days: 7
+
+  # ──────────────────────────────────────────────────────
   # 3. 发布 Release
   #    alpha / beta：强制覆盖同名 tag & release（固定入口）
   #    stable      ：创建全新版本 release
   # ──────────────────────────────────────────────────────
   release:
     name: Release · ${{ needs.prepare.outputs.tag }}
-    needs: [ prepare, build ]
+    needs: [ prepare, build, android ]
     runs-on: ubuntu-latest
     permissions:
       contents: write
