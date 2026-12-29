@@ -322,6 +322,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Android Gradle 8.7 requires a supported JDK; pin Android builds to Java 17.
+      - name: Setup Java 17 (Android only)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
